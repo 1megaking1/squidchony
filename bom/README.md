@@ -1,12 +1,13 @@
 # Parts
 
-Prices and stock are from DigiKey's US site on 25 November 2026 and will drift. About $97 for
-the DigiKey order (about $90 without the 18650 holders), before shipping and tax.
+Prices and stock are from DigiKey's US site on 26 December 2026 and will drift. About $95 for
+the DigiKey order (about $88 without the 18650 holders), before shipping and tax.
 
 ## DigiKey order
 
 `digikey-bulk-add.txt` pastes straight into DigiKey's bulk-add box (36 lines: everything
-except the parts bought elsewhere, listed at the bottom).
+except the parts bought elsewhere, listed at the bottom). Its last line is the 18650 holders;
+delete it if you use a pouch pack.
 
 **Controller and screen**
 
@@ -30,7 +31,7 @@ except the parts bought elsewhere, listed at the bottom).
 | 10 | 1N4148FS-ND | 1N4148 | the MODE button's two diodes in the power switch |
 | 2 | P5141-ND | 470 µF 16 V | filter and regulator inputs |
 | 2 | P5142-ND | 1000 µF 16 V (Panasonic ECA-1CM102) | radar supply filter |
-| 3 | 10-ECA-1EM101BCT-ND | 100 µF | MIC2940A output |
+| 3 | 399-6102-ND | 100 µF 25 V (KEMET ESK107M025AC3AA) | MIC2940A output |
 | 4 | 445-173374-1-ND | 1 µF | MCP1702 in/out |
 | 5 | 1934-1476-1-ND | ferrite bead | wires into the radar chamber |
 
@@ -42,7 +43,7 @@ except the parts bought elsewhere, listed at the bottom).
 | 4 | 399-14074-ND | 27 pF C0G | C6, C7 |
 | 3 | BC1025CT-ND | 1 nF C0G (Vishay K102J15C0GF5TL2) | at the Pico's ADC pin |
 | 10 | BC1084CT-ND | 100 nF | decoupling, battery sense |
-| 10 | P5189-ND | 10 µF 63 V | bias and supply decoupling |
+| 10 | 399-6599-ND | 10 µF 50 V (KEMET ESK106M050AC3AA) | bias and supply decoupling |
 | 3 | S7001-ND | 3-pin socket | the radar module plugs in |
 
 **Gain-tuning parts** (swap R7/R8 and C6/C7 together)
