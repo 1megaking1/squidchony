@@ -386,6 +386,11 @@ the wrong way round would damage it.
 - The plate is copper foil on a thin sheet of plastic, between the boards, with foil up the
   sides of the radar's half too. **Ground it at one point only:** 3E on the radar board, beside
   U3.
+- The screen is on wires, so it can face either way. Strapped beside the barrel, the back of
+  the chrono faces you, so the screen goes on the back, as drawn. Standing downrange, the front
+  faces you: put the screen beside the window instead, outside the copper and level with the
+  radar or behind it, so it stays out of the beam. (Or leave it on the back and read your
+  phone.)
 - The five wires go through one small hole in the plate. Put tape over the foil wherever
   something could touch it.
 - That makes the case about 76 mm (3 in) deep. If that's too thick, put the boards side by side

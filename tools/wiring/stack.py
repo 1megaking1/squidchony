@@ -30,7 +30,7 @@ def picture(main, radar):
     g = sh.Svg(1320, int(Y0 + END * S + 330), "How the boards stack in the case, seen from the side")
     g.rect(0, 0, g.w, g.h, "#fff")
     g.text(X0, 58, "How it stacks up", 50, sh.INK, "start", 800)
-    g.text(X0, 108, "Seen from the side, to scale. The top of this picture is the front of the chrono.", 24, "#4a4f68", "start", 500)
+    g.text(X0, 108, "Seen from the side, to scale. The top is the front, the side the radar looks out of.", 24, "#4a4f68", "start", 500)
     x = lambda mm: X0 + 30 + mm * S  # noqa: E731
     y = lambda mm: Y0 + 30 + mm * S  # noqa: E731
     tag = X0 + 30 + long * S + 70
@@ -108,10 +108,10 @@ def picture(main, radar):
     label(20.9, "Radar board", "amplifier, quiet 5 V and Q2")
     label(31, "30 mm nylon spacers", "in the corner holes (M2)", to=x(3300 * MM) + 18)
     label(44.4, "Grounded copper plate", "foil on plastic, up the sides too", "ground it at ONE point:", "hole 3E on the radar board", at_mm=41, c="#8a4b0a")
-    label(52.5, "Main board", "the controller, its parts", "facing you", at_mm=55)
-    label(67, "Screen", "faces you", to=x(61))
-    label(75, "Back of the case")
-    for q, t in ((-3.6, "\u2191 to the target"), (END + 3.6, "\u2193 you")):
+    label(52.5, "Main board", "the controller, its parts", "facing the back", at_mm=55)
+    label(67, "Screen", "on wires, so it can go on", "whichever side you look at", at_mm=66, to=x(61))
+    label(75, "Back of the case", at_mm=76.5)
+    for q, t in ((-3.6, "\u2191 front: the radar looks this way"), (END + 3.6, "\u2193 back")):
         g.text(x(long / 2), y(q), t, 25, "#0f7a4a" if q < 0 else "#4a4f68", weight=800)
     # total depth
     tx = X0 - 26
@@ -120,14 +120,18 @@ def picture(main, radar):
         g.line([(tx - 10, y(q)), (tx + 10, y(q))], sh.INK, 3)
     g.text(tx - 18, y(END / 2), f"about {END} mm (3 in)", 24, sh.INK, weight=800, rot=-90)
     ny = y(END) + 84
-    for head, text in (("Five wires", "go through one small hole in the copper. Twist Signal with Signal GND, and Radar + with Radar GND."),
+    for head, *text in (("Where the screen goes", "Strapped beside the barrel, the back faces you, so the screen goes there, as drawn.",
+                         "Standing downrange, the front faces you: put it beside the window instead, outside the copper."),
+                       ("Five wires", "go through one small hole in the copper. Twist Signal with Signal GND, and Radar + with Radar GND."),
                        ("Battery, charger and BMS", "go on the main board's side of the copper, wherever they fit."),
                        ("The Pico's Wi-Fi antenna", "is at its row 20 end. Keep foil and the battery away from it."),
                        ("Too thick?", "Put the boards side by side instead, with copper between them. The wiring stays the same.")):
         g.disc(X0 + 10, ny, 6, COPPER)
         g.text(X0 + 30, ny, head, 23, sh.INK, "start", 800)
-        g.text(X0 + 30, ny + 29, text, 21, "#4a4f68", "start", 500)
-        ny += 68
+        for t in text:
+            ny += 28
+            g.text(X0 + 30, ny, t, 21, "#4a4f68", "start", 500)
+        ny += 40
     g.h = int(ny - 4)
     g.out[0] = f'<rect width="{g.w}" height="{g.h}" fill="#fff"/>'
     return g.done()

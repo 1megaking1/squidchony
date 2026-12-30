@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 1256" width="1320" height="1256" role="img" font-family="-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 1352" width="1320" height="1352" role="img" font-family="-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif">
 <title>How the boards stack in the case, seen from the side</title>
-<rect width="1320" height="1256" fill="#fff"/>
+<rect width="1320" height="1352" fill="#fff"/>
 <text x="70.0" y="75.5" font-size="50" fill="#15172b" text-anchor="start" font-weight="800">How it stacks up</text>
-<text x="70.0" y="116.4" font-size="24" fill="#4a4f68" text-anchor="start" font-weight="500">Seen from the side, to scale. The top of this picture is the front of the chrono.</text>
+<text x="70.0" y="116.4" font-size="24" fill="#4a4f68" text-anchor="start" font-weight="500">Seen from the side, to scale. The top is the front, the side the radar looks out of.</text>
 <rect x="69.4" y="220.0" width="861.3" height="393.3" rx="6" fill="#fff4e8"/>
 <rect x="69.4" y="626.8" width="861.3" height="259.2" rx="6" fill="#eef3ff"/>
 <rect x="69.4" y="218.2" width="861.3" height="8.1" rx="3" fill="#7bdcb5" stroke="#0b0c10" stroke-width="2"/>
@@ -144,28 +144,33 @@
 <path d="M912.1 692.5L940.6 692.5L956.1 715.0" fill="none" stroke="#9aa0b5" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="3 6"/>
 <text x="970.1" y="724.1" font-size="26" fill="#15172b" text-anchor="start" font-weight="800">Main board</text>
 <text x="970.1" y="752.4" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">the controller, its parts</text>
-<text x="970.1" y="779.4" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">facing you</text>
-<path d="M649.0 823.0L940.6 823.0L956.1 823.0" fill="none" stroke="#9aa0b5" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="3 6"/>
-<text x="970.1" y="832.1" font-size="26" fill="#15172b" text-anchor="start" font-weight="800">Screen</text>
-<text x="970.1" y="860.4" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">faces you</text>
-<path d="M912.1 895.0L940.6 895.0L956.1 895.0" fill="none" stroke="#9aa0b5" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="3 6"/>
-<text x="970.1" y="904.1" font-size="26" fill="#15172b" text-anchor="start" font-weight="800">Back of the case</text>
-<text x="500.0" y="196.3" font-size="25" fill="#0f7a4a" text-anchor="middle" font-weight="800">↑ to the target</text>
-<text x="500.0" y="945.1" font-size="25" fill="#4a4f68" text-anchor="middle" font-weight="800">↓ you</text>
+<text x="970.1" y="779.4" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">facing the back</text>
+<path d="M649.0 823.0L940.6 823.0L956.1 814.0" fill="none" stroke="#9aa0b5" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="3 6"/>
+<text x="970.1" y="823.1" font-size="26" fill="#15172b" text-anchor="start" font-weight="800">Screen</text>
+<text x="970.1" y="851.4" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">on wires, so it can go on</text>
+<text x="970.1" y="878.4" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">whichever side you look at</text>
+<path d="M912.1 895.0L940.6 895.0L956.1 908.5" fill="none" stroke="#9aa0b5" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="3 6"/>
+<text x="970.1" y="917.6" font-size="26" fill="#15172b" text-anchor="start" font-weight="800">Back of the case</text>
+<text x="500.0" y="196.3" font-size="25" fill="#0f7a4a" text-anchor="middle" font-weight="800">↑ front: the radar looks this way</text>
+<text x="500.0" y="945.1" font-size="25" fill="#4a4f68" text-anchor="middle" font-weight="800">↓ back</text>
 <path d="M44.0 220.0L44.0 904.0" fill="none" stroke="#15172b" stroke-width="3" stroke-linejoin="round"/>
 <path d="M34.0 220.0L54.0 220.0" fill="none" stroke="#15172b" stroke-width="3" stroke-linejoin="round"/>
 <path d="M34.0 904.0L54.0 904.0" fill="none" stroke="#15172b" stroke-width="3" stroke-linejoin="round"/>
 <text x="26.0" y="570.4" font-size="24" fill="#15172b" text-anchor="middle" font-weight="800" transform="rotate(-90 26.0 562.0)">about 76 mm (3 in)</text>
 <circle cx="80.0" cy="988.0" r="6.0" fill="#d9822b"/>
-<text x="100.0" y="996.0" font-size="23" fill="#15172b" text-anchor="start" font-weight="800">Five wires</text>
-<text x="100.0" y="1024.3" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">go through one small hole in the copper. Twist Signal with Signal GND, and Radar + with Radar GND.</text>
-<circle cx="80.0" cy="1056.0" r="6.0" fill="#d9822b"/>
-<text x="100.0" y="1064.0" font-size="23" fill="#15172b" text-anchor="start" font-weight="800">Battery, charger and BMS</text>
-<text x="100.0" y="1092.3" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">go on the main board's side of the copper, wherever they fit.</text>
-<circle cx="80.0" cy="1124.0" r="6.0" fill="#d9822b"/>
-<text x="100.0" y="1132.0" font-size="23" fill="#15172b" text-anchor="start" font-weight="800">The Pico's Wi-Fi antenna</text>
-<text x="100.0" y="1160.3" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">is at its row 20 end. Keep foil and the battery away from it.</text>
-<circle cx="80.0" cy="1192.0" r="6.0" fill="#d9822b"/>
-<text x="100.0" y="1200.0" font-size="23" fill="#15172b" text-anchor="start" font-weight="800">Too thick?</text>
-<text x="100.0" y="1228.3" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">Put the boards side by side instead, with copper between them. The wiring stays the same.</text>
+<text x="100.0" y="996.0" font-size="23" fill="#15172b" text-anchor="start" font-weight="800">Where the screen goes</text>
+<text x="100.0" y="1023.4" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">Strapped beside the barrel, the back faces you, so the screen goes there, as drawn.</text>
+<text x="100.0" y="1051.3" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">Standing downrange, the front faces you: put it beside the window instead, outside the copper.</text>
+<circle cx="80.0" cy="1084.0" r="6.0" fill="#d9822b"/>
+<text x="100.0" y="1092.0" font-size="23" fill="#15172b" text-anchor="start" font-weight="800">Five wires</text>
+<text x="100.0" y="1119.3" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">go through one small hole in the copper. Twist Signal with Signal GND, and Radar + with Radar GND.</text>
+<circle cx="80.0" cy="1152.0" r="6.0" fill="#d9822b"/>
+<text x="100.0" y="1160.0" font-size="23" fill="#15172b" text-anchor="start" font-weight="800">Battery, charger and BMS</text>
+<text x="100.0" y="1187.3" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">go on the main board's side of the copper, wherever they fit.</text>
+<circle cx="80.0" cy="1220.0" r="6.0" fill="#d9822b"/>
+<text x="100.0" y="1228.0" font-size="23" fill="#15172b" text-anchor="start" font-weight="800">The Pico's Wi-Fi antenna</text>
+<text x="100.0" y="1255.3" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">is at its row 20 end. Keep foil and the battery away from it.</text>
+<circle cx="80.0" cy="1288.0" r="6.0" fill="#d9822b"/>
+<text x="100.0" y="1296.0" font-size="23" fill="#15172b" text-anchor="start" font-weight="800">Too thick?</text>
+<text x="100.0" y="1323.3" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">Put the boards side by side instead, with copper between them. The wiring stays the same.</text>
 </svg>
