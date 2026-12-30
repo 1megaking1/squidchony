@@ -246,7 +246,7 @@ a.btn { display: inline-flex; align-items: center; justify-content: center; text
 .toast { position: fixed; z-index: 6; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); width: min(28rem, calc(100% - 28px)); display: flex; align-items: center; gap: 11px; background: #fff; color: #1a0a3a; border-radius: 24px 28px 22px 26px; padding: 9px 14px 9px 10px; font-size: 15px; box-shadow: 0 0 0 3px var(--outline), 0 10px 26px rgba(18, 8, 51, 0.35); }
 .toast canvas { width: 46px; flex: none; image-rendering: pixelated; }
 .toast > span { flex: 1; }
-.toast button { font: 600 15px var(--ui); background: var(--b); color: var(--on-paint); border: 0; border-radius: 13px; padding: 8px 13px; cursor: pointer; flex: none; }
+.toast button { font: 600 15px var(--ui); background: var(--b); color: var(--on-paint); border: 0; border-radius: 13px; padding: 8px 13px; min-height: 44px; cursor: pointer; flex: none; }
 .sheet { position: fixed; inset: 0; z-index: 7; background: var(--scrim); display: grid; align-items: end; }
 .sheet-panel { width: 100%; max-width: 30rem; margin: 0 auto; background: var(--surface); border-radius: 28px 28px 0 0; padding: 20px 16px calc(18px + env(safe-area-inset-bottom, 0px)); display: grid; gap: 12px; }
 .sheet textarea { width: 100%; height: 38vh; resize: none; font: 12px/1.45 var(--mono); color: var(--text); background: var(--field); border: 0; border-radius: 16px; padding: 10px; }
@@ -1120,25 +1120,36 @@ a.btn { display: inline-flex; align-items: center; justify-content: center; text
     renderEarlier();
   }
 
-  // Toast with optional undo
+  // The squid says something. With a button it waits longer: "Undo", or the yes to a question.
   let toastTimer = null;
-  let toastUndo = null;
-  function toast(text, undo) {
+  let toastRun = null;
+  let toastFrom = null;  // where the keyboard was before a question took it
+  function hideToast() {
+    if (toastFrom && document.activeElement === $('toastAction')) toastFrom.focus({ preventScroll: true });
+    $('toast').hidden = true;
+    toastRun = toastFrom = null;
+  }
+  function toast(text, run = null, label = 'Undo') {
+    const asks = run && label !== 'Undo';
     const face = $('toastPet').getContext('2d');
     face.clearRect(0, 0, 34, 30);
     drawSquid(face, pet.stage, 'IDLE_A', 0, pet.stage < 2 ? -7 : -3, 1);
     $('toastText').textContent = text;
-    toastUndo = undo || null;
-    $('toastAction').hidden = !undo;
+    $('toastAction').textContent = label;
+    $('toastAction').hidden = !run;
     $('toast').hidden = false;
+    toastRun = run;
+    toastFrom = asks ? document.activeElement : null;
+    if (asks) $('toastAction').focus({ preventScroll: true });
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => { $('toast').hidden = true; toastUndo = null; }, undo ? 6000 : 3500);
+    toastTimer = setTimeout(hideToast, asks ? 12000 : run ? 6000 : 3500);
   }
   $('toastAction').addEventListener('click', () => {
-    if (toastUndo) toastUndo();
-    toastUndo = null;
-    $('toast').hidden = true;
+    const run = toastRun;
+    hideToast();
+    if (run) run();
   });
+  $('toast').addEventListener('keydown', (e) => { if (e.key === 'Escape') hideToast(); });
 
   // The strip along the top of the gadget's screen turns neon while it measures, as on the chrono.
   function setMeasuring(on, text) {
@@ -1251,13 +1262,14 @@ a.btn { display: inline-flex; align-items: center; justify-content: center; text
     feel('hello', 2500);
   });
   $('newEgg').addEventListener('click', () => {
-    if (!confirm(`Start over with a new egg? ${state.petName} starts growing up all over again. Your shots stay.`)) return;
-    state.fed = 0;
-    saveSettings();
-    sendSetting('fed', 0);
-    petThink();
-    renderAges();
-    toast('A fresh egg! It hatches when it hears a shot.');
+    toast(`Start over? ${state.petName} goes back to being an egg. Your shots stay.`, () => {
+      state.fed = 0;
+      saveSettings();
+      sendSetting('fed', 0);
+      petThink();
+      renderAges();
+      toast('A fresh egg! It hatches when it hears a shot.');
+    }, 'Start over');
   });
   $('petTap').addEventListener('click', tickle);
   bindRadios('proj', (v) => {
@@ -1521,8 +1533,9 @@ a.btn { display: inline-flex; align-items: center; justify-content: center; text
     else toast(v ? `On the chrono, it switches itself off after ${v} unused minutes.` : 'On the chrono, it stays on until you switch it off.');
   });
   $('powerOff').addEventListener('click', () => {
-    if (!confirm('Turn the chrono off? Your shots are saved first.')) return;
-    liveCmd({ c: 'off' }, 'Switching off. Hold MODE about a second to switch it back on.');
+    toast('Switch the chrono off? Your shots get saved first.', () => {
+      liveCmd({ c: 'off' }, 'Switching off. Hold MODE about a second to switch it back on.');
+    }, 'Switch off');
   });
   $('autoRead').addEventListener('change', (e) => {
     if (live.on) sendSetting('auto', e.target.checked ? 1 : 0);
