@@ -5,8 +5,9 @@ CXX ?= g++
 CXXFLAGS ?= -O2 -std=c++17 -Wall -Wextra -Wno-unused-parameter
 
 .PHONY: test clean
-test: test_dsp test_app replay
+test: test_dsp test_app test_screens replay preview
 	./test_app
+	./test_screens
 	./test_dsp
 
 test_dsp: test_dsp.cpp $(FW)/dsp.cpp $(FW)/dsp.h $(FW)/fir_coeffs.h
@@ -15,9 +16,19 @@ test_dsp: test_dsp.cpp $(FW)/dsp.cpp $(FW)/dsp.h $(FW)/fir_coeffs.h
 test_app: test_app.cpp $(FW)/settings.cpp $(FW)/settings.h $(FW)/shotlog.cpp $(FW)/shotlog.h $(FW)/power.cpp $(FW)/power.h $(FW)/dsp.h
 	$(CXX) $(CXXFLAGS) -I$(FW) -o $@ test_app.cpp $(FW)/settings.cpp $(FW)/shotlog.cpp $(FW)/power.cpp
 
+SCREEN := $(addprefix $(FW)/,screens.cpp gfx.cpp pet.cpp art.cpp)
+SCREEN_H := $(addprefix $(FW)/,screens.h gfx.h pet.h art.h)
+
+test_screens: test_screens.cpp $(SCREEN) $(SCREEN_H) $(FW)/settings.cpp $(FW)/settings.h
+	$(CXX) $(CXXFLAGS) -Wno-format-truncation -I$(FW) -o $@ test_screens.cpp $(SCREEN) $(FW)/settings.cpp
+
+# Draws the chrono's screens as pictures: ./preview DIR
+preview: preview.cpp $(SCREEN) $(SCREEN_H)
+	$(CXX) $(CXXFLAGS) -Wno-format-truncation -I$(FW) -o $@ preview.cpp $(SCREEN)
+
 # Replays a recorded shot (the phone's "Last shot (WAV)") through the firmware's processing.
 replay: replay.cpp $(FW)/dsp.cpp $(FW)/dsp.h $(FW)/settings.cpp $(FW)/settings.h $(FW)/power.cpp $(FW)/power.h
 	$(CXX) $(CXXFLAGS) -I$(FW) -o $@ replay.cpp $(FW)/dsp.cpp $(FW)/settings.cpp $(FW)/power.cpp
 
 clean:
-	rm -f test_dsp test_app replay
+	rm -f test_dsp test_app test_screens replay preview

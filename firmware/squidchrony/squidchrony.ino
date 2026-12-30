@@ -12,7 +12,8 @@
 // Buttons:
 //   MODE  hold about a second: switch on. Click: new string. Hold and let go: menu (in the
 //         menu MODE = next item, READ = change, hold and let go = done). Hold 3 s: switch off.
-//   READ  hold while shooting to measure (or turn on "Auto read" and just shoot)
+//   READ  hold while shooting to measure (or turn on "Auto read" and just shoot). A click
+//         tickles the squid.
 // It also switches itself off after a while unused (Auto off) and before the battery runs flat,
 // and powers the radar only while measuring and for a minute after.
 #include <Arduino.h>
@@ -28,7 +29,9 @@
 #include "controls.h"
 #include "display.h"
 #include "dsp_task.h"
+#include "pet.h"
 #include "power.h"
+#include "screens.h"
 #include "settings.h"
 #include "shotlog.h"
 #include "storage.h"
@@ -76,13 +79,18 @@ bool log_rewrite = false;
 uint32_t lost_seen = 0;
 uint32_t blink_until = 0;
 
-char message_buf[40];
+pet::Pet squid;
+screens::Model model;
+screens::View view;
+uint32_t view_ms = 0;
+
+char message_buf[44];
 uint32_t message_until = 0;
 
 bool menu_open = false;
 int menu_index = 0;
 uint32_t menu_touched = 0;
-char menu_value_buf[24];
+char menu_value_buf[28];
 
 void say(uint32_t ms, const char* fmt, ...) {
   va_list ap;
@@ -132,6 +140,16 @@ void handleShot(const dsptask::ShotMsg& m, uint32_t now) {
   s.time_s = app::wallClockS();
   s.boot = shots.boot();
   s.t_ms = m.r.first_sample / (acq::DEC_RATE / 1000);
+
+  const ShotStats before = shots.stats(shots.current(), settings.reading);
+  const float v = settings.reading == Reading::Chrono ? s.chrono_mps : s.muzzle_mps;
+  const bool odd = before.n >= 4 && fabsf(v - before.mean) > fmaxf(3.5f * before.sd, 0.03f * before.mean);
+  const bool weak = s.flags & (dsp::SHOT_WEAK | dsp::SHOT_POOR_FIT | dsp::SHOT_OFF_LINE);
+  squid.shot(now, weak ? pet::Heard::Weak : odd ? pet::Heard::Odd : pet::Heard::Good);
+  settings.fed++;
+  settings_dirty = true;
+  settings_dirty_ms = now;
+
   if (!shots.addShot(s)) say(4000, "Log full: start a new string");
   last_shot_ms = now;
   last_activity_ms = now;
@@ -141,9 +159,10 @@ void handleShot(const dsptask::ShotMsg& m, uint32_t now) {
 
 // ---------------------------------------------------------------- menu
 
-constexpr int MENU_N = 10;
-const char* const MENU_NAMES[MENU_N] = {"Projectile", "Report", "Units", "Sensitivity", "Mounting",
-                                        "Distance", "Auto read", "Auto off", "Wi-Fi", "Delete last"};
+constexpr int MENU_N = 12;
+const char* const MENU_NAMES[MENU_N] = {"Projectile", "Report", "Units", "Sensitivity", "Mounting", "Distance",
+                                        "Auto read", "Auto off", "Wi-Fi", "Delete last", "Ink", "Pet"};
+const char* const INK_LABEL_SURPRISE = "Surprise me";
 const float DISTANCES[] = {2.0f, 2.5f, 3.0f, 4.0f, 5.0f, 6.0f, 8.0f, 10.0f};
 const uint16_t AUTO_OFF_MIN[] = {5, 15, 30, 60, 0};
 
@@ -165,7 +184,18 @@ const char* menuValue(int i) {
       else snprintf(b, n, "Never");
       break;
     case 8: snprintf(b, n, "%s", settings.wifi ? "On" : "Off"); break;
-    default: snprintf(b, n, "READ deletes"); break;
+    case 9: snprintf(b, n, "READ deletes it"); break;
+    case 10: snprintf(b, n, "%s", settings.ink < INK_PACKS ? art::INKS[settings.ink].name : INK_LABEL_SURPRISE); break;
+    default: {
+      // How far it is from growing up, or how much it has heard once it can't grow further.
+      const art::Stage s = pet::stageFor(settings.fed);
+      if (s + 1 < art::STAGE_N)
+        snprintf(b, n, "%s, %lu to go", pet::stageName(s),
+                 (unsigned long)(pet::stageStart((art::Stage)(s + 1)) - settings.fed));
+      else
+        snprintf(b, n, "%s: %lu", pet::stageName(s), (unsigned long)settings.fed);
+      break;
+    }
   }
   return b;
 }
@@ -196,6 +226,8 @@ void menuChange(int i) {
       break;
     }
     case 8: app::setSetting("wifi", settings.wifi ? "0" : "1"); break;
+    case 10: app::setSetting("ink", inkName((uint8_t)((settings.ink + 1) % INK_CHOICES))); break;
+    case 11: app::tickle(); return;
     default:
       if (app::deleteLast()) say(2500, "Deleted the last shot");
       else say(2500, "No shots to delete");
@@ -245,6 +277,9 @@ void handleButton(controls::Event e, uint32_t now) {
       menu_index = 0;
       menu_touched = now;
       break;
+    case controls::READ_CLICK:
+      app::tickle();
+      break;
     default:
       break;
   }
@@ -252,17 +287,44 @@ void handleButton(controls::Event e, uint32_t now) {
 
 // ---------------------------------------------------------------- screen
 
-void buildModel(display::Model& m, uint32_t now) {
+uint8_t inkNow() { return inkPack(settings, shots.stringCount() ? shots.current().id : 0); }
+
+void splash(const char* top, const char* bottom, const char* text, const pet::Look& look) {
+  screens::layoutSplash(inkNow(), top, bottom, text, look, view);
+  display::show(view);
+}
+
+void updatePet(uint32_t now) {
+  pet::Input in;
+  in.now_ms = now;
+  in.idle_ms = now - last_activity_ms;
+  in.fed = settings.fed;
+  in.measuring = measuring_now;
+  in.menu = menu_open;
+  in.batt_low = batt_low;
+  if (!squid.update(in)) return;
+  const char* name = settings.pet_name;
+  switch (squid.stage()) {
+    case art::HATCHLING: say(4000, "%s hatched!", name); break;
+    case art::SQUIRT: say(4000, "%s grew into a Squirt!", name); break;
+    case art::SHARPSHOOTER: say(4000, "%s is a Sharpshooter now!", name); break;
+    case art::ROYALTY: say(4000, "Bow to %s, Squid Royalty!", name); break;
+    default: break;
+  }
+}
+
+void buildModel(screens::Model& m, uint32_t now) {
   const bool fps = settings.units == Units::Fps;
   const ShotString& cur = shots.current();
+  m.ink = inkNow();
+  m.pet = squid.look();
   m.reading = settings.reading == Reading::Chrono ? "AT CHRONO" : "MUZZLE";
-  m.proj = cur.proj == Projectile::Dart ? "DART" : "PAINT";
+  m.dart = cur.proj == Projectile::Dart;
   m.units = fps ? "fps" : "m/s";
   m.decimals = fps ? 1 : 2;
   m.armed = measuring_now;
   m.auto_read = settings.auto_read;
   m.wifi = web::running() ? (web::clients() > 0 ? 2 : 1) : 0;
-  m.batt_v = batt_v;
   m.batt_pct = batt_pct;
   m.batt_low = batt_low;
 
@@ -297,9 +359,28 @@ void buildModel(display::Model& m, uint32_t now) {
     }
     m.menu_index = pos;
     m.menu_count = count;
-    m.menu_item = MENU_NAMES[menu_index];
+    m.menu_item = menu_index == MENU_N - 1 ? settings.pet_name : MENU_NAMES[menu_index];
     m.menu_value = menuValue(menu_index);
   }
+}
+
+// Look for changes 40 times a second, and draw at most one piece per call.
+void updateScreen(uint32_t now) {
+  static bool more = false;
+  static screens::View next;
+  if (now - view_ms >= 25) {
+    view_ms = now;
+    updatePet(now);
+    buildModel(model, now);
+    screens::layout(model, next);
+    // Between the shots of a burst only the speed keeps up. The statistics and the squid follow
+    // once it has been quiet for a moment, so the radar sees less of the screen's wiring.
+    const bool burst = measuring_now && now - last_shot_ms < 250 && next.ink == view.ink && !view.splash.on;
+    if (burst) view.number = next.number;
+    else memcpy((void*)&view, (const void*)&next, sizeof view);
+    more = true;
+  }
+  if (more) more = display::update(view);
 }
 
 // ---------------------------------------------------------------- quiet-time work
@@ -363,14 +444,14 @@ void matchStringToSettings() {
     uint32_t t = now - changed;
     if (down && shown == 0 && t > 1000) {
       display::setBacklight(true);
-      display::splash("LET GO", "Release MODE to turn off");
+      splash("LET", "GO!", "Release MODE to turn off", pet::posed(squid.stage(), art::LOOK));
       shown = 1;
     } else if (down && shown == 1 && t > 6000) {
       display::setBacklight(false);  // still held: something is pressing it; draw less
       shown = 2;
     } else if (!down && shown != 3 && t > 1500) {
       display::setBacklight(true);
-      display::splash("USB POWER", "Hold MODE to restart");
+      splash("USB", "POWER", "Hold MODE to restart", pet::posed(squid.stage(), art::IDLE_A));
       shown = 3;
     }
     delay(5);
@@ -385,14 +466,14 @@ void matchStringToSettings() {
   if (reason != OffReason::BootTap) {
     // Save first: flash writes pause core 1, which no longer matters.
     display::setBacklight(true);
-    display::splash("TURNING OFF", offReasonText(reason));
+    splash("NIGHT", "NIGHT!", offReasonText(reason), pet::asleep(squid.stage()));
     if (settings_dirty) storage::saveSettings(settings);
     if (log_rewrite)
       storage::rewriteLog(shots);
     else
       storage::flushLog(shots);
     web::stop();
-    display::splash("OFF", "Hold MODE to switch on");
+    splash("NIGHT", "NIGHT!", "Hold MODE to wake me", pet::asleep(squid.stage()));
     delay(700);
   }
   display::setBacklight(false);
@@ -506,6 +587,8 @@ void webArm(bool on) {
   web_arm_until = millis() + 60000;  // the page renews it while its switch is on
 }
 
+void tickle() { squid.tickle(); }
+
 void touch() {
   last_activity_ms = millis();
   web_activity = true;
@@ -532,8 +615,12 @@ void setup() {
   pinMode(PIN_SD_CS, OUTPUT);
   digitalWrite(PIN_SD_CS, HIGH);
 
+  // The logo first; the squid pops up in its own colours once the settings are read.
+  const char* const hello = power_button_boot ? "Keep holding MODE" : "Starting " FIRMWARE_VERSION;
+  pet::Look nobody;
+  nobody.hidden = true;
   display::begin();
-  display::splash("SQUIDCHRONY", power_button_boot ? "Keep holding MODE" : "Starting " FIRMWARE_VERSION);
+  splash("SQUID", "CHRONY", hello, nobody);
 
   // Powered some other way (USB): switch the battery in only after a second, and before
   // touching flash. A Pico that restarts on the capacitors' last charge while switching off
@@ -564,18 +651,21 @@ void setup() {
   // A power-button boot only sticks if MODE stays held a moment longer (a knock in a bag
   // switches straight back off). Check that before starting Wi-Fi.
   power.begin(millis(), power_button_boot, toPowerConfig(settings));
+  last_activity_ms = millis();
+  squid.begin(millis(), settings.fed);
   for (;;) {
     uint32_t now = millis();
     while (controls::poll(now) != controls::NONE) {
     }
     if (!runPower(now, false).booting) break;
+    updatePet(now);
+    splash("SQUID", "CHRONY", hello, squid.look());
     delay(5);
   }
 
   if (settings.wifi) web::begin();
   digitalWrite(PIN_SMPS_MODE, HIGH);
 
-  display::invalidate();
   if (!fs) say(5000, "No flash storage set up");
   else if (settings.wifi) say(4000, "Wi-Fi %s", ssid_buf);
   last_activity_ms = millis();
@@ -623,7 +713,10 @@ void loop() {
   // A track that never became a shot while measuring: tell the shooter.
   dsptask::Status st = dsptask::status();
   if (st.lost != lost_seen) {
-    if (measuring_now && now - last_shot_ms > 300) say(2500, "No reading: weak echo");
+    if (measuring_now && now - last_shot_ms > 300) {
+      say(2500, "No reading: weak echo");
+      squid.missed(now);
+    }
     lost_seen = st.lost;
   }
 
@@ -636,11 +729,7 @@ void loop() {
   bool screen_on = settings.backlight_s == 0 || now - last_activity_ms < settings.backlight_s * 1000u ||
                    web::clients() > 0;
   if (screen_on != display::backlight()) display::setBacklight(screen_on);
-  if (display::backlight()) {
-    static display::Model model;
-    buildModel(model, now);
-    display::update(model);
-  }
+  if (display::backlight()) updateScreen(now);
   saveWhenIdle(now);
 }
 

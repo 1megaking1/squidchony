@@ -48,6 +48,7 @@ const char* const kSens[] = {"low", "normal", "high"};
 const char* const kUnits[] = {"fps", "ms"};
 const char* const kReading[] = {"muzzle", "chrono"};
 const char* const kMount[] = {"downrange", "barrel"};
+const char* const kInk[INK_CHOICES] = {"bubblegum", "fizz", "grape", "razz", "melon", "surprise"};
 
 }  // namespace
 
@@ -57,6 +58,12 @@ const char* sensitivityName(Sensitivity s) { return kSens[(int)s < 3 ? (int)s : 
 const char* unitsName(Units u) { return kUnits[(int)u & 1]; }
 const char* readingName(Reading r) { return kReading[(int)r & 1]; }
 const char* mountName(Mount m) { return kMount[(int)m & 1]; }
+const char* inkName(uint8_t ink) { return kInk[ink < INK_CHOICES ? ink : 0]; }
+
+uint8_t inkPack(const Settings& s, uint16_t string_id) {
+  if (s.ink < INK_PACKS) return s.ink;
+  return (uint8_t)(string_id * 3u % INK_PACKS);  // 3 steps on each time: never the same twice running
+}
 
 bool settingsSet(Settings& s, const char* key, const char* value) {
   if (!key || !value) return false;
@@ -135,6 +142,24 @@ bool settingsSet(Settings& s, const char* key, const char* value) {
     memcpy(s.wifi_pass, value, len + 1);
     return true;
   }
+  if (!strcmp(key, "ink")) return parseEnum(value, kInk, INK_CHOICES, &s.ink);
+  if (!strcmp(key, "pet_name")) {
+    // Plain letters the screen can draw, and nothing that would need escaping in JSON.
+    const size_t len = strlen(value);
+    if (len == 0 || len >= sizeof(s.pet_name) || value[0] == ' ' || value[len - 1] == ' ') return false;
+    for (size_t i = 0; i < len; i++)
+      if (value[i] < 0x20 || value[i] > 0x7e || value[i] == '"' || value[i] == '\\') return false;
+    memcpy(s.pet_name, value, len + 1);
+    return true;
+  }
+  if (!strcmp(key, "fed")) {
+    if (value[0] < '0' || value[0] > '9') return false;
+    char* end = nullptr;
+    const unsigned long v = strtoul(value, &end, 10);
+    if (*end != '\0' || strlen(value) > 9) return false;
+    s.fed = (uint32_t)v;
+    return true;
+  }
   return false;
 }
 
@@ -143,12 +168,13 @@ size_t settingsToText(const Settings& s, char* out, size_t n) {
                      "proj=%s\nsens=%s\nunits=%s\nreading=%s\nmount=%s\ndist_ft=%.2f\n"
                      "offset_mm=%.1f\nahead_mm=%.1f\nauto=%d\nwifi=%d\ncal=%.5f\nbatt_cal=%.4f\n"
                      "k_paintball=%.4f\nk_dart=%.4f\nbacklight_s=%u\nauto_off_min=%u\n"
-                     "radar_hold_s=%u\nwifi_pass=%s\n",
+                     "radar_hold_s=%u\nwifi_pass=%s\nink=%s\npet_name=%s\nfed=%lu\n",
                      projectileName(s.proj), sensitivityName(s.sens), unitsName(s.units),
                      readingName(s.reading), mountName(s.mount), s.dist_ft, s.offset_mm,
                      s.ahead_mm, s.auto_read ? 1 : 0, s.wifi ? 1 : 0, s.cal, s.batt_cal,
                      s.k_paintball, s.k_dart, (unsigned)s.backlight_s, (unsigned)s.auto_off_min,
-                     (unsigned)s.radar_hold_s, s.wifi_pass);
+                     (unsigned)s.radar_hold_s, s.wifi_pass, inkName(s.ink), s.pet_name,
+                     (unsigned long)s.fed);
   if (len < 0) return 0;
   return (size_t)len < n ? (size_t)len : (n ? n - 1 : 0);
 }
@@ -181,13 +207,15 @@ size_t settingsToJson(const Settings& s, char* out, size_t n) {
                      "\"mount\":\"%s\",\"dist_ft\":%.2f,\"offset_mm\":%.1f,\"ahead_mm\":%.1f,"
                      "\"auto\":%s,\"wifi\":%s,\"cal\":%.5f,\"batt_cal\":%.4f,"
                      "\"k_paintball\":%.4f,\"k_dart\":%.4f,\"backlight_s\":%u,\"auto_off_min\":%u,"
-                     "\"radar_hold_s\":%u,\"wifi_locked\":%s}",
+                     "\"radar_hold_s\":%u,\"wifi_locked\":%s,\"ink\":\"%s\",\"pet_name\":\"%s\","
+                     "\"fed\":%lu}",
                      projectileName(s.proj), sensitivityName(s.sens), unitsName(s.units),
                      readingName(s.reading), mountName(s.mount), s.dist_ft, s.offset_mm,
                      s.ahead_mm, s.auto_read ? "true" : "false", s.wifi ? "true" : "false", s.cal,
                      s.batt_cal, s.k_paintball, s.k_dart, (unsigned)s.backlight_s,
                      (unsigned)s.auto_off_min, (unsigned)s.radar_hold_s,
-                     s.wifi_pass[0] ? "true" : "false");
+                     s.wifi_pass[0] ? "true" : "false", inkName(s.ink), s.pet_name,
+                     (unsigned long)s.fed);
   if (len < 0) return 0;
   return (size_t)len < n ? (size_t)len : (n ? n - 1 : 0);
 }

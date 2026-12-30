@@ -1,6 +1,8 @@
 # Host test and tool binaries
 tests/host/test_dsp
 tests/host/test_app
+tests/host/test_screens
+tests/host/preview
 tests/host/replay
 *.o
 

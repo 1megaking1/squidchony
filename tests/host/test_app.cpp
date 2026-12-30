@@ -73,7 +73,7 @@ void testSettings() {
   settingsSet(s, "cal", "1.012");
   settingsSet(s, "auto", "1");
 
-  char text[512];
+  char text[SETTINGS_TEXT_MAX];
   settingsToText(s, text, sizeof text);
   Settings t;
   int n = settingsFromText(t, text);
@@ -83,11 +83,47 @@ void testSettings() {
   check(settingsFromText(t, "garbage\nproj=paintball\r\n=x\n") == 1 && t.proj == Projectile::Paintball,
         "bad lines in the file are skipped");
 
-  char json[512];
+  char json[SETTINGS_JSON_MAX];
   size_t len = settingsToJson(s, json, sizeof json);
   check(len > 50 && strstr(json, "\"proj\":\"dart\"") && strstr(json, "\"auto\":true") &&
             !strstr(json, "paintball1"),
         "settings JSON (and no password in it)");
+
+  check(settingsSet(s, "ink", "grape") && s.ink == 2 && !settingsSet(s, "ink", "olive") && s.ink == 2,
+        "set the ink; an unknown ink is refused");
+  check(settingsSet(s, "pet_name", "Inky Jr.") && !strcmp(s.pet_name, "Inky Jr."), "rename the squid");
+  check(!settingsSet(s, "pet_name", "") && !settingsSet(s, "pet_name", "ThirteenChars") &&
+            !settingsSet(s, "pet_name", "a\"b") && !settingsSet(s, "pet_name", " x") &&
+            !settingsSet(s, "pet_name", "Zo\xc3\xab") && !strcmp(s.pet_name, "Inky Jr."),
+        "names that are empty, too long or can't be drawn are refused");
+  check(settingsSet(s, "fed", "123456789") && s.fed == 123456789u && !settingsSet(s, "fed", "-1") &&
+            !settingsSet(s, "fed", "12x") && !settingsSet(s, "fed", "9999999999") && s.fed == 123456789u,
+        "the squid's shot count is a plain number");
+  settingsToText(s, text, sizeof text);
+  Settings u;
+  settingsFromText(u, text);
+  check(u.ink == 2 && !strcmp(u.pet_name, "Inky Jr.") && u.fed == 123456789u, "the squid survives a save and load");
+  settingsSet(s, "ink", "surprise");
+  bool fresh = true, all[INK_PACKS] = {};
+  for (int id = 1; id < 40; id++) {
+    fresh = fresh && inkPack(s, (uint16_t)id) < INK_PACKS && inkPack(s, (uint16_t)id) != inkPack(s, (uint16_t)(id + 1));
+    all[inkPack(s, (uint16_t)id)] = true;
+  }
+  for (bool a : all) fresh = fresh && a;
+  check(fresh, "surprise ink changes with every string and uses every pack");
+
+  // The longest values there are, to be sure nothing gets cut off.
+  Settings big;
+  const char* const longest[][2] = {
+      {"proj", "paintball"}, {"mount", "downrange"}, {"reading", "chrono"}, {"sens", "normal"},
+      {"dist_ft", "20"}, {"offset_mm", "300"}, {"ahead_mm", "-100"}, {"backlight_s", "3600"},
+      {"auto_off_min", "240"}, {"radar_hold_s", "3600"}, {"wifi_pass", "12345678901234567890123"},
+      {"ink", "bubblegum"}, {"pet_name", "Sir Inks-alo"}, {"fed", "999999999"}};
+  bool set = true;
+  for (const auto& kv : longest) set = settingsSet(big, kv[0], kv[1]) && set;
+  check(set && settingsToText(big, text, sizeof text) < sizeof text - 64 && strstr(text, "fed=999999999\n") &&
+            settingsToJson(big, json, sizeof json) < sizeof json - 64 && json[strlen(json) - 1] == '}',
+        "the longest settings fit their buffers");
 
   dsp::Config c = toDspConfig(s);
   check(c.mount == 1 && near(c.k_default, s.k_dart, 1e-6f) && c.detect_db < 15.0f,

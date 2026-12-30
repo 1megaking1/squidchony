@@ -36,7 +36,7 @@ bool loadSettings(Settings& s) {
   if (!fs_ok) return false;
   File f = LittleFS.open(SETTINGS_PATH, "r");
   if (!f) return false;
-  char buf[768];
+  char buf[SETTINGS_TEXT_MAX];
   size_t n = f.read((uint8_t*)buf, sizeof(buf) - 1);
   f.close();
   buf[n] = '\0';
@@ -45,7 +45,7 @@ bool loadSettings(Settings& s) {
 
 bool saveSettings(const Settings& s) {
   if (!fs_ok) return false;
-  char buf[768];
+  char buf[SETTINGS_TEXT_MAX];
   size_t n = settingsToText(s, buf, sizeof buf);
   File f = LittleFS.open(SETTINGS_TMP, "w");
   if (!f) return false;

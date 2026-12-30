@@ -99,7 +99,7 @@ void handleState() {
   app::touch();  // the page polls while it is open: someone is using the chrono
   app::Live l = app::live();
   const ShotString& cur = app::shots.current();
-  char settings[640];
+  char settings[SETTINGS_JSON_MAX];
   settingsToJson(app::settings, settings, sizeof settings);
   out.begin(200, "application/json");
   out.add("{\"rev\":%lu,\"srev\":%lu,\"fw\":\"%s\",\"ssid\":", (unsigned long)app::shots.rev(),
@@ -188,6 +188,9 @@ void handleCmd() {
   } else if (c == "arm") {
     app::webArm(v == "1");
     ok = true;
+  } else if (c == "pet") {
+    app::tickle();
+    ok = true;
   } else if (c == "time") {
     uint64_t ms = strtoull(v.c_str(), nullptr, 10);
     ok = ms > 1600000000000ull;
@@ -226,9 +229,9 @@ void handleSet() {
     app::settingsChanged();
     app::touch();
   }
-  char settings[640];
+  char settings[SETTINGS_JSON_MAX];
   settingsToJson(app::settings, settings, sizeof settings);
-  char buf[820];
+  char buf[SETTINGS_JSON_MAX + 160];
   snprintf(buf, sizeof buf, "{\"ok\":%s,\"bad\":[%s],\"settings\":%s}", bl ? "false" : "true", bad,
            settings);
   sendJson(buf);

@@ -1,0 +1,20 @@
+"""Little pixel pictures: status icons and the things that float around the squid."""
+ICONS = {
+    "heart": [".oo.oo.", "orworro", "orrrrro", "orrrrro", ".orrro.", "..oro..", "...o..."],
+    "heart_empty": [".......", ".ww.ww.", ".wwwww.", ".wwwww.", "..www..", "...w...", "......."],
+    "zed": ["wwwww", "...w.", "..w..", ".w...", "wwwww"],
+    "spark": ["..w..", "..w..", "wwwww", "..w..", "..w.."],
+    "star": ["...o...", "..ogo..", "ooogooo", "ogggggo", ".ogggo.", "oggoggo", "oo...oo"],
+    "note": ["..oooo.", "..otto.", "..otot.", "..oo.o.", ".ooo...", "otto...", ".oo...."],
+    "question": [".www.", "ww.ww", "...ww", "..ww.", "..ww.", ".....", "..ww."],
+    "bang": ["ww", "ww", "ww", "ww", "..", "ww"],
+    "sweat": ["..c..", ".ccc.", "cwccc", "ccccC", ".cCC."],
+    "waves": ["...w..w", "..w..w.", ".w..w..", ".w..w..", ".w..w..", "..w..w.", "...w..w"],
+    "drop": ["..a..", ".aaa.", "ahaaa", "aaaas", ".ass."],
+    "paint": ["..ooo..", ".oaaao.", "oahaaao", "oaaaaao", "oaaaaso", ".oasso.", "..ooo.."],
+    "dart": ["......oo...", "oooooottto.", "occcccttwto", "occcccttwto", "oooooottto.", "......oo..."],
+    "wifi": [".wwwww.", "w.....w", "..www..", ".w...w.", ".......", "...w...", "...w..."],
+    "auto": ["..www..", ".w...w.", "w..w..w", "w..ww.w", "w.....w", ".w...w.", "..www.."],
+    "left": ["...w", "..ww", ".www", "wwww", ".www", "..ww", "...w"],
+    "right": ["w...", "ww..", "www.", "wwww", "www.", "ww..", "w..."],
+}

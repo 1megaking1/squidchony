@@ -45,6 +45,7 @@ void clearAll();
 // too few shots or the change would be implausible (over 10%).
 bool calibrate(float ref_mps);
 void webArm(bool on);
+void tickle();    // the squid giggles
 void touch();     // user activity: keeps the screen on and the chrono from switching off
 void powerOff();  // switch off (after saving) on the next pass through the main loop
 

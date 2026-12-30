@@ -32,7 +32,7 @@ state = {
                  "mount": "downrange", "dist_ft": 3.0, "offset_mm": 40.0, "ahead_mm": 20.0,
                  "auto": False, "wifi": True, "cal": 1.0, "batt_cal": 1.0, "k_paintball": 0.022,
                  "k_dart": 0.098, "backlight_s": 120, "auto_off_min": 15, "radar_hold_s": 60,
-                 "wifi_locked": False},
+                 "wifi_locked": False, "ink": "bubblegum", "pet_name": "Chrony", "fed": 23},
     "strings": [],
     "deleted": [],
 }
@@ -94,6 +94,7 @@ def shooter():
                     continue
                 t = int((time.time() - state["boot_t"]) * 1000)
                 current()["shots"].append(make_shot(random.gauss(86.5, 0.5), t))
+                state["settings"]["fed"] += 1
                 bump()
 
 
@@ -199,7 +200,7 @@ class Handler(BaseHTTPRequestHandler):
             bump(True)
         elif c == "arm":
             state["armed_until"] = time.time() + 60 if v == "1" else 0
-        elif c == "time":
+        elif c in ("time", "pet"):
             pass
         elif c == "off":
             print("mock chrono: switched off (pretend)")
