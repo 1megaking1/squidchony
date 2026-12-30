@@ -14,10 +14,15 @@ compiles it on every push and keeps the `.uf2` as a build artifact.
 3. Tools > Board > **Raspberry Pi Pico 2W**. Tools > Flash Size > **4MB (Sketch: 3MB,
    FS: 1MB)**, or anything with a filesystem. Without one, shots and settings are forgotten at
    power-off and the screen says "No flash storage set up".
-4. Open `firmware/squidchrony/squidchrony.ino` and upload. Or hold BOOTSEL while plugging in
-   the Pico and copy the `.uf2` from a CI run onto the drive that appears.
+4. Open `firmware/squidchrony/squidchrony.ino` and upload.
 
-With arduino-cli: `arduino-cli compile --fqbn rp2040:rp2040:rpipico2w firmware/squidchrony`.
+Without the Arduino IDE: on GitHub open Actions, then the newest build, and download
+`squidchrony-firmware` under Artifacts (a zip; you have to be signed in). Hold BOOTSEL while
+plugging in the Pico and copy the `.uf2` from the zip onto the drive that appears. It is built
+with the 1 MB filesystem.
+
+With arduino-cli:
+`arduino-cli compile --fqbn rp2040:rp2040:rpipico2w:flash=4194304_1048576 firmware/squidchrony`.
 
 ## How it's split up
 

@@ -30,8 +30,9 @@ jobs:
           arduino-cli core update-index
           arduino-cli core install rp2040:rp2040
           arduino-cli lib install "Adafruit ST7735 and ST7789 Library" "Adafruit GFX Library"
+      # 3 MB for the program and 1 MB for files: without the files, shots and settings are lost at power-off.
       - name: Compile
-        run: arduino-cli compile --fqbn rp2040:rp2040:rpipico2w --warnings default --output-dir build firmware/squidchrony
+        run: arduino-cli compile --fqbn rp2040:rp2040:rpipico2w:flash=4194304_1048576 --warnings default --output-dir build firmware/squidchrony
       - name: Keep the firmware file
         uses: actions/upload-artifact@v4
         with:

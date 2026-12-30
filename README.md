@@ -63,7 +63,8 @@ hardware is built.
 
 - Firmware: see [docs/firmware.md](docs/firmware.md#building-and-flashing). In the Arduino IDE
   choose Raspberry Pi Pico 2W and a Flash Size with a filesystem (for example "4MB (Sketch:
-  3MB, FS: 1MB)"). Or download the `.uf2` from the latest CI run.
+  3MB, FS: 1MB)"). Or use the ready-made `.uf2`, which is built that way: on GitHub, Actions >
+  the newest build > Artifacts > `squidchrony-firmware`.
 - Tests on a PC: `make -C tests/host` (needs g++). `./tests/host/test_dsp 200` runs more
   trials; `./tests/host/test_dsp dump 0 25` prints the frames and fit stages of one shot.
 - Phone page without hardware: `python3 tools/mock_chrono.py`, then open
