@@ -104,7 +104,7 @@ diode; the firmware then holds it on with GP15 and lets go of it to switch off. 
   switching on (stuck, 10 s). It stops measuring, saves settings and the log, stops Wi-Fi and
   drops GP15. If the Pico is still running a moment later, MODE is still held or it's on USB
   power, and the screen says which.
-- **The radar** (GP16) is on while measuring is wanted (READ held, Auto read, the phone's
+- **The radar** (GP13) is on while measuring is wanted (READ held, Auto read, the phone's
   Measure) and for `radar_hold_s` after. Measuring starts 0.5 s after it powers up; the
   background is then relearned, since the noise it learned before belongs to a radar that was
   off. While it's off the frame loop idles.

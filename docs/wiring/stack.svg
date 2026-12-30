@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 1256" width="1320" height="1256" role="img" font-family="-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif">
+<title>How the boards stack in the case, seen from the side</title>
+<rect width="1320" height="1256" fill="#fff"/>
+<text x="70.0" y="75.5" font-size="50" fill="#15172b" text-anchor="start" font-weight="800">How it stacks up</text>
+<text x="70.0" y="116.4" font-size="24" fill="#4a4f68" text-anchor="start" font-weight="500">Seen from the side, to scale. The top of this picture is the front of the chrono.</text>
+<rect x="69.4" y="220.0" width="861.3" height="393.3" rx="6" fill="#fff4e8"/>
+<rect x="69.4" y="626.8" width="861.3" height="259.2" rx="6" fill="#eef3ff"/>
+<rect x="69.4" y="218.2" width="861.3" height="8.1" rx="3" fill="#7bdcb5" stroke="#0b0c10" stroke-width="2"/>
+<rect x="69.4" y="886.0" width="861.3" height="18.0" rx="4" fill="#c9ccd6" stroke="#0b0c10" stroke-width="2"/>
+<rect x="69.4" y="292.0" width="10.8" height="325.8" rx="3" fill="#d9822b"/>
+<rect x="919.9" y="292.0" width="10.8" height="325.8" rx="3" fill="#d9822b"/>
+<rect x="69.4" y="613.3" width="861.3" height="13.5" rx="3" fill="#d9822b" stroke="#0b0c10" stroke-width="2"/>
+<rect x="261.6" y="261.4" width="225.0" height="63.0" rx="5" fill="#0f7a4a" stroke="#0b0c10" stroke-width="2"/>
+<rect x="279.6" y="256.4" width="37.8" height="7.0" rx="2" fill="#e3a34b"/>
+<rect x="330.0" y="256.4" width="37.8" height="7.0" rx="2" fill="#e3a34b"/>
+<rect x="380.4" y="256.4" width="37.8" height="7.0" rx="2" fill="#e3a34b"/>
+<rect x="430.8" y="256.4" width="37.8" height="7.0" rx="2" fill="#e3a34b"/>
+<text x="374.1" y="305.4" font-size="28" fill="#fff" text-anchor="middle" font-weight="800">RADAR</text>
+<rect x="338.1" y="324.4" width="72.0" height="76.5" rx="3" fill="#23252f" stroke="#0b0c10" stroke-width="2"/>
+<text x="374.1" y="370.1" font-size="20" fill="#fff" text-anchor="middle" font-weight="700">socket</text>
+<path d="M271.0 415.3L271.0 451.3" fill="none" stroke="#9aa0b5" stroke-width="5" stroke-linejoin="round"/>
+<path d="M294.4 415.3L294.4 451.3" fill="none" stroke="#9aa0b5" stroke-width="5" stroke-linejoin="round"/>
+<rect x="244.4" y="418.9" width="76.5" height="99.9" rx="5" fill="#3a4aa8" stroke="#0b0c10" stroke-width="2"/>
+<text x="282.7" y="501.4" font-size="25" fill="#fff" text-anchor="middle" font-weight="800">C15</text>
+<path d="M362.4 415.3L362.4 451.3" fill="none" stroke="#9aa0b5" stroke-width="5" stroke-linejoin="round"/>
+<path d="M385.8 415.3L385.8 451.3" fill="none" stroke="#9aa0b5" stroke-width="5" stroke-linejoin="round"/>
+<rect x="326.8" y="418.9" width="94.5" height="140.4" rx="5" fill="#3a4aa8" stroke="#0b0c10" stroke-width="2"/>
+<text x="374.1" y="501.4" font-size="25" fill="#fff" text-anchor="middle" font-weight="800">C18</text>
+<path d="M225.2 415.3L225.2 451.3" fill="none" stroke="#9aa0b5" stroke-width="5" stroke-linejoin="round"/>
+<path d="M248.6 415.3L248.6 451.3" fill="none" stroke="#9aa0b5" stroke-width="5" stroke-linejoin="round"/>
+<rect x="215.2" y="433.3" width="43.4" height="45.0" rx="5" fill="#4b4f66" stroke="#0b0c10" stroke-width="2"/>
+<path d="M602.4 415.3L602.4 451.3" fill="none" stroke="#9aa0b5" stroke-width="5" stroke-linejoin="round"/>
+<path d="M625.8 415.3L625.8 451.3" fill="none" stroke="#9aa0b5" stroke-width="5" stroke-linejoin="round"/>
+<rect x="589.4" y="418.9" width="49.5" height="95.4" rx="5" fill="#3a4aa8" stroke="#0b0c10" stroke-width="2"/>
+<text x="614.1" y="499.7" font-size="20" fill="#fff" text-anchor="middle" font-weight="800">C4</text>
+<rect x="473.5" y="415.3" width="5.4" height="23.4" rx="0" fill="#c9a227"/>
+<rect x="496.9" y="415.3" width="5.4" height="23.4" rx="0" fill="#c9a227"/>
+<rect x="520.3" y="415.3" width="5.4" height="23.4" rx="0" fill="#c9a227"/>
+<rect x="543.7" y="415.3" width="5.4" height="23.4" rx="0" fill="#c9a227"/>
+<rect x="567.1" y="415.3" width="5.4" height="23.4" rx="0" fill="#c9a227"/>
+<rect x="459.8" y="437.8" width="125.7" height="12.6" rx="2" fill="#1d4fa8" stroke="#0b0c10" stroke-width="2"/>
+<rect x="500.2" y="450.4" width="45.0" height="23.4" rx="3" fill="#0b0c10" stroke="#0b0c10" stroke-width="2"/>
+<text x="481.3" y="473.4" font-size="22" fill="#15172b" text-anchor="middle" font-weight="800">U1</text>
+<path d="M728.2 415.3L728.2 451.3" fill="none" stroke="#9aa0b5" stroke-width="5" stroke-linejoin="round"/>
+<path d="M751.6 415.3L751.6 451.3" fill="none" stroke="#9aa0b5" stroke-width="5" stroke-linejoin="round"/>
+<rect x="718.1" y="433.3" width="43.4" height="45.0" rx="5" fill="#4b4f66" stroke="#0b0c10" stroke-width="2"/>
+<path d="M773.9 415.3L773.9 451.3" fill="none" stroke="#9aa0b5" stroke-width="5" stroke-linejoin="round"/>
+<path d="M797.3 415.3L797.3 451.3" fill="none" stroke="#9aa0b5" stroke-width="5" stroke-linejoin="round"/>
+<rect x="739.2" y="447.7" width="92.8" height="143.1" rx="5" fill="#4b4f66" stroke="#0b0c10" stroke-width="2"/>
+<rect x="739.2" y="532.3" width="92.8" height="58.5" rx="3" fill="#d9dce6" stroke="#0b0c10" stroke-width="2"/>
+<text x="785.6" y="501.4" font-size="25" fill="#fff" text-anchor="middle" font-weight="800">Q2</text>
+<path d="M522.4 415.3L522.4 451.3" fill="none" stroke="#9aa0b5" stroke-width="5" stroke-linejoin="round"/>
+<path d="M545.8 415.3L545.8 451.3" fill="none" stroke="#9aa0b5" stroke-width="5" stroke-linejoin="round"/>
+<rect x="509.4" y="418.9" width="49.5" height="95.4" rx="5" fill="#3a4aa8" stroke="#0b0c10" stroke-width="2"/>
+<text x="534.1" y="499.7" font-size="20" fill="#fff" text-anchor="middle" font-weight="800">C19</text>
+<rect x="100.0" y="400.9" width="800.1" height="14.4" rx="3" fill="#15161b" stroke="#0b0c10" stroke-width="2"/>
+<path d="M431.0 699.7L431.0 735.7" fill="none" stroke="#9aa0b5" stroke-width="5" stroke-linejoin="round"/>
+<path d="M454.4 699.7L454.4 735.7" fill="none" stroke="#9aa0b5" stroke-width="5" stroke-linejoin="round"/>
+<rect x="404.4" y="703.3" width="76.5" height="99.9" rx="5" fill="#3a4aa8" stroke="#0b0c10" stroke-width="2"/>
+<text x="442.7" y="785.9" font-size="25" fill="#fff" text-anchor="middle" font-weight="800">C11</text>
+<path d="M705.3 699.7L705.3 735.7" fill="none" stroke="#9aa0b5" stroke-width="5" stroke-linejoin="round"/>
+<path d="M728.7 699.7L728.7 735.7" fill="none" stroke="#9aa0b5" stroke-width="5" stroke-linejoin="round"/>
+<rect x="695.3" y="717.7" width="43.4" height="45.0" rx="5" fill="#4b4f66" stroke="#0b0c10" stroke-width="2"/>
+<path d="M796.7 699.7L796.7 735.7" fill="none" stroke="#9aa0b5" stroke-width="5" stroke-linejoin="round"/>
+<path d="M820.1 699.7L820.1 735.7" fill="none" stroke="#9aa0b5" stroke-width="5" stroke-linejoin="round"/>
+<rect x="762.0" y="732.1" width="92.8" height="143.1" rx="5" fill="#4b4f66" stroke="#0b0c10" stroke-width="2"/>
+<rect x="762.0" y="816.7" width="92.8" height="58.5" rx="3" fill="#d9dce6" stroke="#0b0c10" stroke-width="2"/>
+<text x="808.4" y="785.9" font-size="25" fill="#fff" text-anchor="middle" font-weight="800">Q1</text>
+<path d="M796.7 699.7L796.7 735.7" fill="none" stroke="#9aa0b5" stroke-width="5" stroke-linejoin="round"/>
+<path d="M820.1 699.7L820.1 735.7" fill="none" stroke="#9aa0b5" stroke-width="5" stroke-linejoin="round"/>
+<rect x="762.0" y="732.1" width="92.8" height="143.1" rx="5" fill="#4b4f66" stroke="#0b0c10" stroke-width="2"/>
+<rect x="762.0" y="816.7" width="92.8" height="58.5" rx="3" fill="#d9dce6" stroke="#0b0c10" stroke-width="2"/>
+<text x="808.4" y="785.9" font-size="25" fill="#fff" text-anchor="middle" font-weight="800">Q1 U2</text>
+<path d="M636.7 699.7L636.7 735.7" fill="none" stroke="#9aa0b5" stroke-width="5" stroke-linejoin="round"/>
+<path d="M660.1 699.7L660.1 735.7" fill="none" stroke="#9aa0b5" stroke-width="5" stroke-linejoin="round"/>
+<rect x="626.7" y="717.7" width="43.4" height="45.0" rx="5" fill="#4b4f66" stroke="#0b0c10" stroke-width="2"/>
+<path d="M705.3 699.7L705.3 735.7" fill="none" stroke="#9aa0b5" stroke-width="5" stroke-linejoin="round"/>
+<path d="M728.7 699.7L728.7 735.7" fill="none" stroke="#9aa0b5" stroke-width="5" stroke-linejoin="round"/>
+<rect x="695.3" y="717.7" width="43.4" height="45.0" rx="5" fill="#4b4f66" stroke="#0b0c10" stroke-width="2"/>
+<rect x="170.2" y="699.7" width="5.4" height="23.4" rx="0" fill="#c9a227"/>
+<rect x="193.6" y="699.7" width="5.4" height="23.4" rx="0" fill="#c9a227"/>
+<rect x="217.0" y="699.7" width="5.4" height="23.4" rx="0" fill="#c9a227"/>
+<rect x="240.4" y="699.7" width="5.4" height="23.4" rx="0" fill="#c9a227"/>
+<rect x="263.8" y="699.7" width="5.4" height="23.4" rx="0" fill="#c9a227"/>
+<rect x="287.2" y="699.7" width="5.4" height="23.4" rx="0" fill="#c9a227"/>
+<rect x="310.6" y="699.7" width="5.4" height="23.4" rx="0" fill="#c9a227"/>
+<rect x="334.0" y="699.7" width="5.4" height="23.4" rx="0" fill="#c9a227"/>
+<rect x="357.4" y="699.7" width="5.4" height="23.4" rx="0" fill="#c9a227"/>
+<rect x="380.8" y="699.7" width="5.4" height="23.4" rx="0" fill="#c9a227"/>
+<rect x="404.2" y="699.7" width="5.4" height="23.4" rx="0" fill="#c9a227"/>
+<rect x="427.6" y="699.7" width="5.4" height="23.4" rx="0" fill="#c9a227"/>
+<rect x="451.0" y="699.7" width="5.4" height="23.4" rx="0" fill="#c9a227"/>
+<rect x="474.4" y="699.7" width="5.4" height="23.4" rx="0" fill="#c9a227"/>
+<rect x="497.8" y="699.7" width="5.4" height="23.4" rx="0" fill="#c9a227"/>
+<rect x="521.2" y="699.7" width="5.4" height="23.4" rx="0" fill="#c9a227"/>
+<rect x="544.6" y="699.7" width="5.4" height="23.4" rx="0" fill="#c9a227"/>
+<rect x="568.0" y="699.7" width="5.4" height="23.4" rx="0" fill="#c9a227"/>
+<rect x="591.4" y="699.7" width="5.4" height="23.4" rx="0" fill="#c9a227"/>
+<rect x="156.0" y="722.2" width="459.0" height="12.6" rx="2" fill="#0f7a4a" stroke="#0b0c10" stroke-width="2"/>
+<rect x="156.0" y="734.8" width="63.0" height="23.4" rx="3" fill="#c9ccd6" stroke="#0b0c10" stroke-width="2"/>
+<text x="298.0" y="757.8" font-size="22" fill="#15172b" text-anchor="middle" font-weight="800">PICO</text>
+<path d="M568.1 699.7L568.1 735.7" fill="none" stroke="#9aa0b5" stroke-width="5" stroke-linejoin="round"/>
+<path d="M591.5 699.7L591.5 735.7" fill="none" stroke="#9aa0b5" stroke-width="5" stroke-linejoin="round"/>
+<rect x="555.1" y="703.3" width="49.5" height="95.4" rx="5" fill="#3a4aa8" stroke="#0b0c10" stroke-width="2"/>
+<text x="579.8" y="784.1" font-size="20" fill="#fff" text-anchor="middle" font-weight="800">C12</text>
+<rect x="100.0" y="685.3" width="800.1" height="14.4" rx="3" fill="#15161b" stroke="#0b0c10" stroke-width="2"/>
+<rect x="109.0" y="807.7" width="531.0" height="50.4" rx="5" fill="#2b2e3f" stroke="#0b0c10" stroke-width="2"/>
+<rect x="172.0" y="844.6" width="378.0" height="13.5" rx="2" fill="#64d2ff" stroke="#0b0c10" stroke-width="2"/>
+<text x="370.0" y="833.2" font-size="24" fill="#fff" text-anchor="middle" font-weight="800">SCREEN</text>
+<rect x="131.7" y="415.3" width="28.0" height="270.0" rx="4" fill="#f2f4fa" stroke="#0b0c10" stroke-width="2"/>
+<rect x="840.4" y="415.3" width="28.0" height="270.0" rx="4" fill="#f2f4fa" stroke="#0b0c10" stroke-width="2"/>
+<path d="M683.2 415.3L683.2 589.0L665.2 607.0L665.2 643.0L647.2 661.0L647.2 685.3" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
+<path d="M683.2 415.3L683.2 589.0L665.2 607.0L665.2 643.0L647.2 661.0L647.2 685.3" fill="none" stroke="#8b93a7" stroke-width="5" stroke-linejoin="round"/>
+<path d="M690.9 415.3L690.9 589.0L672.9 607.0L672.9 643.0L654.9 661.0L654.9 685.3" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
+<path d="M690.9 415.3L690.9 589.0L672.9 607.0L672.9 643.0L654.9 661.0L654.9 685.3" fill="none" stroke="#64d2ff" stroke-width="5" stroke-linejoin="round"/>
+<path d="M698.5 415.3L698.5 589.0L680.5 607.0L680.5 643.0L662.5 661.0L662.5 685.3" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
+<path d="M698.5 415.3L698.5 589.0L680.5 607.0L680.5 643.0L662.5 661.0L662.5 685.3" fill="none" stroke="#32d74b" stroke-width="5" stroke-linejoin="round"/>
+<path d="M706.1 415.3L706.1 589.0L688.1 607.0L688.1 643.0L670.1 661.0L670.1 685.3" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
+<path d="M706.1 415.3L706.1 589.0L688.1 607.0L688.1 643.0L670.1 661.0L670.1 685.3" fill="none" stroke="#8b93a7" stroke-width="5" stroke-linejoin="round"/>
+<path d="M713.8 415.3L713.8 589.0L695.8 607.0L695.8 643.0L677.8 661.0L677.8 685.3" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
+<path d="M713.8 415.3L713.8 589.0L695.8 607.0L695.8 643.0L677.8 661.0L677.8 685.3" fill="none" stroke="#ff3b30" stroke-width="5" stroke-linejoin="round"/>
+<path d="M214.1 415.3L214.1 613.3" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round"/>
+<path d="M214.1 415.3L214.1 613.3" fill="none" stroke="#15172b" stroke-width="5.5" stroke-linejoin="round"/>
+<circle cx="214.1" cy="613.3" r="8.0" fill="#15172b"/>
+<path d="M912.1 222.7L940.6 222.7L956.1 206.5" fill="none" stroke="#9aa0b5" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="3 6"/>
+<text x="970.1" y="215.6" font-size="26" fill="#15172b" text-anchor="start" font-weight="800">Window</text>
+<text x="970.1" y="243.8" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">plain plastic, no metal</text>
+<text x="970.1" y="270.9" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">0.6 mm thin or 3.8 mm thick</text>
+<path d="M492.6 315.4L940.6 315.4L956.1 315.4" fill="none" stroke="#9aa0b5" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="3 6"/>
+<text x="970.1" y="324.5" font-size="26" fill="#15172b" text-anchor="start" font-weight="800">Radar module</text>
+<text x="970.1" y="352.8" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">plugs into the BACK of</text>
+<text x="970.1" y="379.8" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">the radar board</text>
+<path d="M912.1 408.1L940.6 408.1L956.1 408.1" fill="none" stroke="#9aa0b5" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="3 6"/>
+<text x="970.1" y="417.2" font-size="26" fill="#15172b" text-anchor="start" font-weight="800">Radar board</text>
+<text x="970.1" y="445.5" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">amplifier, quiet 5 V and Q2</text>
+<path d="M872.4 499.0L940.6 499.0L956.1 499.0" fill="none" stroke="#9aa0b5" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="3 6"/>
+<text x="970.1" y="508.1" font-size="26" fill="#15172b" text-anchor="start" font-weight="800">30 mm nylon spacers</text>
+<text x="970.1" y="536.4" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">in the corner holes (M2)</text>
+<path d="M912.1 619.6L940.6 619.6L956.1 589.0" fill="none" stroke="#9aa0b5" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="3 6"/>
+<text x="970.1" y="598.1" font-size="26" fill="#15172b" text-anchor="start" font-weight="800">Grounded copper plate</text>
+<text x="970.1" y="626.4" font-size="21" fill="#8a4b0a" text-anchor="start" font-weight="500">foil on plastic, up the sides too</text>
+<text x="970.1" y="653.4" font-size="21" fill="#8a4b0a" text-anchor="start" font-weight="500">ground it at ONE point:</text>
+<text x="970.1" y="680.4" font-size="21" fill="#8a4b0a" text-anchor="start" font-weight="500">hole 3E on the radar board</text>
+<path d="M912.1 692.5L940.6 692.5L956.1 715.0" fill="none" stroke="#9aa0b5" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="3 6"/>
+<text x="970.1" y="724.1" font-size="26" fill="#15172b" text-anchor="start" font-weight="800">Main board</text>
+<text x="970.1" y="752.4" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">the controller, its parts</text>
+<text x="970.1" y="779.4" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">facing you</text>
+<path d="M649.0 823.0L940.6 823.0L956.1 823.0" fill="none" stroke="#9aa0b5" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="3 6"/>
+<text x="970.1" y="832.1" font-size="26" fill="#15172b" text-anchor="start" font-weight="800">Screen</text>
+<text x="970.1" y="860.4" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">faces you</text>
+<path d="M912.1 895.0L940.6 895.0L956.1 895.0" fill="none" stroke="#9aa0b5" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="3 6"/>
+<text x="970.1" y="904.1" font-size="26" fill="#15172b" text-anchor="start" font-weight="800">Back of the case</text>
+<text x="500.0" y="196.3" font-size="25" fill="#0f7a4a" text-anchor="middle" font-weight="800">↑ to the target</text>
+<text x="500.0" y="945.1" font-size="25" fill="#4a4f68" text-anchor="middle" font-weight="800">↓ you</text>
+<path d="M44.0 220.0L44.0 904.0" fill="none" stroke="#15172b" stroke-width="3" stroke-linejoin="round"/>
+<path d="M34.0 220.0L54.0 220.0" fill="none" stroke="#15172b" stroke-width="3" stroke-linejoin="round"/>
+<path d="M34.0 904.0L54.0 904.0" fill="none" stroke="#15172b" stroke-width="3" stroke-linejoin="round"/>
+<text x="26.0" y="570.4" font-size="24" fill="#15172b" text-anchor="middle" font-weight="800" transform="rotate(-90 26.0 562.0)">about 76 mm (3 in)</text>
+<circle cx="80.0" cy="988.0" r="6.0" fill="#d9822b"/>
+<text x="100.0" y="996.0" font-size="23" fill="#15172b" text-anchor="start" font-weight="800">Five wires</text>
+<text x="100.0" y="1024.3" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">go through one small hole in the copper. Twist Signal with Signal GND, and Radar + with Radar GND.</text>
+<circle cx="80.0" cy="1056.0" r="6.0" fill="#d9822b"/>
+<text x="100.0" y="1064.0" font-size="23" fill="#15172b" text-anchor="start" font-weight="800">Battery, charger and BMS</text>
+<text x="100.0" y="1092.3" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">go on the main board's side of the copper, wherever they fit.</text>
+<circle cx="80.0" cy="1124.0" r="6.0" fill="#d9822b"/>
+<text x="100.0" y="1132.0" font-size="23" fill="#15172b" text-anchor="start" font-weight="800">The Pico's Wi-Fi antenna</text>
+<text x="100.0" y="1160.3" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">is at its row 20 end. Keep foil and the battery away from it.</text>
+<circle cx="80.0" cy="1192.0" r="6.0" fill="#d9822b"/>
+<text x="100.0" y="1200.0" font-size="23" fill="#15172b" text-anchor="start" font-weight="800">Too thick?</text>
+<text x="100.0" y="1228.3" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">Put the boards side by side instead, with copper between them. The wiring stays the same.</text>
+</svg>

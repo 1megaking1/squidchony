@@ -109,7 +109,7 @@ USB-C ─ IP2326 charger ─┐  (switches only while plugged in)
                    │                          base 10k to GP15 and 100k to GND)
                    ▼ D1 1N4148
                    │
-  GP13 ──►|────────●───── MODE button ───── GND
+  GP14 ──►|────────●───── MODE button ───── GND
        D2 1N4148
 ```
 
@@ -117,8 +117,8 @@ USB-C ─ IP2326 charger ─┐  (switches only while plugged in)
   starts, sets GP15 high so that Q3 holds the gate down, and checks that MODE is still held a
   moment later, so a knock in a bag switches it straight back off. Hold MODE until the
   readings appear (about a second).
-- The Pico still reads MODE on GP13, through D2: about 0.5 V while pressed, which reads as
-  low. D2 also keeps the gate's battery voltage away from GP13 while the Pico is unpowered.
+- The Pico still reads MODE on GP14, through D2: about 0.5 V while pressed, which reads as
+  low. D2 also keeps the gate's battery voltage away from GP14 while the Pico is unpowered.
 - To switch off, the Pico saves, sets GP15 low and the 100k turns Q1 off. If MODE is still
   held, D1 keeps the power on until it's let go.
 - Off, the only drain is the BMS and charger boards, about 10–20 µA, so a charged pack lasts
@@ -138,15 +138,16 @@ USB-C ─ IP2326 charger ─┐  (switches only while plugged in)
                    ●───────┘
                    │
                    └───────── Q4 collector   (2N3904: emitter to GND,
-                                              base 10k to GP16; 100k from GP16 to GND)
+                                              base 10k to GP13; 100k from GP13 to GND)
 ```
 
 - The radar and amplifier draw about 45 mA, a third of the total. The firmware switches them
   on when you hold READ (or with Auto read, or the phone's Measure switch) and off a minute
   after you last measured (`radar_hold_s`). They need about half a second to settle; the
   firmware waits that long before it measures, then relearns the background.
-- Q2 and Q4 sit in the digital chamber with Q1 and Q3. The switched line goes through the
-  ferrite bead into the radar chamber.
+- Q2 and Q4 sit at the bottom end of the radar board, away from the amplifier. They only ever
+  switch on or off, never while a shot is being measured, so they add no noise. The switched
+  line goes through the ferrite bead before it reaches the amplifier's supply.
 
 **Pinouts.** FQP27P06 (TO-220), printed side facing you, legs down: gate, drain, source. Its
 metal tab is the drain, so keep it clear of the grounded copper foil. 2N3904 (TO-92), flat side
@@ -209,10 +210,10 @@ sit on the other.
 | GP6 | screen backlight (Lite): on/off only |
 | GP7 | screen's microSD chip select (unused for now, held high) |
 | GP12 | READ button to GND (internal pull-up) |
-| GP13 | MODE button, through D2 (internal pull-up) |
-| GP17 / GP14 | READ / MODE LEDs, through 4.7 kΩ to each 2N3904 base |
+| GP14 | MODE button, through D2 (internal pull-up) |
+| GP17 / GP16 | READ / MODE LEDs, through 4.7 kΩ to each 2N3904 base |
 | GP15 | soft power switch: high holds the chrono on (10 kΩ to Q3's base) |
-| GP16 | radar switch: high powers the radar and amplifier (10 kΩ to Q4's base) |
+| GP13 | radar switch: high powers the radar and amplifier (10 kΩ to Q4's base) |
 | GP26 (ADC0) | battery, from the 470k/100k divider, 100 nF to GND |
 | GP27 (ADC1) | radar signal from the 10k/15k divider, 1 nF to GND |
 | 3V3(OUT) | screen VIN (keep the total under 300 mA) |
@@ -230,12 +231,13 @@ the two diodes, and READ's between GND and GP12.
 
 ## Shielding and enclosure
 
-1. **Two chambers.** The radar chamber holds the CDM324, the amplifier right behind it and the
-   MCP1702. Everything else (battery, charger, BMS, the power switches, Pico, screen) goes in
-   the digital chamber.
+1. **Two chambers**, front and back, with a grounded copper plate between them: the
+   [stack drawing](wiring.md#how-it-stacks-up) shows it to scale. The radar chamber holds the
+   CDM324 and the radar board right behind it (the amplifier, the MCP1702 and the radar
+   switch). Everything else (battery, charger, BMS, Pico, screen) goes in the digital chamber.
    The USB-C opening is on the digital side.
 2. Line the radar chamber with copper tape and **ground it at one point**, at the MCP1702's
-   ground. Several ground points make loops that pick up noise.
+   ground (3E on the radar board). Several ground points make loops that pick up noise.
 3. Wires between the chambers go through one small hole. Power goes through a ferrite bead;
    twist the amplifier output wire with a ground wire.
 4. Keep the CDM324-to-amplifier wire as short as possible: it carries microvolts.
