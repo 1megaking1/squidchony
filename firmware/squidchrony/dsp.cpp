@@ -298,6 +298,7 @@ constexpr int kFrameUse = 0, kFrameSkip = 1, kFrameImpossible = 2;
 constexpr float kStraddle = 0.5f;
 constexpr float kOnsetEarly = 0.45f;
 constexpr float kOnsetSkip = 0.35f;
+constexpr float kBarrelSkip = 0.65f;
 constexpr float kMuzzleSlack = 0.0004f;  // s; the entered muzzle distance is not exact
 // Re-measuring may move a frame by at most this fraction (plus 2 bins) from its raw value.
 constexpr float kMaxShift = 0.04f;
@@ -320,12 +321,12 @@ int TrackFitter::classify(float s) const {
     if (sm > -kOnsetEarly * T && sm < kOnsetSkip * T + kMuzzleSlack) return kFrameSkip;
     return kFrameUse;
   }
-  // Beside the barrel the echo starts as the projectile leaves the muzzle at the radar. The
+  // On the barrel the echo starts as the projectile leaves the muzzle, right at the radar. The
   // first frame is often centered a little before that, but a frame centered long before it
-  // cannot exist; frames with the muzzle exit near their center are mostly the (often
-  // clipped) start of the echo and are skipped.
+  // cannot exist. So close, the start is far louder than the rest (and often clipped), and the
+  // speed the radar sees is still changing fast, so frames that hold it are skipped.
   if (s < -kOnsetEarly * T) return kFrameImpossible;
-  if (s < kOnsetSkip * T) return kFrameSkip;
+  if (s < kBarrelSkip * T) return kFrameSkip;
   return kFrameUse;
 }
 
@@ -674,7 +675,7 @@ bool TrackFitter::fit(const uint32_t* centers, const float* f_hz, const float* s
   muzzle_dt_ = downrange_ ? cfg.dist_m / V_ : 0.0f;
   tau_max_ = cfg.max_offset_m / V_;
   if (!downrange_ && cfg.offset_m > 0.0f) {
-    // Beside the barrel the offset is set by the mount and barely changes between shots.
+    // On the barrel the offset is set by the mount and barely changes between shots.
     tau0_ = cfg.offset_m / V_;
     float st = (cfg.offset_sigma_m > 0.001f ? cfg.offset_sigma_m : 0.001f) / V_;
     var_tau_ = st * st;
@@ -777,7 +778,7 @@ bool TrackFitter::fit(const uint32_t* centers, const float* f_hz, const float* s
   if (snr_db[strong] < cfg.weak_db || g.used < 8) flags |= SHOT_WEAK;
 
   // Quadratic drag gives v(x) = v0 * exp(-k x). Downrange the radar sits dist_m in front of
-  // the muzzle. Beside the barrel the radar's closest point is a little behind the muzzle.
+  // the muzzle. On the barrel the radar's closest point is a little behind the muzzle.
   if (downrange_) {
     out->v_chrono_mps = v_pass;
     out->v_muzzle_mps = v_pass * expf(k * cfg.dist_m);

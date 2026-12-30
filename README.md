@@ -21,7 +21,7 @@ hardware yet. Expect to tune things once there are real echoes to look at.
 
 - [Using the chrono](docs/using.md): buttons, screen, the squid, phone, getting good readings
 - [Wiring map](docs/wiring.md): where every part and wire goes on the solderable breadboards, a
-  table of the parts by number, how the boards stack, and what to check with a meter
+  table of the parts by number, how it all fits in the case, and what to check with a meter
 - [Hardware](docs/hardware.md): amplifier, power, pins, shielding, where to put it
 - [Firmware](docs/firmware.md): building, how it works, settings, HTTP API, what to tune
 - [Parts](bom/README.md): DigiKey list (`bom/digikey-bulk-add.txt`) and the parts from elsewhere
@@ -55,7 +55,7 @@ hardware yet. Expect to tune things once there are real echoes to look at.
 
 In simulation, with the echo 20 dB or more above the noise at 1 m, 95% of shots land within
 1 fps of the true speed. That holds for paintballs and half darts, with the radar 3 or 6 ft
-downrange or beside the barrel, at up to 16 balls a second, and next to a steady flywheel
+downrange or on the barrel, at up to 16 balls a second, and next to a steady flywheel
 tone. How strong real echoes are, especially from foam darts, is the big unknown until the
 hardware is built.
 

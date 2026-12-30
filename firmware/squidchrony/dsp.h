@@ -37,7 +37,7 @@ struct Config {
   float weak_db = 24.0f;         // shots whose strongest frame is below this are flagged weak
   float hz_per_mps = 160.94f;    // 2*f0/c times the calibration factor
   float k_default = 0.022f;      // drag constant (1/m) in dv/dx = -k*v; paintball ~0.022
-  uint8_t mount = 0;             // 0 = downrange facing the shooter, 1 = beside the barrel
+  uint8_t mount = 0;             // 0 = downrange facing the shooter, 1 = on the barrel
   float dist_m = 0.9144f;        // downrange: muzzle-to-radar distance
   uint16_t min_frames = 6;       // shortest track reported as a shot (~7.7 ms)
   uint16_t end_gap_frames = 12;  // this many frames without the target ends a track (~15 ms)
@@ -50,11 +50,11 @@ struct Config {
   float model_err_mps = 0.03f;   // per-frame error floor added to the noise (model mismatch)
   float max_angle_deg = 25.0f;   // frames seen further than this off the flight line are left out
   float max_offset_m = 0.30f;    // largest flight-line-to-radar offset the fit considers
-  // Beside the barrel: distance from the bore line to the middle of the radar's antenna,
+  // On the barrel: distance from the bore line to the middle of the radar's antenna,
   // set by the mount (0 = unknown), and how sure we are of it.
   float offset_m = 0.04f;
   float offset_sigma_m = 0.015f;
-  float muzzle_ahead_m = 0.02f;  // beside the barrel: muzzle this far in front of the antenna
+  float muzzle_ahead_m = 0.03f;  // on the barrel: muzzle this far in front of the antenna
 };
 
 struct FrameResult {
@@ -77,7 +77,7 @@ struct ShotResult {
   uint32_t first_sample;   // decimated-stream sample index of the first frame center
   uint32_t last_sample;
   uint32_t strong_sample;  // frame with the strongest echo
-  float v_chrono_mps;      // speed where it passes the radar (beside the barrel: = muzzle)
+  float v_chrono_mps;      // speed where it passes the radar (on the barrel: = muzzle)
   float v_muzzle_mps;      // estimated muzzle speed
   float sigma_mps;         // 1-sigma uncertainty of v_chrono from the fit
   float k_used;            // drag constant used for the estimate, 1/m

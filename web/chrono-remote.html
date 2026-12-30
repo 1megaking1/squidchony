@@ -417,13 +417,13 @@ a.btn { display: inline-flex; align-items: center; justify-content: center; text
           <input type="radio" name="mount" id="mountDown" value="downrange" checked><label for="mountDown">Downrange</label>
           <input type="radio" name="mount" id="mountBarrel" value="barrel"><label for="mountBarrel">On the barrel</label>
         </div>
-        <p class="hint" id="mountHint">Stand the chrono a few feet in front of the muzzle, aimed back at it, a little below the line of fire.</p>
+        <p class="hint" id="mountHint">Stand the chrono on its head, radar end up, a few feet in front of the muzzle. Aim it back at the muzzle, a little below the line of fire.</p>
       </fieldset>
       <div class="setting" id="barrelRow" hidden>
-        <span class="k">Beside the barrel</span>
+        <span class="k">Radar position</span>
         <div class="inline-input"><input id="offsetMm" type="number" inputmode="decimal" min="5" max="300" step="1" value="40" aria-label="Bore line to antenna, mm"><span>mm, bore line to the middle of the antenna</span></div>
-        <div class="inline-input"><input id="aheadMm" type="number" inputmode="decimal" min="-100" max="200" step="1" value="20" aria-label="Muzzle past the antenna, mm"><span>mm the muzzle sticks out past the antenna</span></div>
-        <p class="hint">Measure these once for your mount. They set how much the reading close to the muzzle is corrected for the angle.</p>
+        <div class="inline-input"><input id="aheadMm" type="number" inputmode="decimal" min="-100" max="200" step="1" value="30" aria-label="Muzzle past the antenna, mm"><span>mm the muzzle sticks out past the antenna</span></div>
+        <p class="hint">These fit the case in the plans. For another mount, measure both: they set how much the reading close to the muzzle is corrected for the angle.</p>
       </div>
       <div class="setting" id="distRow">
         <label class="k" for="distFt">Muzzle to chrono</label>
@@ -1399,8 +1399,8 @@ a.btn { display: inline-flex; align-items: center; justify-content: center; text
     $('distRow').hidden = barrel;
     $('barrelRow').hidden = !barrel;
     $('mountHint').textContent = barrel
-      ? 'Strap the chrono beside the barrel, aimed straight downrange, its front level with the muzzle.'
-      : 'Stand the chrono a few feet in front of the muzzle, aimed back at it, a little below the line of fire.';
+      ? 'Hold the chrono upright on top of the barrel, radar end down, about an inch behind the muzzle, with the screen facing you.'
+      : 'Stand the chrono on its head, radar end up, a few feet in front of the muzzle. Aim it back at the muzzle, a little below the line of fire.';
     $('calUnit').textContent = unitLabel();
   }
 

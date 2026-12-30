@@ -29,7 +29,7 @@ lock = threading.Lock()
 state = {
     "rev": 1, "srev": 1, "next_id": 3, "armed_until": 0.0, "lost": 0, "boot_t": time.time(),
     "settings": {"proj": "paintball", "sens": "normal", "units": "fps", "reading": "muzzle",
-                 "mount": "downrange", "dist_ft": 3.0, "offset_mm": 40.0, "ahead_mm": 20.0,
+                 "mount": "downrange", "dist_ft": 3.0, "offset_mm": 40.0, "ahead_mm": 30.0,
                  "auto": False, "wifi": True, "cal": 1.0, "batt_cal": 1.0, "k_paintball": 0.022,
                  "k_dart": 0.098, "backlight_s": 120, "auto_off_min": 15, "radar_hold_s": 60,
                  "wifi_locked": False, "ink": "bubblegum", "pet_name": "Chrony", "fed": 23},

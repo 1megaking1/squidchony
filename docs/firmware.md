@@ -79,7 +79,8 @@ and `k` come from weighted least squares, with a prior on `k` around the project
 (±30%). A coarse grid over (t_c, τ) is searched. Its best few local minima are refined, and
 outlier frames are dropped. Close to the radar the closing speed changes a lot within one
 frame, so each frame is then re-measured from the history with the predicted frequency sweep
-removed ("dechirped"). The geometry is fitted again on the re-measured frames, three times.
+removed ("dechirped"). The geometry is fitted again on the re-measured frames, three times. On
+the barrel, frames that hold the muzzle exit are left out: so close, it drowns out the rest.
 
 Results: the speed where the projectile passes the radar, the muzzle speed (downrange:
 `v_pass · exp(k · distance)`; on the barrel the pass point is just behind the muzzle), an
@@ -90,10 +91,10 @@ Meanwhile the history keeps filling, and the frame loop catches up afterwards.
 ### Power
 
 There's no power switch (docs/hardware.md). MODE switches the soft power switch on through a
-diode; the firmware then holds it on with GP15 and lets go of it to switch off. `PowerPolicy`
+diode; the firmware then holds it on with GP18 and lets go of it to switch off. `PowerPolicy`
 (`power.cpp`) makes the decisions and `squidchrony.ino` drives the pins:
 
-- **Switching on.** If MODE is down at power-up, GP15 goes high at once and the splash says
+- **Switching on.** If MODE is down at power-up, GP18 goes high at once and the splash says
   "Keep holding MODE". `setup()` waits until MODE has stayed down another 0.4 s before
   starting Wi-Fi; let go sooner and it switches off again without writing anything. Booted
   any other way (USB), it waits a second before switching the battery in and touching flash.
@@ -102,9 +103,9 @@ diode; the firmware then holds it on with GP15 and lets go of it to switch off. 
 - **Switching off:** MODE held 3 s, `c=off` from the phone, `auto_off_min` without use (a
   15 s countdown first), the battery below 6.4 V for 10 s, or MODE never let go after
   switching on (stuck, 10 s). It stops measuring, saves settings and the log, stops Wi-Fi and
-  drops GP15. If the Pico is still running a moment later, MODE is still held or it's on USB
+  drops GP18. If the Pico is still running a moment later, MODE is still held or it's on USB
   power, and the screen says which.
-- **The radar** (GP13) is on while measuring is wanted (READ held, Auto read, the phone's
+- **The radar** (GP9) is on while measuring is wanted (READ held, Auto read, the phone's
   Measure) and for `radar_hold_s` after. Measuring starts 0.5 s after it powers up; the
   background is then relearned, since the noise it learned before belongs to a radar that was
   off. While it's off the frame loop idles.
@@ -143,7 +144,7 @@ Stored as `key=value` lines in `/settings.txt`. Set any of them over the API
 | `mount` | `downrange`, `barrel` | downrange | also starts a new string |
 | `dist_ft` | 1–20 | 3.0 | downrange: muzzle to radar |
 | `offset_mm` | 5–300 | 40 | barrel: bore line to the middle of the antenna |
-| `ahead_mm` | −100–200 | 20 | barrel: muzzle in front of the antenna |
+| `ahead_mm` | −100–200 | 30 | barrel: muzzle in front of the antenna |
 | `reading` | `muzzle`, `chrono` | muzzle | what the big number shows |
 | `units` | `fps`, `ms` | fps | |
 | `ink` | `bubblegum`, `fizz`, `grape`, `razz`, `melon`, `surprise` | bubblegum | colors of the screen and the phone page; `surprise` changes with every string |

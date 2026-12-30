@@ -6,6 +6,9 @@ the published drawing of that board. Holes are written row first: 21A is row 21,
 hole 1D can't be mistaken for diode D1. Rails are L+ L- R+ R- with the row they are next to,
 e.g. R-28. Sizes are in mils (0.001 inch) unless they say mm.
 
+Everything tall lies on its side, so that the two boards fit in a case about as thick as an X-Radar.
+The radar and the power transistors reach past the left edge of their board, into the space there.
+
 To move a part, change its holes here and run tools/wiring_map.py.
 """
 import math
@@ -78,6 +81,7 @@ class Board:
         self.pos = {}    # hole -> (x, y)
         self.node = {}   # hole -> strip of copper it belongs to
         self.mounts = []  # (x, y, hole radius, ring radius)
+        self.low = []     # (first y, last y, mm): how high parts may be there
 
     def add(self, hole, x, y, node):
         self.pos[hole] = (x, y)
@@ -114,7 +118,12 @@ FLAT = {  # lying flat: length and width of the body
     "do41": (205, 107),    # 1N5817
     "bead": (175, 138),    # ferrite bead on a wire
 }
-CANS = {"e5": 5.5 * MM / 2, "e8": 8.5 * MM / 2, "e10": 10.5 * MM / 2}   # radius, with the sleeve
+CANS = {"e5": 5.5 * MM / 2}   # standing up: radius, with the sleeve
+LYING = {  # the same cans on their side: width, length, distance between the legs
+    "f5": (5.5 * MM, 12.5 * MM, 2 * MM), "f8": (8.5 * MM, 12.5 * MM, 3.5 * MM), "f10": (10.5 * MM, 17 * MM, 5 * MM),
+}
+BEND = 85                # how far from a lying can its legs go down
+UPRIGHT = {"hair": 35, "up35": 40, "up41": 54}  # a resistor or diode on one end, over its first hole: radius
 BOXES = {  # length along the legs, width
     "k15": (150, 100),     # Vishay K-series ceramic, 2.5 mm legs
     "c315": (150, 100),    # KEMET C315 ceramic
@@ -122,7 +131,13 @@ BOXES = {  # length along the legs, width
     "mks2": (283, 98),     # WIMA 22 nF film, 5 mm legs
 }
 TO92 = ((-50, -95), (15, -95), (63, -86), (103, -44), (110, 0), (103, 44), (63, 86), (15, 95), (-50, 95))
-TO220 = (78, 106, 406, 32)  # legs to the printed face, legs to the metal back, width, thickness of the metal
+TO220 = (180, 650, 414)  # lying on its printed face: length of the legs, length and width of the body
+RADAR = (984, 49)         # the module is square; its pins are this far from one edge
+HIGH = {  # how far things stand off the board, in mm
+    "res": 2, "do35": 2.2, "do41": 3, "bead": 3.7, "hair": 7, "up35": 7.5, "up41": 9, "k15": 5.5, "c315": 6, "fg24": 7, "mks2": 7,
+    "to92": 8, "to220": 5.5, "soic8": 6, "ontop": 9, "pico": 6.5, "e5": 12.5, "f5": 5.8, "f8": 8.8, "f10": 10.8, "radar": 12,
+}
+SOCKET = 4                # what a socket adds to that
 
 
 class Part:
@@ -141,6 +156,7 @@ class Part:
         """Outline of the body seen from above, or None if nothing stands on this side."""
         pts, k = [b.pos[h] for h in self.holes()], self.kind
         cx, cy = sum(p[0] for p in pts) / len(pts) + self.lean[0], sum(p[1] for p in pts) / len(pts) + self.lean[1]
+        way = {"left": (-1, 0), "right": (1, 0), "up": (0, -1), "down": (0, 1)}.get(self.face)
         if k in FLAT or k in BOXES:
             (x1, y1), (x2, y2) = pts
             ang = math.atan2(y2 - y1, x2 - x1)
@@ -150,19 +166,55 @@ class Part:
             return circle(cx, cy, CANS[k])
         if k == "to92":
             q = 1 if self.face == "left" else -1  # which way the flat side looks
-            return [(pts[1][0] + q * x, pts[1][1] + y) for x, y in TO92]
+            return [(pts[1][0] + self.lean[0] + q * x, pts[1][1] + self.lean[1] + y) for x, y in TO92]
+        if k in LYING:
+            wide, long, _ = LYING[k]
+            cx, cy = cx + way[0] * (BEND + long / 2), cy + way[1] * (BEND + long / 2)
+            return rect(cx, cy, *((long, wide) if way[0] else (wide, long)))
         if k == "to220":
-            front, back, width, _ = TO220
-            return rect(pts[1][0] + (back - front) / 2 * (1 if self.face == "left" else -1), pts[1][1], front + back, width)
+            legs, long, wide = TO220
+            return rect(pts[1][0] + way[0] * (legs + long / 2), pts[1][1], long, wide)
+        if k == "radar":
+            size, rim = RADAR
+            return rect(pts[1][0] + way[0] * (size / 2 - rim), pts[1][1], size, size)
         if k == "pico":
             return rect(cx, cy, 827, 2008)
         if k == "soic8":  # the op-amp's adapter board
             return rect(cx, cy, 425, 550)
-        if k == "hair":   # a resistor standing up over its first hole
-            return circle(pts[0][0] + self.lean[0], pts[0][1] + self.lean[1], 35)
-        if k in ("ontop", "radar"):  # lies on another part; plugs in on the back
+        if k in UPRIGHT:
+            return circle(pts[0][0] + self.lean[0], pts[0][1] + self.lean[1], UPRIGHT[k])
+        if k == "ontop":  # lies on another part
             return None
         raise ValueError(k)
+
+    def legs(self, b):
+        """[(from, to)] for the bare legs that show beside the body."""
+        pts, k, shape = [b.pos[h] for h in self.holes()], self.kind, self.body(b)
+        way = {"left": (-1, 0), "right": (1, 0), "up": (0, -1), "down": (0, 1)}.get(self.face)
+        if k == "to220":
+            return [(q, (q[0] + way[0] * TO220[0], q[1])) for q in pts]
+        if k in LYING:
+            cx, cy = sum(p[0] for p in pts) / 2, sum(p[1] for p in pts) / 2
+            half, out = LYING[k][2] / 2, []
+            for x, y in pts:
+                if way[0]:
+                    out.append(((x, y), (cx + way[0] * BEND, cy + self.lean[1] + math.copysign(half, y - cy))))
+                else:
+                    out.append(((x, y), (cx + self.lean[0] + math.copysign(half, x - cx), cy + way[1] * BEND)))
+            return out
+        if len(pts) != 2 or not shape:
+            return []
+        c, out = (sum(v[0] for v in shape) / len(shape), sum(v[1] for v in shape) / len(shape)), []
+        for q in pts:
+            d = math.dist(q, c)
+            on = lambda i: (q[0] + (c[0] - q[0]) * i / d, q[1] + (c[1] - q[1]) * i / d)  # noqa: B023,E731
+            n = next((i for i in range(int(d)) if inside(on(i), shape)), 0)
+            if n > 4:
+                out.append((q, on(n)))
+        return out
+
+    def high(self):
+        return HIGH[self.kind] + SOCKET * (self.socket and self.kind != "radar")
 
 
 class Wire:
@@ -210,54 +262,53 @@ def pico_pins():
 def main_board():
     P, W, L = Part, Wire, Lead
     parts = [
-        P("R12", "10k", "res", [("1", "22D"), ("2", "25D")], "GP15 to Q3's base: holds the power on"),
-        P("R11", "100k", "res", [("1", "28C"), ("2", "30C")], "turns Q1 off when nothing holds it on"),
-        P("R13", "100k", "res", [("1", "25A"), ("2", "L-25")], "keeps Q3 off until the Pico says so", slide=25),
+        P("R12", "10k", "res", [("1", "27F"), ("2", "26E")], "GP18 to Q3's base: holds the power on"),
+        P("R11", "100k", "res", [("1", "27C"), ("2", "29C")], "turns Q1 off when nothing holds it on"),
+        P("R13", "100k", "hair", [("1", "26D"), ("2", "25D")], "keeps Q3 off until the Pico says so"),
         P("R17", "4.7k", "res", [("1", "19J"), ("2", "22J")], "GP17 to Q5's base"),
-        P("R18", "4.7k", "res", [("1", "20I"), ("2", "25I")], "GP16 to Q6's base", slide=-100),
-        P("R19", "470k", "res", [("1", "30H"), ("2", "27H")], "battery reading, top half"),
-        P("R20", "100k", "res", [("1", "10I"), ("2", "13I")], "battery reading, bottom half", lean=(10, 0)),
-        P("D1", "1N4148", "do35", [("A", "26E"), ("K", "23E")], "lets the MODE button switch Q1 on"),
-        P("D2", "1N4148", "do35", [("A", "19A"), ("K", "23A")], "lets GP14 read the MODE button", slide=-50),
-        P("D3", "1N5817", "do41", [("A", "27B"), ("K", "30B")], "protects against a battery put in backwards"),
+        P("R18", "4.7k", "res", [("1", "20I"), ("2", "25I")], "GP16 to Q6's base"),
+        P("R19", "470k", "res", [("1", "28E"), ("2", "30F")], "battery reading, top half"),
+        P("R20", "100k", "res", [("1", "30J"), ("2", "R-30")], "battery reading, bottom half", lean=(0, -20), slide=42),
+        P("D1", "1N4148", "do35", [("A", "27E"), ("K", "28F")], "lets the MODE button switch Q1 on"),
+        P("D2", "1N4148", "up35", [("A", "29H"), ("K", "28H")], "lets GP19 read the MODE button"),
+        P("D3", "1N5817", "up41", [("A", "30D"), ("K", "29D")], "protects against a battery put in backwards"),
         P("D4", "1N5817", "do41", [("A", "R+2"), ("K", "2I")], "stops USB feeding back into the battery"),
-        P("Q3", "2N3904", "to92", [("E", "24B"), ("B", "25B"), ("C", "26B")], "holds Q1 on", face="left"),
+        P("Q3", "2N3904", "to92", [("E", "25B"), ("B", "26B"), ("C", "27B")], "holds Q1 on", face="left", lean=(20, 0)),
         P("Q5", "2N3904", "to92", [("E", "21G"), ("B", "22G"), ("C", "23G")], "switches the READ LED", face="left"),
-        P("Q6", "2N3904", "to92", [("E", "24G"), ("B", "25G"), ("C", "26G")], "switches the MODE LED", face="left"),
-        P("C13", "100 nF", "k15", [("1", "27I"), ("2", "29I")], "smooths the battery reading"),
+        P("Q6", "2N3904", "to92", [("C", "24G"), ("B", "25G"), ("E", "26G")], "switches the MODE LED", face="right"),
+        P("C13", "100 nF", "k15", [("1", "10I"), ("2", "13I")], "smooths the battery reading", lean=(22, 0)),
         P("C14", "1 nF", "k15", [("1", "9J"), ("2", "8J")], "last filter before the Pico's analog input"),
-        P("C12", "100 \u00b5F", "e5", [("+", "R+19"), ("-", "R-19")], "steadies the 5 V"),
-        P("C11", "470 \u00b5F", "e8", [("+", "L+13"), ("-", "L-13")], "steadies the battery power", lean=(25, 0)),
+        P("C12", "100 \u00b5F", "f5", [("+", "R+20"), ("-", "R-20")], "steadies the 5 V", face="up"),
+        P("C11", "470 \u00b5F", "f8", [("+", "L+18"), ("-", "L-18")], "steadies the battery power", face="up", lean=(20, 0)),
         P("PICO", "Pico 2 WH", "pico", pico_pins(), "the controller",
           inside=("3", "8", "13", "18", "23", "28", "33", "38")),
-        P("Q1", "FQP27P06", "to220", [("G", "28E"), ("D", "29E"), ("S", "30E")], "main power switch", face="left"),
-        P("U2", "MIC2940A-5.0", "to220", [("OUT", "28F"), ("GND", "29F"), ("IN", "30F")], "makes 5 V for the Pico, screen and button LEDs", face="right"),
+        P("Q1", "FQP27P06", "to220", [("G", "27A"), ("D", "28A"), ("S", "29A")], "main power switch", face="left"),
+        P("U2", "MIC2940A-5.0", "to220", [("IN", "22A"), ("GND", "23A"), ("OUT", "24A")], "makes 5 V for the Pico and the button LEDs", face="left"),
     ]
     wires = [
         W("W1", "B1", "B2", "GND", "joins the two ground rails"),
-        W("W2", "20B", "22B", "GP15", "power hold, down to R12"),
-        W("W3", "24A", "L-24", "GND", "ground for Q3"),
-        W("W4", "21C", "24C", "GND", "ground for Q5, first half"),
-        W("W5", "21E", "21F", "GND", "ground for Q5, second half"),
-        W("W6", "26C", "28D", "GATE1", "Q3 and D1 to Q1's gate", via=[(735, 2945)]),
-        W("W7", "29A", "L+29", "VSW", "switched battery to the left + rail"),
-        W("W8", "29D", "30I", "VSW", "switched battery to U2 and R19", via=[(752, 3125), (752, 3337), (1479, 3337)]),
-        W("W9", "8A", "L-8", "GND", "Pico ground to the left rail"),
-        W("W10", "13J", "R-13", "GND", "Pico and R20 ground to the right rail"),
-        W("W11", "24J", "R-24", "GND", "ground for Q6"),
-        W("W12", "28J", "R+28", "5V", "5 V to the right + rail"),
-        W("W13", "29J", "R-29", "GND", "ground for U2"),
-        W("W14", "27J", "10J", "VBAT", "battery reading to GP26", via=[(1700, 2899), (1700, 1199)]),
+        W("W2", "8A", "L-8", "GND", "Pico ground to the left rail"),
+        W("W3", "13J", "R-13", "GND", "Pico ground to the right rail"),
+        W("W4", "23E", "21F", "GND", "ground for Q5"),
+        W("W5", "23C", "25C", "GND", "ground for U2"),
+        W("W6", "25E", "26F", "GND", "ground for Q3 and Q6"),
+        W("W7", "26J", "R-26", "GND", "all of them to the right rail"),
+        W("W8", "28B", "22B", "VSW", "switched battery to U2", via=[(521, 2949), (521, 2449)]),
+        W("W9", "22C", "L+20", "VSW", "switched battery to the left + rail", via=[(529, 2249), (150, 2249)]),
+        W("W10", "24E", "R+27", "5V", "5 V to the right + rail", via=[(935, 2655), (1000, 2740), (1179, 2849), (1804, 2849)]),
+        W("W11", "17J", "27J", "GP18", "power hold, down to R12", via=[(1645, 1949), (1645, 2849)]),
+        W("W12", "16J", "29J", "GP19", "MODE button, down to D2", via=[(1695, 1849), (1695, 3049)]),
+        W("W13", "10J", "30I", "VBAT", "battery reading to GP26", via=[(1745, 1249), (1745, 3050), (1660, 3149), (1529, 3149)]),
     ]
     leads = [
-        L("BATTERY +", "27A", "BAT+", "BMS board, P+", "Battery"),
-        L("BATTERY \u2212", "L-26", "GND", "BMS board, P\u2212", "Battery"),
-        L("MODE switch", "23B", "MODE", "MODE button, NO contact", "MODE button", lane=50),
-        L("MODE switch GND", "L-22", "GND", "MODE button, C contact", "MODE button"),
-        L("MODE LED \u2212", "26J", "LED_M-", "MODE button, LED \u2212", "MODE button"),
+        L("BATTERY +", "30B", "BAT+", "BMS board, P+", "Battery", "bottom", via=((579, 3500),)),
+        L("BATTERY \u2212", "R-29", "GND", "BMS board, P\u2212", "Battery"),
+        L("MODE switch", "28J", "MODE", "MODE button, NO contact", "MODE button"),
+        L("MODE switch GND", "R-27", "GND", "MODE button, C contact", "MODE button"),
+        L("MODE LED \u2212", "24J", "LED_M-", "MODE button, LED \u2212", "MODE button"),
         L("MODE LED +", "R+25", "5V", "MODE button, LED +", "MODE button"),
-        L("READ switch", "16A", "GP12", "READ button, NO contact", "READ button"),
-        L("READ switch GND", "L-15", "GND", "READ button, C contact", "READ button"),
+        L("READ switch", "12J", "GP22", "READ button, NO contact", "READ button"),
+        L("READ switch GND", "R-11", "GND", "READ button, C contact", "READ button"),
         L("READ LED \u2212", "23J", "LED_R-", "READ button, LED \u2212", "READ button"),
         L("READ LED +", "R+22", "5V", "READ button, LED +", "READ button"),
         L("Screen MISO", "1A", "GP0", "screen MISO", "Screen"),
@@ -270,100 +321,103 @@ def main_board():
         L("Screen Lite", "9A", "GP6", "screen Lite", "Screen"),
         L("Screen SDCS", "10A", "GP7", "screen SDCS", "Screen"),
         L("Screen VIN", "5J", "3V3", "screen VIN (3.3 V)", "Screen"),
-        L("Radar on", "17A", "GP13", "radar board, 23J", "Radar board"),
-        L("Radar +", "L+18", "VSW", "radar board, 29I", "Radar board"),
-        L("Radar GND", "L-19", "GND", "radar board, R\u221224", "Radar board"),
-        L("Signal", "9I", "SIG", "radar board, 19I", "Radar board", lane=50),
-        L("Signal GND", "8I", "GND", "radar board, R\u221222", "Radar board", lane=-50),
+        L("Radar on", "12A", "GP9", "radar board, 6A", "Radar board"),
+        L("Radar +", "L+19", "VSW", "radar board, 5B", "Radar board"),
+        L("Radar GND", "L-19", "GND", "radar board, L\u221215", "Radar board", lane=50),
+        L("Signal", "9I", "SIG", "radar board, 16J", "Radar board", lane=50),
+        L("Signal GND", "8I", "GND", "radar board, R\u221215", "Radar board", lane=-50),
     ]
     nets = {
         "GND": "Q3.E Q5.E Q6.E R13.2 R20.2 U2.GND C11.- C12.- C13.2 C14.2 "
                "PICO.3 PICO.8 PICO.13 PICO.18 PICO.23 PICO.28 PICO.33 PICO.38",
         "BAT+": "D3.A", "VIN": "D3.K Q1.S R11.2", "GATE1": "Q1.G R11.1 Q3.C D1.A",
-        "GP15": f"{GP(15)} R12.1", "BASE3": "R12.2 Q3.B R13.1", "MODE": "D1.K D2.K", "GP14": f"{GP(14)} D2.A",
-        "VSW": "Q1.D C11.+ U2.IN R19.1", "GP13": GP(13),
+        "GP18": f"{GP(18)} R12.1", "BASE3": "R12.2 Q3.B R13.1", "MODE": "D1.K D2.K", "GP19": f"{GP(19)} D2.A",
+        "VSW": "Q1.D C11.+ U2.IN R19.1", "GP9": GP(9),
         "GP16": f"{GP(16)} R18.1", "BASE6": "R18.2 Q6.B", "LED_M-": "Q6.C",
         "GP17": f"{GP(17)} R17.1", "BASE5": "R17.2 Q5.B", "LED_R-": "Q5.C",
         "5V": "U2.OUT C12.+ D4.A", "VSYS": "D4.K PICO.39", "3V3": "PICO.36",
         "VBAT": f"R19.2 R20.1 C13.1 {GP(26)}", "SIG": f"{GP(27)} C14.1",
-        "GP12": GP(12), **{f"GP{n}": GP(n) for n in range(8)},
+        "GP22": GP(22), **{f"GP{n}": GP(n) for n in range(8)},
     }
-    return half_size("main"), parts, wires, leads, nets
+    b = half_size("main")
+    b.low = [(0, 1420, 6.5), (0, b.h, 10)]  # the screen lies over the first 12 rows
+    return b, parts, wires, leads, nets
 
 
 # ------------------------------------------------------------------------------ radar board
 #
-# The radar module plugs into a socket on the BACK, pins in 9B 10B 11B, and covers rows 5-15 there.
-# Rows 23-30 hold the radar's own power switch.
+# The radar module plugs into a socket on the left edge (pins in 24A 25A 26A) and lies over rows 20-30,
+# half of it past the edge. Its metal can faces the board and its gold squares face out, toward the shot.
+# Rows 1-16 hold the board's own power switch and regulator, rows 16-28 the amplifier.
 
 
 def radar_board():
     P, W, L = Part, Wire, Lead
     parts = [
-        P("R22", "10 \u03a9", "res", [("1", "5C"), ("2", "9C")], "smooths the radar's 5 V, with C18"),
-        P("R23", "10 \u03a9", "res", [("1", "5D"), ("2", "9D")], "side by side with R22"),
-        P("R24", "10 \u03a9", "res", [("1", "9F"), ("2", "9E")], "side by side with R22 and R23"),
-        P("R4", "4.7k", "res", [("1", "12B"), ("2", "16B")], "with R7, sets how much stage 1 amplifies", slide=50),
-        P("R6", "4.7k", "res", [("1", "13H"), ("2", "17H")], "with R8, sets how much stage 2 amplifies", slide=50),
-        P("R5", "4.7k", "res", [("1", "17B"), ("2", "20B")], "takes the 2.5 V reference to U1"),
-        P("R2", "10k", "res", [("1", "20F"), ("2", "20E")], "makes the 2.5 V reference, top half"),
-        P("R3", "10k", "res", [("1", "20A"), ("2", "L-20")], "makes the 2.5 V reference, bottom half", slide=25),
-        P("R26", "10k", "res", [("1", "16J"), ("2", "19J")], "scales the signal for the Pico, top half"),
-        P("R27", "15k", "res", [("1", "19H"), ("2", "21H")], "scales the signal for the Pico, bottom half"),
-        P("R16", "100k", "res", [("1", "23F"), ("2", "25F")], "keeps the radar off while the Pico starts"),
-        P("R15", "10k", "res", [("1", "23I"), ("2", "26I")], "GP13 to Q4's base: radar on"),
-        P("R14", "100k", "res", [("1", "27H"), ("2", "29H")], "turns Q2 off when Q4 lets go"),
-        P("R21", "10 \u03a9", "res", [("1", "28A"), ("2", "L+28")], "smooths the battery power, with C15", slide=65),
-        P("FB1", "ferrite", "bead", [("1", "28F"), ("2", "28E")], "keeps the Pico's noise out of the radar"),
-        P("U3", "MCP1702-5.0", "to92", [("GND", "3B"), ("IN", "4B"), ("OUT", "5B")], "makes quiet 5 V for the radar and U1", face="left"),
-        P("Q4", "2N3904", "to92", [("E", "25G"), ("B", "26G"), ("C", "27G")], "switches Q2 on", face="left"),
-        P("U1", "OPA2365", "soic8", [("1", "15E"), ("2", "16E"), ("3", "17E"), ("4", "18E"),
-                                     ("5", "18F"), ("6", "17F"), ("7", "16F"), ("8", "15F")],
+        P("R22", "10 \u03a9", "res", [("1", "9H"), ("2", "14H")], "smooths the radar's 5 V, with C18"),
+        P("R23", "10 \u03a9", "res", [("1", "9G"), ("2", "14G")], "side by side with R22"),
+        P("R24", "10 \u03a9", "res", [("1", "9I"), ("2", "14I")], "side by side with R22 and R23"),
+        P("R4", "4.7k", "res", [("1", "23B"), ("2", "20B")], "with R7, sets how much stage 1 amplifies"),
+        P("R6", "4.7k", "res", [("1", "17H"), ("2", "21H")], "with R8, sets how much stage 2 amplifies"),
+        P("R5", "4.7k", "res", [("1", "22H"), ("2", "25H")], "takes the 2.5 V reference to U1"),
+        P("R2", "10k", "res", [("1", "R+25"), ("2", "25J")], "makes the 2.5 V reference, top half"),
+        P("R3", "10k", "res", [("1", "25I"), ("2", "28I")], "makes the 2.5 V reference, bottom half"),
+        P("R26", "10k", "res", [("1", "20I"), ("2", "16I")], "scales the signal for the Pico, top half"),
+        P("R27", "15k", "res", [("1", "16G"), ("2", "18G")], "scales the signal for the Pico, bottom half", lean=(8, 0)),
+        P("R16", "100k", "hair", [("1", "6C"), ("2", "7D")], "keeps the radar off while the Pico starts", lean=(-7, 0)),
+        P("R15", "10k", "res", [("1", "6D"), ("2", "2D")], "GP9 to Q4's base: radar on"),
+        P("R14", "100k", "res", [("1", "3C"), ("2", "5C")], "turns Q2 off when Q4 lets go"),
+        P("R21", "10 \u03a9", "res", [("1", "3I"), ("2", "7I")], "smooths the battery power, with C15"),
+        P("FB1", "ferrite", "bead", [("1", "4E"), ("2", "3F")], "keeps the Pico's noise out of the radar"),
+        P("U3", "MCP1702-5.0", "to92", [("GND", "7C"), ("IN", "8C"), ("OUT", "9C")], "makes quiet 5 V for the radar and U1", face="left"),
+        P("Q4", "2N3904", "to92", [("E", "1E"), ("B", "2E"), ("C", "3E")], "switches Q2 on", face="left"),
+        P("U1", "OPA2365", "soic8", [("1", "19E"), ("2", "20E"), ("3", "21E"), ("4", "22E"),
+                                     ("5", "22F"), ("6", "21F"), ("7", "20F"), ("8", "19F")],
           "amplifies the radar's tiny signal, twice"),
-        P("C20", "100 nF", "ontop", [("1", "^15F"), ("2", "^18E")], "steadies U1's power"),
-        P("R7", "220k", "hair", [("1", "16D"), ("2", "15D")], "sets how much stage 1 amplifies", socket=True, lean=(-7, 0)),
-        P("R8", "220k", "hair", [("1", "17G"), ("2", "16G")], "sets how much stage 2 amplifies", socket=True, lean=(7, 0)),
-        P("C6", "27 pF", "c315", [("1", "16C"), ("2", "15C")], "cuts noise above the signal, stage 1", socket=True),
-        P("C7", "27 pF", "c315", [("1", "17I"), ("2", "16I")], "cuts noise above the signal, stage 2", socket=True),
-        P("C3", "22 nF", "mks2", [("1", "10D"), ("2", "12D")], "blocks slow things like hands, stage 1", socket=True),
-        P("C8", "22 nF", "mks2", [("1", "15A"), ("2", "13A")], "blocks slow things like hands, stage 2", socket=True),
-        P("RADAR", "CDM324", "radar", [("VCC", "9B"), ("IF", "10B"), ("GND", "11B")], "the radar plugs into it"),
-        P("C21", "100 nF", "k15", [("1", "17C"), ("2", "18C")], "steadies the 2.5 V reference"),
-        P("C16", "1 \u00b5F", "fg24", [("1", "4D"), ("2", "2D")], "steadies the power into U3"),
-        P("C17", "1 \u00b5F", "fg24", [("1", "5H"), ("2", "7H")], "steadies the 5 V out of U3"),
-        P("C4", "10 \u00b5F", "e5", [("+", "20C"), ("-", "21D")], "steadies the 2.5 V reference"),
-        P("C19", "10 \u00b5F", "e5", [("+", "R+17"), ("-", "R-17")], "steadies U1's power"),
-        P("C15", "470 \u00b5F", "e8", [("+", "L+6"), ("-", "L-6")], "smooths the battery power into U3", lean=(25, 0)),
-        P("C18", "1000 \u00b5F", "e10", [("+", "9A"), ("-", "11A")], "smooths the radar's 5 V", lean=(-140, 0)),
-        P("Q2", "FQP27P06", "to220", [("G", "27J"), ("D", "28J"), ("S", "29J")], "switches the radar board on and off", face="left"),
+        P("C20", "100 nF", "ontop", [("1", "^19F"), ("2", "^22E")], "steadies U1's power"),
+        P("R7", "220k", "hair", [("1", "20D"), ("2", "19D")], "sets how much stage 1 amplifies", socket=True, lean=(-7, 0)),
+        P("R8", "220k", "hair", [("1", "21G"), ("2", "20G")], "sets how much stage 2 amplifies", socket=True, lean=(7, 0)),
+        P("C6", "27 pF", "c315", [("1", "20C"), ("2", "19C")], "cuts noise above the signal, stage 1", socket=True),
+        P("C7", "27 pF", "c315", [("1", "21J"), ("2", "20J")], "cuts noise above the signal, stage 2", socket=True),
+        P("C3", "22 nF", "mks2", [("1", "25C"), ("2", "23C")], "blocks slow things like hands, stage 1", socket=True),
+        P("C8", "22 nF", "mks2", [("1", "19A"), ("2", "17A")], "blocks slow things like hands, stage 2", socket=True),
+        P("RADAR", "CDM324", "radar", [("VCC", "24A"), ("IF", "25A"), ("GND", "26A")], "the radar plugs into it", face="left"),
+        P("C21", "100 nF", "k15", [("1", "21C"), ("2", "22C")], "steadies the 2.5 V reference"),
+        P("C16", "1 \u00b5F", "fg24", [("1", "7F"), ("2", "7E")], "steadies the power into U3"),
+        P("C17", "1 \u00b5F", "fg24", [("1", "R+8"), ("2", "R-6")], "steadies the 5 V out of U3"),
+        P("C4", "10 \u00b5F", "e5", [("+", "25F"), ("-", "26F")], "steadies the 2.5 V reference"),
+        P("C19", "10 \u00b5F", "e5", [("+", "R+21"), ("-", "R-21")], "steadies U1's power"),
+        P("C15", "470 \u00b5F", "f8", [("+", "L+9"), ("-", "L-9")], "smooths the battery power into U3", face="down", lean=(20, 0)),
+        P("C18", "1000 \u00b5F", "f10", [("+", "14F"), ("-", "12F")], "smooths the radar's 5 V", face="left"),
+        P("Q2", "FQP27P06", "to220", [("G", "3A"), ("D", "4A"), ("S", "5A")], "switches the radar board on and off", face="left"),
     ]
     wires = [
         W("W1", "B1", "B2", "GND", "joins the two ground rails"),
-        W("W2", "2A", "L-2", "GND", "ground for C16"),
-        W("W3", "3A", "L-3", "GND", "ground for U3"),
-        W("W4", "4A", "L+4", "FILT2", "filtered battery to U3"),
-        W("W5", "5E", "5F", "5VA", "quiet 5 V to the right half"),
-        W("W6", "5J", "R+5", "5VA", "quiet 5 V to the right + rail"),
-        W("W7", "7J", "R-7", "GND", "ground for C17"),
-        W("W8", "9J", "R+9", "5VA", "5 V for R24"),
-        W("W9", "11E", "11F", "GND", "radar ground, first half"),
-        W("W10", "11J", "R-11", "GND", "radar ground, second half"),
-        W("W11", "13E", "13F", "N2", "stage 1 to stage 2"),
-        W("W12", "15J", "R+15", "5VA", "5 V for U1"),
-        W("W13", "18A", "L-18", "GND", "ground for U1"),
-        W("W14", "20J", "R+20", "5VA", "5 V for the reference"),
-        W("W15", "21A", "L-21", "GND", "ground for C4"),
-        W("W16", "21J", "R-21", "GND", "output ground"),
-        W("W17", "25J", "R-25", "GND", "ground for Q4"),
-        W("W18", "17D", "18G", "VREF", "reference to U1 pin 5", side="back", tag_at=(1398, 1999)),
+        W("W2", "1A", "L-1", "GND", "ground for Q4", via=[(330, 304)]),
+        W("W3", "7A", "L-7", "GND", "ground for U3 and C16"),
+        W("W4", "7G", "8E", "FILT2", "filtered battery to U3", via=[(1229, 949), (1129, 1049), (929, 1049)]),
+        W("W5", "8A", "L+8", "FILT2", "filtered battery to C15"),
+        W("W6", "9E", "9F", "5VA", "quiet 5 V to the right half"),
+        W("W7", "9J", "R+9", "5VA", "quiet 5 V to the right + rail"),
+        W("W8", "12J", "R-12", "GND", "ground for C18"),
+        W("W9", "14J", "24J", "VRAD", "5 V for the radar, down to its row", via=[(1692, 1649), (1692, 2549)]),
+        W("W10", "24F", "24E", "VRAD", "5 V to the radar's socket"),
+        W("W11", "17E", "17F", "N2", "stage 1 to stage 2"),
+        W("W12", "18J", "R-18", "GND", "output ground"),
+        W("W13", "19J", "R+19", "5VA", "5 V for U1"),
+        W("W14", "22D", "26D", "GND", "ground for U1 and the radar"),
+        W("W15", "26E", "28F", "GND", "both of them to the right half"),
+        W("W16", "26J", "R-26", "GND", "ground for C4"),
+        W("W17", "28J", "R-28", "GND", "ground for the reference, U1 and the radar"),
+        W("W18", "21D", "22G", "VREF", "reference to U1 pin 5", side="back", tag_at=(1398, 2400)),
     ]
     leads = [
-        L("Signal", "19I", "SIG", "main board, 9I", "Main board", lane=50),
-        L("Signal GND", "R-22", "GND", "main board, 8I", "Main board"),
-        L("Radar on", "23J", "RADON", "main board, 17A", "Main board"),
-        L("Radar GND", "R-24", "GND", "main board, L\u221219", "Main board"),
-        L("Radar +", "29I", "VSW", "main board, L+18", "Main board", "bottom", via=((1479, 3500),)),
-        L("Copper", "3E", "GND", "the copper plate", "Copper plate", via=((2050, 499),)),
+        L("Signal", "16J", "SIG", "main board, 9I", "Main board"),
+        L("Signal GND", "R-15", "GND", "main board, 8I", "Main board"),
+        L("Radar on", "6A", "RADON", "main board, 12A", "Main board", lane=50),
+        L("Radar GND", "L-15", "GND", "main board, L\u221219", "Main board"),
+        L("Radar +", "5B", "VSW", "main board, L+19", "Main board", via=((529, 649), (529, 349), (0, 349))),
+        L("Copper", "7B", "GND", "the copper plate", "Copper plate", lane=50),
     ]
     nets = {
         "GND": "U3.GND C15.- C16.2 C17.2 C18.- RADAR.GND U1.4 C21.2 C4.- R3.2 C19.- C20.2 R27.2 Q4.E R16.2",
@@ -376,4 +430,6 @@ def radar_board():
         "OUT2": "U1.7 R8.2 C7.2 R26.1", "VREF": "U1.3 U1.5 R5.1 C21.1",
         "BIAS": "R5.2 R2.2 R3.1 C4.+", "SIG": "R26.2 R27.1",
     }
-    return half_size("radar"), parts, wires, leads, nets
+    b = half_size("radar")
+    b.low = [(0, b.h, 12.5)]  # the window is about 15 mm above the board
+    return b, parts, wires, leads, nets

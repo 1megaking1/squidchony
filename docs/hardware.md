@@ -20,8 +20,9 @@ to make with a multimeter along the way.
   about −1 MHz per °C as it warms up: 0.004% per °C, or about 0.15 fps at 350 fps for a 10 °C
   change. That's small enough for the chrono to switch it off between strings. For the
   steadiest readings, keep it on (Auto read, or `radar_hold_s=0`).
-- The beam comes out of the **flat side with the square copper patches**, roughly 80° wide one
-  way and 32° the other. The metal can and the pins face into the housing.
+- The beam comes out of the **side with the gold squares**, so they face the shot. The metal can
+  and the pins face into the case. The beam is about 80° wide up and down (with the chrono
+  upright) and 32° side to side.
 - On the IPM-165, pin 1 is VCC, pin 2 the IF (signal) and pin 3 GND. Clones may differ:
   read the silkscreen and check which pin connects to the metal can (ground) before powering it.
 - It's static sensitive. Touch something grounded first and don't touch the signal pin.
@@ -106,20 +107,20 @@ USB-C ─ IP2326 charger ─┐  (switches only while plugged in)
               gate ●───────┘
                    │
                    ├───────── Q3 collector   (2N3904: emitter to GND,
-                   │                          base 10k to GP15 and 100k to GND)
+                   │                          base 10k to GP18 and 100k to GND)
                    ▼ D1 1N4148
                    │
-  GP14 ──►|────────●───── MODE button ───── GND
+  GP19 ──►|────────●───── MODE button ───── GND
        D2 1N4148
 ```
 
 - Pressing MODE pulls Q1's gate down through D1, which switches everything on. The Pico
-  starts, sets GP15 high so that Q3 holds the gate down, and checks that MODE is still held a
+  starts, sets GP18 high so that Q3 holds the gate down, and checks that MODE is still held a
   moment later, so a knock in a bag switches it straight back off. Hold MODE until the
   readings appear (about a second).
-- The Pico still reads MODE on GP14, through D2: about 0.5 V while pressed, which reads as
-  low. D2 also keeps the gate's battery voltage away from GP14 while the Pico is unpowered.
-- To switch off, the Pico saves, sets GP15 low and the 100k turns Q1 off. If MODE is still
+- The Pico still reads MODE on GP19, through D2: about 0.5 V while pressed, which reads as
+  low. D2 also keeps the gate's battery voltage away from GP19 while the Pico is unpowered.
+- To switch off, the Pico saves, sets GP18 low and the 100k turns Q1 off. If MODE is still
   held, D1 keeps the power on until it's let go.
 - Off, the only drain is the BMS and charger boards, about 10–20 µA, so a charged pack lasts
   months (its own self-discharge is the limit). Check that the charger board has no LED lit
@@ -138,14 +139,14 @@ USB-C ─ IP2326 charger ─┐  (switches only while plugged in)
                    ●───────┘
                    │
                    └───────── Q4 collector   (2N3904: emitter to GND,
-                                              base 10k to GP13; 100k from GP13 to GND)
+                                              base 10k to GP9; 100k from GP9 to GND)
 ```
 
 - The radar and amplifier draw about 45 mA, a third of the total. The firmware switches them
   on when you hold READ (or with Auto read, or the phone's Measure switch) and off a minute
   after you last measured (`radar_hold_s`). They need about half a second to settle; the
   firmware waits that long before it measures, then relearns the background.
-- Q2 and Q4 sit at the bottom end of the radar board, away from the amplifier. They only ever
+- Q2 and Q4 sit at the top end of the radar board, away from the amplifier. They only ever
   switch on or off, never while a shot is being measured, so they add no noise. The switched
   line goes through the ferrite bead before it reaches the amplifier's supply.
 
@@ -194,7 +195,7 @@ charger may never see the current fall and its "full" light may not come on.)
   after a short circuit (a big capacitor charging at switch-on can look like one) and only
   come back once the charger is plugged in.
 - If it starts but goes off as soon as you let go of MODE, Q3 isn't holding the gate: check
-  the 10k from GP15 to its base and the transistor's pinout.
+  the 10k from GP18 to its base and the transistor's pinout.
 
 ## Pico pins
 
@@ -209,11 +210,11 @@ sit on the other.
 | GP4 / GP5 | screen DC / RST |
 | GP6 | screen backlight (Lite): on/off only |
 | GP7 | screen's microSD chip select (unused for now, held high) |
-| GP12 | READ button to GND (internal pull-up) |
-| GP14 | MODE button, through D2 (internal pull-up) |
+| GP22 | READ button to GND (internal pull-up) |
+| GP19 | MODE button, through D2 (internal pull-up) |
 | GP17 / GP16 | READ / MODE LEDs, through 4.7 kΩ to each 2N3904 base |
-| GP15 | soft power switch: high holds the chrono on (10 kΩ to Q3's base) |
-| GP13 | radar switch: high powers the radar and amplifier (10 kΩ to Q4's base) |
+| GP18 | soft power switch: high holds the chrono on (10 kΩ to Q3's base) |
+| GP9 | radar switch: high powers the radar and amplifier (10 kΩ to Q4's base) |
 | GP26 (ADC0) | battery, from the 470k/100k divider, 100 nF to GND |
 | GP27 (ADC1) | radar signal from the 10k/15k divider, 1 nF to GND |
 | 3V3(OUT) | screen VIN (keep the total under 300 mA) |
@@ -227,21 +228,23 @@ the 5 V rail and the collector. Check what your buttons' LEDs are rated for. One
 ever switches them fully on or off, never dims them, and doesn't change them while a shot is
 being measured. The LED needs its own two pins, separate from the switch's (most LED buttons
 have C, NO and NC for the switch plus + and − for the LED). Wire MODE's switch between GND and
-the two diodes, and READ's between GND and GP12.
+the two diodes, and READ's between GND and GP22.
 
 ## Shielding and enclosure
 
 1. **Two chambers**, front and back, with a grounded copper plate between them: the
-   [stack drawing](wiring.md#how-it-stacks-up) shows it to scale. The radar chamber holds the
-   CDM324 and the radar board right behind it (the amplifier, the MCP1702 and the radar
-   switch). Everything else (battery, charger, BMS, Pico, screen) goes in the digital chamber.
-   The USB-C opening is on the digital side.
+   [drawing](wiring.md#how-it-fits-together) shows it to scale. The front (radar) chamber holds
+   the radar board with the CDM324 plugged into it (the amplifier, the MCP1702 and the radar
+   switch are on it too). The Pico and the screen go in the back (digital) chamber, and the
+   battery, charger and BMS above both boards. Keep the charger's USB-C opening away from the
+   radar.
 2. Line the radar chamber with copper tape and **ground it at one point**, at the MCP1702's
-   ground (3E on the radar board). Several ground points make loops that pick up noise.
-3. Wires between the chambers go through one small hole. Power goes through a ferrite bead;
+   ground (7B on the radar board). Several ground points make loops that pick up noise.
+3. Wires between the chambers go round the edges of the plate. Power goes through a ferrite bead;
    twist the amplifier output wire with a ground wire.
 4. Keep the CDM324-to-amplifier wire as short as possible: it carries microvolts.
-5. **Keep the Pico's Wi-Fi antenna** (the end opposite the USB socket) behind plain plastic.
+5. **Keep the Pico's Wi-Fi antenna** (the end opposite the USB socket) behind plain plastic. The
+   copper plate is right behind it, so try the phone's range before you close the case.
 6. Glue the foil down well. Loose foil vibrating when the marker fires shows up as signal.
 7. Keep metal out of the beam: foil stays behind the plane of the patches. (Foil flared
    outward in front of the module makes a horn, which narrows the beam and strengthens the
@@ -258,14 +261,17 @@ the two diodes, and READ's between GND and GP12.
 The radar measures closing speed, v × cos(angle). The fit works out the angle from how the
 speed track bends near the radar, but it does best when the angle stays small.
 
-**Downrange (default):** stand the chrono 3 to 6 ft in front of the muzzle, aimed back at it,
-with the line of fire passing 5 to 10 cm above (or beside) the patches. Enter the distance
-in the settings; an error of a few cm only shifts the muzzle estimate by a fraction of a fps.
-This keeps flywheels and motors far from the radar while the projectile comes close.
+**Downrange (default):** stand the chrono on its head, radar end up, 3 to 6 ft in front of the
+muzzle and aimed back at it. The line of fire should pass 8 to 10 cm (3 to 4 in) above the gold
+squares, which is about 5 cm over the case. Enter the distance in the settings; an error of a few
+cm only shifts the muzzle estimate by a fraction of a fps. This keeps flywheels and motors far
+from the radar while the projectile comes close. The screen faces away from you, so read the
+shots on the phone.
 
-**On the barrel:** strap it beside the barrel, aimed straight downrange, with the front of the
-antenna about level with the muzzle. Measure the distance from the bore line to the middle of
-the antenna (`offset_mm`, default 40) and how far the muzzle sticks out past the antenna
-(`ahead_mm`, default 20), and set them with `/api/set?offset_mm=..&ahead_mm=..` if they
+**On the barrel:** hold it upright on top of the barrel, like an X-Radar: radar end down, about an
+inch behind the muzzle, with the screen facing you. Put a rubber foot under the radar, so that the
+radar sits right over the barrel, and hold the chrono square to it. The firmware already knows
+this shape: the bore line is 40 mm below the middle of the antenna (`offset_mm`) and the muzzle
+30 mm in front of it (`ahead_mm`). For another mount, measure both and set them on the phone if they
 differ. On a flywheel blaster the wheels sit right next to the radar this way; the firmware
 learns a steady tone and ignores it, but a very strong one can still drown out darts.

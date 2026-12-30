@@ -93,7 +93,8 @@ UVR1C102MPD).
 | Solderable half-size breadboards, ×2 | ElectroCookie 5-pack plus a mini board (Amazon B07ZYNWJ1S) | one for the Pico side, one for the amplifier: see docs/wiring.md |
 | Hookup wire, heat-shrink | anywhere | thin solid wire for the jumpers, stranded for the rest |
 | Copper foil tape with conductive adhesive | anywhere | shielding |
-| Nylon M2 spacers, 4 × 30 mm, with screws | anywhere | stack the two boards |
+| Nylon M2 screws, 4 × 12 mm, with nuts, and 8 nylon M2 spacers, 2 mm | anywhere | hold the two boards and the copper plate together |
+| Kapton or electrical tape | anywhere | over the metal of Q1, Q2 and U2 and both sides of the copper plate |
 | Enclosure | 3D print or project box | see docs/hardware.md for the radar window |
 
 **Battery:** a 2S pouch pack of 1500–2200 mAh covers a full day (run times are in

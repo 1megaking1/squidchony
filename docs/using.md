@@ -4,9 +4,10 @@
 
 1. Hold MODE for about a second, until the readings appear, to switch it on. The squid tells
    you the Wi-Fi name (`CHRONO-xxxx`) for a few seconds.
-2. Set it up downrange (3–6 ft in front of the muzzle, aimed back at it, the shot passing a
-   few inches over it) or strap it beside the barrel. Pick the same mounting in the menu or on
-   the phone, and enter the distance.
+2. Hold it upright on top of the barrel, like an X-Radar: radar end down, about an inch behind
+   the muzzle, the screen facing you. Or stand it on its head 3–6 ft in front of the muzzle, aimed
+   back at it, with the shot passing 3–4 in above the radar, and use your phone. Pick the same
+   mounting in the menu or on the phone, and for downrange enter the distance.
 3. **Hold READ and shoot.** Let go when you're done. Each shot appears as a big number with
    the string's statistics underneath. Or turn on Auto read and just shoot.
 
@@ -121,9 +122,10 @@ On the phone you can:
 - **Downrange:** keep the line of fire within a few inches of the radar's face. The fit
   corrects for the angle, but a small angle means a stronger, cleaner echo. Farther away is
   fine for paintballs; darts give much weaker echoes, so start at 3 ft.
-- **Beside the barrel:** aim it parallel to the bore, with the antenna about level with the
-  muzzle, and enter the two mount distances on the phone. The radar sits next to the marker's
-  moving parts (or a blaster's flywheels) this way, so if readings drop out, try downrange.
+- **On the barrel:** hold it square to the barrel, so that the radar looks straight along it, and
+  about an inch behind the muzzle. The radar sits next to the marker's moving parts (or a
+  blaster's flywheels) this way, so if readings drop out, try downrange. If your foot or barrel
+  is much taller or shorter than in the plans, enter the two mount distances on the phone.
 - "No reading: weak echo" often: move closer, set sensitivity High, or raise the amplifier
   gain one step (docs/hardware.md).
 - "Echo clipped" often: move back, or lower the gain one step.

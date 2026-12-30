@@ -1,5 +1,6 @@
 """The lists that go with a map: a picture of every part next to its number, and the same as markdown."""
 import math
+import re
 
 from . import boards as bd
 from . import checks
@@ -9,12 +10,12 @@ from . import shapes as sh
 GROUPS = (  # in the order to fit them; the heading says whether it matters which way round they go
     ("Resistors", "either way round", ("res", "hair")),
     ("Ferrite bead", "either way round", ("bead",)),
-    ("Diodes", "the band must be at the marked end", ("do35", "do41")),
+    ("Diodes", "the band must be at the marked end", ("do35", "do41", "up35", "up41")),
     ("Small transistors and chips", "the flat side, or the dot, matters", ("to92", "soic8")),
     ("Small capacitors", "either way round", ("k15", "c315", "fg24", "mks2", "ontop")),
-    ("Radar socket", "on the BACK; solder it before C18 gets in the way", ("radar",)),
-    ("Big capacitors", "+ and \u2212 matter", ("e5", "e8", "e10")),
-    ("Tall ones", "the printed face matters", ("to220",)),
+    ("Big capacitors", "+ and \u2212 matter", ("e5", "f5", "f8", "f10")),
+    ("Power parts", "lay them flat, metal side up, with tape over the metal", ("to220",)),
+    ("Radar socket", "the radar itself plugs in after the meter checks", ("radar",)),
     ("Last", "after the meter checks", ("pico",)),
 )
 CODE = {"27 pF": "270 (or 27)", "1 nF": "102", "22 nF": ".022 or 22n", "100 nF": "104", "1 \u00b5F": "105"}
@@ -27,6 +28,7 @@ CHIPS = {
 }
 
 
+LAID = {"up": "toward the top", "down": "toward the bottom", "left": "toward the left", "right": "toward the right"}
 ENDS = {"B1": "bottom edge, left", "B2": "bottom edge, right"}  # not 1B and 2B
 
 
@@ -37,18 +39,20 @@ def nice(hole):
 def about(p):
     """What it is, and how to recognise it."""
     if p.kind in ("res", "hair"):
-        return f"{p.value.replace('k', ' k\u03a9')} resistor", "bands: " + sh.BANDS[p.value]
+        return p.value.replace("k", " k\u03a9") + " resistor", "bands: " + sh.BANDS[p.value]
     if p.kind in ("k15", "c315", "fg24", "ontop"):
         return f"{p.value} capacitor", f"printed {CODE[p.value]}"
     if p.kind == "mks2":
         return f"{p.value} film capacitor", f"red box, printed {CODE[p.value]}"
-    if p.kind in bd.CANS:
+    if p.kind in bd.CANS or p.kind in bd.LYING:
         return f"{p.value} capacitor, {VOLTS[p.value]}", "round can with its value printed on it"
     if p.value in CHIPS:
         return CHIPS[p.value]
     return {
         "do35": ("1N4148 diode", "small glass tube with a black band"),
+        "up35": ("1N4148 diode", "small glass tube with a black band"),
         "do41": ("1N5817 diode", "black tube with a pale band"),
+        "up41": ("1N5817 diode", "black tube with a pale band"),
         "bead": ("Ferrite bead", "gray bead on a wire"),
         "soic8": ("OPA2365 amplifier", "chip soldered to its blue adapter first"),
         "pico": ("Raspberry Pi Pico 2 WH", "USB socket at the top edge"),
@@ -62,20 +66,25 @@ def where(p, sleeve=()):
     if p.kind == "ontop":
         return ["on top of U1,", "from its pin 8 to its pin 4"]
     if p.kind == "soic8":
-        return ["pins 1\u20134: 15E\u201318E", "pins 5\u20138: 18F\u201315F", "dot at the top left"]
+        return [f"pins 1\u20134: {at['1']}\u2013{at['4']}", f"pins 5\u20138: {at['5']}\u2013{at['8']}", "dot at the top left"]
     if p.kind == "pico":
         return ["left pins: 1C\u201320C", "right pins: 1H\u201320H"]
     if p.kind == "radar":
-        return [f"V = VCC, in {at['VCC']}", f"S = IF, the signal, in {at['IF']}", f"G = GND, in {at['GND']}"]
+        return [f"V = VCC, in {at['VCC']}", f"S = IF, the signal, in {at['IF']}", f"G = GND, in {at['GND']}", "gold squares face out"]
     if p.kind == "hair":
-        return [f"{at['1']} and {at['2']}", f"stands up over {at['1']}", "use a socket: you may swap it"]
+        return [f"{at['1']} and {at['2']}", f"stands up over {at['1']}"] + ["use a socket: you may swap it"] * p.socket
+    if p.kind in bd.UPRIGHT:
+        return [f"band end in {at['K']}", f"other end in {at['A']}", f"stands up over {at['A']}, band on top"]
     if "K" in at:
         out = [f"band end in {at['K']}", f"other end in {at['A']}"]
     elif "+" in at:
-        out = [f"+ in {at['+']} (long leg)", f"{sh.MINUS} in {at['-']} (stripe side)"]
+        out = [f"+ in {at['+']} (long leg)", f"{sh.MINUS} in {at['-']} (stripe side)"] + ["stands up"] * (p.kind not in bd.LYING)
+        if p.kind in bd.LYING:
+            out.append(f"lies on its side, {LAID[p.face]}")
     elif p.face:
-        out = [", ".join(f"{n} in {h}" for n, h in at.items()),
-               f"{'printed face' if p.kind == 'to220' else 'flat side'} to the {p.face}"]
+        a, b, c = (f"{n} in {h}" for n, h in at.items())
+        out = [*([f"{a}, {b}, {c}"] if len(a + b + c) <= 24 else [f"{a}, {b},", c]),
+               "lies flat, past the left edge" if p.kind == "to220" else f"flat side to the {p.face}"]
     else:
         out = [f"{at['1']} and {at['2']}"]
     return out + [f"insulate the leg in {nice(h)}" for h in sorted(sleeve)] + ["use a socket: you may swap it"] * p.socket
@@ -142,7 +151,8 @@ def picture(b, parts, wires, sleeve, title):
         g.text(W - PAD_X, y + 26, title, 20, "#aab0c6", "end", 600)
         y += 50
         for i, p in enumerate(found):
-            s = {"res": 0.8, "hair": 0.8, "to92": 0.62, "soic8": 0.44, "e5": 0.6, "e8": 0.55, "e10": 0.5}.get(p.kind, 0.58)
+            s = {"res": 0.8, "hair": 0.8, "to92": 0.62, "soic8": 0.44, "e5": 0.6, "f5": 0.4, "f8": 0.34, "f10": 0.28,
+                 "to220": 0.27, "radar": 0.2, "up35": 0.8, "up41": 0.7}.get(p.kind, 0.58)
             alone = Alone(p, b)
             if p.kind == "ontop":
                 alone = Alone(bd.Part(p.ref, p.value, "k15", [("1", "1A"), ("2", "2A")], p.what), type("", (), {"pos": {"1A": (-50, 0), "2A": (50, 0)}}))
@@ -161,7 +171,7 @@ def picture(b, parts, wires, sleeve, title):
             for j, (t, size, c, w) in enumerate(((what, 25, sh.INK, 700), (p.what, 21, "#4a4f68", 500), (spot, 20, "#7a5a00", 600))):
                 g.text(X_WHAT, mid - 29 + 29 * j, t, size, c, "start", w)
             for j, t in enumerate(lines):
-                g.text(X_WHERE, mid - 15 * (len(lines) - 1) + 30 * j, t, 23 if j == 0 or "leg)" in t or "side)" in t else 21, sh.INK, "start", 700 if j == 0 else 600)
+                g.text(X_WHERE, mid - 15 * (len(lines) - 1) + 30 * j, t, 23 if j == 0 or re.match(r"[A-Z+\u2212].* in ", t) else 21, sh.INK, "start", 700 if j == 0 else 600)
             y += tall
     g.rect(0, y, W, 50, sh.INK)
     g.text(PAD_X, y + 26, "Jumper wires", 26, "#fff", "start", 800)
@@ -184,12 +194,12 @@ def picture(b, parts, wires, sleeve, title):
 # ------------------------------------------------------------------------------ the markdown
 
 NAMES = {  # plain names for the nets, for the "what each strip carries" lists
-    "GND": "ground", "BAT+": "battery +", "VIN": "battery, after D3", "GATE1": "Q1's gate", "GP15": "GP15, power hold",
-    "BASE3": "Q3's base", "MODE": "MODE button", "GP14": "GP14, reads MODE", "VSW": "switched battery", "GATE2": "Q2's gate",
-    "GP13": "GP13, radar on", "RADON": "radar on", "BASE4": "Q4's base", "RADAR+": "switched radar supply",
+    "GND": "ground", "BAT+": "battery +", "VIN": "battery, after D3", "GATE1": "Q1's gate", "GP18": "GP18, power hold",
+    "BASE3": "Q3's base", "MODE": "MODE button", "GP19": "GP19, reads MODE", "VSW": "switched battery", "GATE2": "Q2's gate",
+    "GP9": "GP9, radar on", "RADON": "radar on", "BASE4": "Q4's base", "RADAR+": "switched radar supply",
     "GP16": "GP16, MODE LED", "BASE6": "Q6's base", "LED_M-": "MODE LED \u2212", "GP17": "GP17, READ LED", "BASE5": "Q5's base",
     "LED_R-": "READ LED \u2212", "5V": "5 V", "VSYS": "Pico supply (VSYS)", "3V3": "3.3 V", "VBAT": "battery reading",
-    "SIG": "signal to the Pico", "GP12": "GP12, READ button",
+    "SIG": "signal to the Pico", "GP22": "GP22, READ button",
     "GP0": "GP0, screen MISO", "GP1": "GP1, screen TCS", "GP2": "GP2, screen SCK", "GP3": "GP3, screen MOSI",
     "GP4": "GP4, screen DC", "GP5": "GP5, screen RST", "GP6": "GP6, screen Lite", "GP7": "GP7, screen SDCS",
     "FILT1": "after FB1", "FILT2": "U3's input", "5VA": "quiet 5 V", "VRAD": "radar supply", "IF": "radar signal",

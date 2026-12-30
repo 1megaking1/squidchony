@@ -33,21 +33,22 @@ KEY_MAIN = (BATTERY, FIVE, ("#ffd60a", "3.3 V"), GROUND, SIGNAL, ("#64d2ff", "bu
             ("#a8a4ff", "screen"), SLEEVE)
 KEY_RADAR = (BATTERY, ("#ff9500", "quiet 5 V"), GROUND, SIGNAL, ("#64d2ff", "on/off control"), ("#bf5af2", "2.5 V reference"), SLEEVE)
 NOTES_MAIN = (
-    ("Q1 and U2 must not touch.", "Their metal backs stand about 2 mm apart: Q1's carries the battery and U2's is ground.",
-     "Cover Q1's metal back with heat-shrink or tape before you fit it."),
+    ("Q1 and U2 lie flat, past the left edge, metal side up.", "Q1's metal carries the battery. Cover both with tape."),
+    ("C11 and C12 lie on their side.", "Bend the legs before you solder. A dab of hot glue underneath stops them rattling."),
+    ("R13, D2 and D3 stand on one end,", "with the other leg bent over. On D2 and D3 the band is at the top."),
     ("The Pico goes in last,", "after the meter checks. Nothing sits underneath it."),
 )
 NOTES_RADAR = (
-    ("V, S and G (green) are the radar's 3-pin socket. It goes on the BACK of the board.",
-     "V = VCC (9B), S = IF, the signal (10B), G = GND (11B). Check these against the names printed on your radar",
-     "before you plug it in: the wrong way round would damage it."),
-    ("C20 lies on top of U1:", "one leg to pin 8, the other to pin 4. R7 and R8 stand upright, with one leg bent over."),
-    ("W18 is the only wire on the back,", "from 17D to 18G, because U1 is in the way on this side."),
+    ("V, S and G are the radar's 3-pin socket.", "V = VCC (24A), S = IF, the signal (25A), G = GND (26A). Check these against the names printed on your radar",
+     "before you plug it in: the wrong way round would damage it. Its gold squares face out, away from the board."),
+    ("Q2 lies flat, past the left edge, metal side up.", "Its metal carries battery power too. Cover it with tape and keep the copper foil away from it."),
+    ("C15 and C18 lie on their side; C4 and C19 stand.", "R7, R8 and R16 stand on one end, with the other leg bent over."),
+    ("C20 lies on top of U1:", "one leg to pin 8, the other to pin 4."),
+    ("W18 is the only wire on the back,", "from 21D to 22G, because U1 is in the way on this side."),
 )
-RADAR_MARK = [(boards.rect(1021, 1199, 984, 984), (1330, 1132), "radar module|on the back")]
 BOARDS = (  # maker, file name, title, extras for the drawing
     (boards.main_board, "main-board", "Main board", dict(notes=NOTES_MAIN, key=KEY_MAIN)),
-    (boards.radar_board, "radar-board", "Radar board", dict(marks=RADAR_MARK, notes=NOTES_RADAR, key=KEY_RADAR)),
+    (boards.radar_board, "radar-board", "Radar board", dict(notes=NOTES_RADAR, key=KEY_RADAR)),
 )
 
 

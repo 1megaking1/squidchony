@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 6037" width="1320" height="6037" role="img" font-family="-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 5970" width="1320" height="5970" role="img" font-family="-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif">
 <title>Radar board: every part and jumper wire by number</title>
-<rect width="1320" height="6037" fill="#fff"/>
+<rect width="1320" height="5970" fill="#fff"/>
 <text x="40.0" y="79.4" font-size="44" fill="#15172b" text-anchor="start" font-weight="800">Radar board: parts</text>
 <text x="40.0" y="120.0" font-size="23" fill="#4a4f68" text-anchor="start" font-weight="500">Each part is turned the way it sits on the map. Shapes are right; colors may differ on yours.</text>
 <rect x="0.0" y="156.0" width="1320.0" height="50.0" rx="0" fill="#15172b"/>
@@ -26,7 +26,7 @@
 <text x="430.0" y="234.8" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">10 kΩ resistor</text>
 <text x="430.0" y="262.4" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">makes the 2.5 V reference, top half</text>
 <text x="430.0" y="291.0" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">bands: brown black black red brown</text>
-<text x="930.0" y="263.1" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">20F and 20E</text>
+<text x="930.0" y="263.1" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">R+25 and 25J</text>
 <rect x="0.0" y="304.0" width="1320.0" height="98.0" rx="0" fill="#f2f4fa"/>
 <path d="M69.0 353.0L261.0 353.0" fill="none" stroke="#0b0c10" stroke-width="11" stroke-linejoin="round"/>
 <path d="M69.0 353.0L261.0 353.0" fill="none" stroke="#d9dce6" stroke-width="7" stroke-linejoin="round"/>
@@ -47,7 +47,7 @@
 <text x="430.0" y="332.8" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">10 kΩ resistor</text>
 <text x="430.0" y="360.4" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">makes the 2.5 V reference, bottom half</text>
 <text x="430.0" y="389.0" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">bands: brown black black red brown</text>
-<text x="930.0" y="361.1" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">20A and L−20</text>
+<text x="930.0" y="361.1" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">25I and 28I</text>
 <path d="M69.0 451.0L261.0 451.0" fill="none" stroke="#0b0c10" stroke-width="11" stroke-linejoin="round"/>
 <path d="M69.0 451.0L261.0 451.0" fill="none" stroke="#d9dce6" stroke-width="7" stroke-linejoin="round"/>
 <g transform="translate(165.0 451.0) rotate(0.0)">
@@ -67,8 +67,7 @@
 <text x="430.0" y="430.8" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">4.7 kΩ resistor</text>
 <text x="430.0" y="458.4" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">with R7, sets how much stage 1 amplifies</text>
 <text x="430.0" y="487.0" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">bands: yellow violet black brown brown</text>
-<text x="930.0" y="444.1" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">12B and 16B</text>
-<text x="930.0" y="473.4" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">insulate the leg in 12B</text>
+<text x="930.0" y="459.1" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">23B and 20B</text>
 <rect x="0.0" y="500.0" width="1320.0" height="98.0" rx="0" fill="#f2f4fa"/>
 <path d="M69.0 549.0L261.0 549.0" fill="none" stroke="#0b0c10" stroke-width="11" stroke-linejoin="round"/>
 <path d="M69.0 549.0L261.0 549.0" fill="none" stroke="#d9dce6" stroke-width="7" stroke-linejoin="round"/>
@@ -89,10 +88,10 @@
 <text x="430.0" y="528.8" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">4.7 kΩ resistor</text>
 <text x="430.0" y="556.4" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">takes the 2.5 V reference to U1</text>
 <text x="430.0" y="585.0" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">bands: yellow violet black brown brown</text>
-<text x="930.0" y="557.0" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">17B and 20B</text>
-<path d="M69.0 647.0L261.0 647.0" fill="none" stroke="#0b0c10" stroke-width="11" stroke-linejoin="round"/>
-<path d="M69.0 647.0L261.0 647.0" fill="none" stroke="#d9dce6" stroke-width="7" stroke-linejoin="round"/>
-<g transform="translate(165.0 647.0) rotate(0.0)">
+<text x="930.0" y="557.0" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">22H and 25H</text>
+<path d="M69.0 660.0L261.0 660.0" fill="none" stroke="#0b0c10" stroke-width="11" stroke-linejoin="round"/>
+<path d="M69.0 660.0L261.0 660.0" fill="none" stroke="#d9dce6" stroke-width="7" stroke-linejoin="round"/>
+<g transform="translate(165.0 660.0) rotate(0.0)">
 <rect x="-46.0" y="-23.5" width="92.0" height="47.0" rx="4" fill="#8fd3ea" stroke="#0b0c10" stroke-width="2.4"/>
 <rect x="-52.0" y="-28.0" width="26.0" height="56.0" rx="10" fill="#8fd3ea" stroke="#0b0c10" stroke-width="2.4"/>
 <rect x="26.0" y="-28.0" width="26.0" height="56.0" rx="10" fill="#8fd3ea" stroke="#0b0c10" stroke-width="2.4"/>
@@ -103,44 +102,46 @@
 <rect x="13.2" y="-22.4" width="9.0" height="44.8" rx="0" fill="#7a4a21"/>
 <rect x="32.9" y="-26.9" width="9.0" height="53.8" rx="0" fill="#7a4a21"/>
 </g>
-<circle cx="69.0" cy="647.0" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
-<circle cx="261.0" cy="647.0" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
-<text x="300.0" y="660.3" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">R6</text>
-<text x="430.0" y="626.8" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">4.7 kΩ resistor</text>
-<text x="430.0" y="654.4" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">with R8, sets how much stage 2 amplifies</text>
-<text x="430.0" y="683.0" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">bands: yellow violet black brown brown</text>
-<text x="930.0" y="655.0" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">13H and 17H</text>
-<rect x="0.0" y="696.0" width="1320.0" height="132.0" rx="0" fill="#f2f4fa"/>
-<path d="M165.0 788.0L170.6 708.0" fill="none" stroke="#0b0c10" stroke-width="11" stroke-linejoin="round"/>
-<path d="M165.0 788.0L170.6 708.0" fill="none" stroke="#d9dce6" stroke-width="7" stroke-linejoin="round"/>
-<circle cx="170.6" cy="708.0" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
-<circle cx="165.0" cy="788.0" r="28.0" fill="#8fd3ea" stroke="#0b0c10" stroke-width="2.4"/>
-<text x="165.0" y="786.6" font-size="20" fill="#0b3040" text-anchor="middle" font-weight="800">R7</text>
-<text x="165.0" y="805.3" font-size="14" fill="#0b3040" text-anchor="middle" font-weight="700">220k</text>
-<text x="300.0" y="775.3" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">R7</text>
-<text x="430.0" y="741.8" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">220 kΩ resistor</text>
-<text x="430.0" y="769.4" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">sets how much stage 1 amplifies</text>
-<text x="430.0" y="798.0" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">bands: red red black orange brown</text>
-<text x="930.0" y="740.0" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">16D and 15D</text>
-<text x="930.0" y="769.4" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">stands up over 16D</text>
-<text x="930.0" y="799.4" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">use a socket: you may swap it</text>
-<path d="M165.0 920.0L159.4 840.0" fill="none" stroke="#0b0c10" stroke-width="11" stroke-linejoin="round"/>
-<path d="M165.0 920.0L159.4 840.0" fill="none" stroke="#d9dce6" stroke-width="7" stroke-linejoin="round"/>
-<circle cx="159.4" cy="840.0" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
-<circle cx="165.0" cy="920.0" r="28.0" fill="#8fd3ea" stroke="#0b0c10" stroke-width="2.4"/>
-<text x="165.0" y="918.6" font-size="20" fill="#0b3040" text-anchor="middle" font-weight="800">R8</text>
-<text x="165.0" y="937.3" font-size="14" fill="#0b3040" text-anchor="middle" font-weight="700">220k</text>
-<text x="300.0" y="907.3" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">R8</text>
-<text x="430.0" y="873.8" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">220 kΩ resistor</text>
-<text x="430.0" y="901.4" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">sets how much stage 2 amplifies</text>
-<text x="430.0" y="930.0" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">bands: red red black orange brown</text>
-<text x="930.0" y="872.0" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">17G and 16G</text>
-<text x="930.0" y="901.4" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">stands up over 17G</text>
-<text x="930.0" y="931.4" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">use a socket: you may swap it</text>
-<rect x="0.0" y="960.0" width="1320.0" height="98.0" rx="0" fill="#f2f4fa"/>
-<path d="M69.0 1009.0L261.0 1009.0" fill="none" stroke="#0b0c10" stroke-width="11" stroke-linejoin="round"/>
-<path d="M69.0 1009.0L261.0 1009.0" fill="none" stroke="#d9dce6" stroke-width="7" stroke-linejoin="round"/>
-<g transform="translate(165.0 1009.0) rotate(0.0)">
+<circle cx="69.0" cy="660.0" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
+<circle cx="261.0" cy="660.0" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
+<text x="300.0" y="673.3" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">R6</text>
+<text x="430.0" y="639.8" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">4.7 kΩ resistor</text>
+<text x="430.0" y="667.4" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">with R8, sets how much stage 2 amplifies</text>
+<text x="430.0" y="696.0" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">bands: yellow violet black brown brown</text>
+<text x="930.0" y="638.0" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">17H and 21H</text>
+<text x="930.0" y="667.4" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">insulate the leg in 17H</text>
+<text x="930.0" y="697.4" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">insulate the leg in 21H</text>
+<rect x="0.0" y="722.0" width="1320.0" height="132.0" rx="0" fill="#f2f4fa"/>
+<path d="M165.0 814.0L170.6 734.0" fill="none" stroke="#0b0c10" stroke-width="11" stroke-linejoin="round"/>
+<path d="M165.0 814.0L170.6 734.0" fill="none" stroke="#d9dce6" stroke-width="7" stroke-linejoin="round"/>
+<circle cx="170.6" cy="734.0" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
+<circle cx="165.0" cy="814.0" r="28.0" fill="#8fd3ea" stroke="#0b0c10" stroke-width="2.4"/>
+<text x="165.0" y="812.6" font-size="20" fill="#0b3040" text-anchor="middle" font-weight="800">R7</text>
+<text x="165.0" y="831.3" font-size="14" fill="#0b3040" text-anchor="middle" font-weight="700">220k</text>
+<text x="300.0" y="801.3" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">R7</text>
+<text x="430.0" y="767.8" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">220 kΩ resistor</text>
+<text x="430.0" y="795.4" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">sets how much stage 1 amplifies</text>
+<text x="430.0" y="824.0" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">bands: red red black orange brown</text>
+<text x="930.0" y="766.0" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">20D and 19D</text>
+<text x="930.0" y="795.4" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">stands up over 20D</text>
+<text x="930.0" y="825.4" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">use a socket: you may swap it</text>
+<path d="M165.0 946.0L159.4 866.0" fill="none" stroke="#0b0c10" stroke-width="11" stroke-linejoin="round"/>
+<path d="M165.0 946.0L159.4 866.0" fill="none" stroke="#d9dce6" stroke-width="7" stroke-linejoin="round"/>
+<circle cx="159.4" cy="866.0" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
+<circle cx="165.0" cy="946.0" r="28.0" fill="#8fd3ea" stroke="#0b0c10" stroke-width="2.4"/>
+<text x="165.0" y="944.6" font-size="20" fill="#0b3040" text-anchor="middle" font-weight="800">R8</text>
+<text x="165.0" y="963.3" font-size="14" fill="#0b3040" text-anchor="middle" font-weight="700">220k</text>
+<text x="300.0" y="933.3" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">R8</text>
+<text x="430.0" y="899.8" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">220 kΩ resistor</text>
+<text x="430.0" y="927.4" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">sets how much stage 2 amplifies</text>
+<text x="430.0" y="956.0" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">bands: red red black orange brown</text>
+<text x="930.0" y="898.0" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">21G and 20G</text>
+<text x="930.0" y="927.4" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">stands up over 21G</text>
+<text x="930.0" y="957.4" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">use a socket: you may swap it</text>
+<rect x="0.0" y="986.0" width="1320.0" height="98.0" rx="0" fill="#f2f4fa"/>
+<path d="M69.0 1035.0L261.0 1035.0" fill="none" stroke="#0b0c10" stroke-width="11" stroke-linejoin="round"/>
+<path d="M69.0 1035.0L261.0 1035.0" fill="none" stroke="#d9dce6" stroke-width="7" stroke-linejoin="round"/>
+<g transform="translate(165.0 1035.0) rotate(0.0)">
 <rect x="-46.0" y="-23.5" width="92.0" height="47.0" rx="4" fill="#8fd3ea" stroke="#0b0c10" stroke-width="2.4"/>
 <rect x="-52.0" y="-28.0" width="26.0" height="56.0" rx="10" fill="#8fd3ea" stroke="#0b0c10" stroke-width="2.4"/>
 <rect x="26.0" y="-28.0" width="26.0" height="56.0" rx="10" fill="#8fd3ea" stroke="#0b0c10" stroke-width="2.4"/>
@@ -151,16 +152,16 @@
 <rect x="13.2" y="-22.4" width="9.0" height="44.8" rx="0" fill="#ff8a1f"/>
 <rect x="32.9" y="-26.9" width="9.0" height="53.8" rx="0" fill="#7a4a21"/>
 </g>
-<circle cx="69.0" cy="1009.0" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
-<circle cx="261.0" cy="1009.0" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
-<text x="300.0" y="1022.3" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">R14</text>
-<text x="430.0" y="988.8" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">100 kΩ resistor</text>
-<text x="430.0" y="1016.4" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">turns Q2 off when Q4 lets go</text>
-<text x="430.0" y="1045.0" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">bands: brown black black orange brown</text>
-<text x="930.0" y="1017.0" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">27H and 29H</text>
-<path d="M69.0 1107.0L261.0 1107.0" fill="none" stroke="#0b0c10" stroke-width="11" stroke-linejoin="round"/>
-<path d="M69.0 1107.0L261.0 1107.0" fill="none" stroke="#d9dce6" stroke-width="7" stroke-linejoin="round"/>
-<g transform="translate(165.0 1107.0) rotate(0.0)">
+<circle cx="69.0" cy="1035.0" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
+<circle cx="261.0" cy="1035.0" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
+<text x="300.0" y="1048.3" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">R14</text>
+<text x="430.0" y="1014.8" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">100 kΩ resistor</text>
+<text x="430.0" y="1042.3" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">turns Q2 off when Q4 lets go</text>
+<text x="430.0" y="1071.0" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">bands: brown black black orange brown</text>
+<text x="930.0" y="1043.0" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">3C and 5C</text>
+<path d="M69.0 1146.0L261.0 1146.0" fill="none" stroke="#0b0c10" stroke-width="11" stroke-linejoin="round"/>
+<path d="M69.0 1146.0L261.0 1146.0" fill="none" stroke="#d9dce6" stroke-width="7" stroke-linejoin="round"/>
+<g transform="translate(165.0 1146.0) rotate(0.0)">
 <rect x="-46.0" y="-23.5" width="92.0" height="47.0" rx="4" fill="#8fd3ea" stroke="#0b0c10" stroke-width="2.4"/>
 <rect x="-52.0" y="-28.0" width="26.0" height="56.0" rx="10" fill="#8fd3ea" stroke="#0b0c10" stroke-width="2.4"/>
 <rect x="26.0" y="-28.0" width="26.0" height="56.0" rx="10" fill="#8fd3ea" stroke="#0b0c10" stroke-width="2.4"/>
@@ -171,58 +172,31 @@
 <rect x="13.2" y="-22.4" width="9.0" height="44.8" rx="0" fill="#e02b2b"/>
 <rect x="32.9" y="-26.9" width="9.0" height="53.8" rx="0" fill="#7a4a21"/>
 </g>
-<circle cx="69.0" cy="1107.0" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
-<circle cx="261.0" cy="1107.0" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
-<text x="300.0" y="1120.3" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">R15</text>
-<text x="430.0" y="1086.8" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">10 kΩ resistor</text>
-<text x="430.0" y="1114.3" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">GP13 to Q4's base: radar on</text>
-<text x="430.0" y="1143.0" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">bands: brown black black red brown</text>
-<text x="930.0" y="1115.0" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">23I and 26I</text>
-<rect x="0.0" y="1156.0" width="1320.0" height="98.0" rx="0" fill="#f2f4fa"/>
-<path d="M69.0 1205.0L261.0 1205.0" fill="none" stroke="#0b0c10" stroke-width="11" stroke-linejoin="round"/>
-<path d="M69.0 1205.0L261.0 1205.0" fill="none" stroke="#d9dce6" stroke-width="7" stroke-linejoin="round"/>
-<g transform="translate(165.0 1205.0) rotate(0.0)">
-<rect x="-46.0" y="-23.5" width="92.0" height="47.0" rx="4" fill="#8fd3ea" stroke="#0b0c10" stroke-width="2.4"/>
-<rect x="-52.0" y="-28.0" width="26.0" height="56.0" rx="10" fill="#8fd3ea" stroke="#0b0c10" stroke-width="2.4"/>
-<rect x="26.0" y="-28.0" width="26.0" height="56.0" rx="10" fill="#8fd3ea" stroke="#0b0c10" stroke-width="2.4"/>
-<rect x="-42.0" y="-22.2" width="84.0" height="44.4" rx="0" fill="#8fd3ea"/>
-<rect x="-41.9" y="-26.9" width="9.0" height="53.8" rx="0" fill="#7a4a21"/>
-<rect x="-22.2" y="-22.4" width="9.0" height="44.8" rx="0" fill="#15172b"/>
-<rect x="-4.5" y="-22.4" width="9.0" height="44.8" rx="0" fill="#15172b"/>
-<rect x="13.2" y="-22.4" width="9.0" height="44.8" rx="0" fill="#ff8a1f"/>
-<rect x="32.9" y="-26.9" width="9.0" height="53.8" rx="0" fill="#7a4a21"/>
-</g>
-<circle cx="69.0" cy="1205.0" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
-<circle cx="261.0" cy="1205.0" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
-<text x="300.0" y="1218.3" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">R16</text>
-<text x="430.0" y="1184.8" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">100 kΩ resistor</text>
-<text x="430.0" y="1212.3" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">keeps the radar off while the Pico starts</text>
-<text x="430.0" y="1241.0" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">bands: brown black black orange brown</text>
-<text x="930.0" y="1213.0" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">23F and 25F</text>
-<path d="M69.0 1303.0L261.0 1303.0" fill="none" stroke="#0b0c10" stroke-width="11" stroke-linejoin="round"/>
-<path d="M69.0 1303.0L261.0 1303.0" fill="none" stroke="#d9dce6" stroke-width="7" stroke-linejoin="round"/>
-<g transform="translate(165.0 1303.0) rotate(0.0)">
-<rect x="-46.0" y="-23.5" width="92.0" height="47.0" rx="4" fill="#8fd3ea" stroke="#0b0c10" stroke-width="2.4"/>
-<rect x="-52.0" y="-28.0" width="26.0" height="56.0" rx="10" fill="#8fd3ea" stroke="#0b0c10" stroke-width="2.4"/>
-<rect x="26.0" y="-28.0" width="26.0" height="56.0" rx="10" fill="#8fd3ea" stroke="#0b0c10" stroke-width="2.4"/>
-<rect x="-42.0" y="-22.2" width="84.0" height="44.4" rx="0" fill="#8fd3ea"/>
-<rect x="-41.9" y="-26.9" width="9.0" height="53.8" rx="0" fill="#7a4a21"/>
-<rect x="-22.2" y="-22.4" width="9.0" height="44.8" rx="0" fill="#15172b"/>
-<rect x="-4.5" y="-22.4" width="9.0" height="44.8" rx="0" fill="#15172b"/>
-<rect x="13.2" y="-22.4" width="9.0" height="44.8" rx="0" fill="#c9a227"/>
-<rect x="32.9" y="-26.9" width="9.0" height="53.8" rx="0" fill="#7a4a21"/>
-</g>
-<circle cx="69.0" cy="1303.0" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
-<circle cx="261.0" cy="1303.0" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
-<text x="300.0" y="1316.3" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">R21</text>
-<text x="430.0" y="1282.8" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">10 Ω resistor</text>
-<text x="430.0" y="1310.3" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">smooths the battery power, with C15</text>
-<text x="430.0" y="1339.0" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">bands: brown black black gold brown</text>
-<text x="930.0" y="1311.0" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">28A and L+28</text>
-<rect x="0.0" y="1352.0" width="1320.0" height="98.0" rx="0" fill="#f2f4fa"/>
-<path d="M69.0 1401.0L261.0 1401.0" fill="none" stroke="#0b0c10" stroke-width="11" stroke-linejoin="round"/>
-<path d="M69.0 1401.0L261.0 1401.0" fill="none" stroke="#d9dce6" stroke-width="7" stroke-linejoin="round"/>
-<g transform="translate(165.0 1401.0) rotate(0.0)">
+<circle cx="69.0" cy="1146.0" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
+<circle cx="261.0" cy="1146.0" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
+<text x="300.0" y="1159.3" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">R15</text>
+<text x="430.0" y="1125.8" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">10 kΩ resistor</text>
+<text x="430.0" y="1153.3" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">GP9 to Q4's base: radar on</text>
+<text x="430.0" y="1182.0" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">bands: brown black black red brown</text>
+<text x="930.0" y="1124.0" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">6D and 2D</text>
+<text x="930.0" y="1153.3" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">insulate the leg in 2D</text>
+<text x="930.0" y="1183.3" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">insulate the leg in 6D</text>
+<rect x="0.0" y="1208.0" width="1320.0" height="132.0" rx="0" fill="#f2f4fa"/>
+<path d="M136.2 1248.0L221.8 1328.0" fill="none" stroke="#0b0c10" stroke-width="11" stroke-linejoin="round"/>
+<path d="M136.2 1248.0L221.8 1328.0" fill="none" stroke="#d9dce6" stroke-width="7" stroke-linejoin="round"/>
+<circle cx="221.8" cy="1328.0" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
+<circle cx="136.2" cy="1248.0" r="28.0" fill="#8fd3ea" stroke="#0b0c10" stroke-width="2.4"/>
+<text x="136.2" y="1246.6" font-size="20" fill="#0b3040" text-anchor="middle" font-weight="800">R16</text>
+<text x="136.2" y="1265.3" font-size="14" fill="#0b3040" text-anchor="middle" font-weight="700">100k</text>
+<text x="300.0" y="1287.3" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">R16</text>
+<text x="430.0" y="1253.8" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">100 kΩ resistor</text>
+<text x="430.0" y="1281.3" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">keeps the radar off while the Pico starts</text>
+<text x="430.0" y="1310.0" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">bands: brown black black orange brown</text>
+<text x="930.0" y="1267.0" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">6C and 7D</text>
+<text x="930.0" y="1296.3" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">stands up over 6C</text>
+<path d="M69.0 1389.0L261.0 1389.0" fill="none" stroke="#0b0c10" stroke-width="11" stroke-linejoin="round"/>
+<path d="M69.0 1389.0L261.0 1389.0" fill="none" stroke="#d9dce6" stroke-width="7" stroke-linejoin="round"/>
+<g transform="translate(165.0 1389.0) rotate(0.0)">
 <rect x="-46.0" y="-23.5" width="92.0" height="47.0" rx="4" fill="#8fd3ea" stroke="#0b0c10" stroke-width="2.4"/>
 <rect x="-52.0" y="-28.0" width="26.0" height="56.0" rx="10" fill="#8fd3ea" stroke="#0b0c10" stroke-width="2.4"/>
 <rect x="26.0" y="-28.0" width="26.0" height="56.0" rx="10" fill="#8fd3ea" stroke="#0b0c10" stroke-width="2.4"/>
@@ -233,16 +207,17 @@
 <rect x="13.2" y="-22.4" width="9.0" height="44.8" rx="0" fill="#c9a227"/>
 <rect x="32.9" y="-26.9" width="9.0" height="53.8" rx="0" fill="#7a4a21"/>
 </g>
-<circle cx="69.0" cy="1401.0" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
-<circle cx="261.0" cy="1401.0" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
-<text x="300.0" y="1414.3" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">R22</text>
-<text x="430.0" y="1380.8" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">10 Ω resistor</text>
-<text x="430.0" y="1408.3" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">smooths the radar's 5 V, with C18</text>
-<text x="430.0" y="1437.0" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">bands: brown black black gold brown</text>
-<text x="930.0" y="1409.0" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">5C and 9C</text>
-<path d="M69.0 1499.0L261.0 1499.0" fill="none" stroke="#0b0c10" stroke-width="11" stroke-linejoin="round"/>
-<path d="M69.0 1499.0L261.0 1499.0" fill="none" stroke="#d9dce6" stroke-width="7" stroke-linejoin="round"/>
-<g transform="translate(165.0 1499.0) rotate(0.0)">
+<circle cx="69.0" cy="1389.0" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
+<circle cx="261.0" cy="1389.0" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
+<text x="300.0" y="1402.3" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">R21</text>
+<text x="430.0" y="1368.8" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">10 Ω resistor</text>
+<text x="430.0" y="1396.3" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">smooths the battery power, with C15</text>
+<text x="430.0" y="1425.0" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">bands: brown black black gold brown</text>
+<text x="930.0" y="1397.0" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">3I and 7I</text>
+<rect x="0.0" y="1438.0" width="1320.0" height="98.0" rx="0" fill="#f2f4fa"/>
+<path d="M69.0 1487.0L261.0 1487.0" fill="none" stroke="#0b0c10" stroke-width="11" stroke-linejoin="round"/>
+<path d="M69.0 1487.0L261.0 1487.0" fill="none" stroke="#d9dce6" stroke-width="7" stroke-linejoin="round"/>
+<g transform="translate(165.0 1487.0) rotate(0.0)">
 <rect x="-46.0" y="-23.5" width="92.0" height="47.0" rx="4" fill="#8fd3ea" stroke="#0b0c10" stroke-width="2.4"/>
 <rect x="-52.0" y="-28.0" width="26.0" height="56.0" rx="10" fill="#8fd3ea" stroke="#0b0c10" stroke-width="2.4"/>
 <rect x="26.0" y="-28.0" width="26.0" height="56.0" rx="10" fill="#8fd3ea" stroke="#0b0c10" stroke-width="2.4"/>
@@ -253,17 +228,16 @@
 <rect x="13.2" y="-22.4" width="9.0" height="44.8" rx="0" fill="#c9a227"/>
 <rect x="32.9" y="-26.9" width="9.0" height="53.8" rx="0" fill="#7a4a21"/>
 </g>
-<circle cx="69.0" cy="1499.0" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
-<circle cx="261.0" cy="1499.0" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
-<text x="300.0" y="1512.3" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">R23</text>
-<text x="430.0" y="1478.8" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">10 Ω resistor</text>
-<text x="430.0" y="1506.3" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">side by side with R22</text>
-<text x="430.0" y="1535.0" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">bands: brown black black gold brown</text>
-<text x="930.0" y="1507.0" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">5D and 9D</text>
-<rect x="0.0" y="1548.0" width="1320.0" height="98.0" rx="0" fill="#f2f4fa"/>
-<path d="M69.0 1597.0L261.0 1597.0" fill="none" stroke="#0b0c10" stroke-width="11" stroke-linejoin="round"/>
-<path d="M69.0 1597.0L261.0 1597.0" fill="none" stroke="#d9dce6" stroke-width="7" stroke-linejoin="round"/>
-<g transform="translate(165.0 1597.0) rotate(0.0)">
+<circle cx="69.0" cy="1487.0" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
+<circle cx="261.0" cy="1487.0" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
+<text x="300.0" y="1500.3" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">R22</text>
+<text x="430.0" y="1466.8" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">10 Ω resistor</text>
+<text x="430.0" y="1494.3" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">smooths the radar's 5 V, with C18</text>
+<text x="430.0" y="1523.0" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">bands: brown black black gold brown</text>
+<text x="930.0" y="1495.0" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">9H and 14H</text>
+<path d="M69.0 1585.0L261.0 1585.0" fill="none" stroke="#0b0c10" stroke-width="11" stroke-linejoin="round"/>
+<path d="M69.0 1585.0L261.0 1585.0" fill="none" stroke="#d9dce6" stroke-width="7" stroke-linejoin="round"/>
+<g transform="translate(165.0 1585.0) rotate(0.0)">
 <rect x="-46.0" y="-23.5" width="92.0" height="47.0" rx="4" fill="#8fd3ea" stroke="#0b0c10" stroke-width="2.4"/>
 <rect x="-52.0" y="-28.0" width="26.0" height="56.0" rx="10" fill="#8fd3ea" stroke="#0b0c10" stroke-width="2.4"/>
 <rect x="26.0" y="-28.0" width="26.0" height="56.0" rx="10" fill="#8fd3ea" stroke="#0b0c10" stroke-width="2.4"/>
@@ -274,16 +248,37 @@
 <rect x="13.2" y="-22.4" width="9.0" height="44.8" rx="0" fill="#c9a227"/>
 <rect x="32.9" y="-26.9" width="9.0" height="53.8" rx="0" fill="#7a4a21"/>
 </g>
-<circle cx="69.0" cy="1597.0" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
-<circle cx="261.0" cy="1597.0" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
-<text x="300.0" y="1610.3" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">R24</text>
-<text x="430.0" y="1576.8" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">10 Ω resistor</text>
-<text x="430.0" y="1604.3" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">side by side with R22 and R23</text>
-<text x="430.0" y="1633.0" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">bands: brown black black gold brown</text>
-<text x="930.0" y="1605.0" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">9F and 9E</text>
-<path d="M69.0 1695.0L261.0 1695.0" fill="none" stroke="#0b0c10" stroke-width="11" stroke-linejoin="round"/>
-<path d="M69.0 1695.0L261.0 1695.0" fill="none" stroke="#d9dce6" stroke-width="7" stroke-linejoin="round"/>
-<g transform="translate(165.0 1695.0) rotate(0.0)">
+<circle cx="69.0" cy="1585.0" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
+<circle cx="261.0" cy="1585.0" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
+<text x="300.0" y="1598.3" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">R23</text>
+<text x="430.0" y="1564.8" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">10 Ω resistor</text>
+<text x="430.0" y="1592.3" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">side by side with R22</text>
+<text x="430.0" y="1621.0" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">bands: brown black black gold brown</text>
+<text x="930.0" y="1593.0" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">9G and 14G</text>
+<rect x="0.0" y="1634.0" width="1320.0" height="98.0" rx="0" fill="#f2f4fa"/>
+<path d="M69.0 1683.0L261.0 1683.0" fill="none" stroke="#0b0c10" stroke-width="11" stroke-linejoin="round"/>
+<path d="M69.0 1683.0L261.0 1683.0" fill="none" stroke="#d9dce6" stroke-width="7" stroke-linejoin="round"/>
+<g transform="translate(165.0 1683.0) rotate(0.0)">
+<rect x="-46.0" y="-23.5" width="92.0" height="47.0" rx="4" fill="#8fd3ea" stroke="#0b0c10" stroke-width="2.4"/>
+<rect x="-52.0" y="-28.0" width="26.0" height="56.0" rx="10" fill="#8fd3ea" stroke="#0b0c10" stroke-width="2.4"/>
+<rect x="26.0" y="-28.0" width="26.0" height="56.0" rx="10" fill="#8fd3ea" stroke="#0b0c10" stroke-width="2.4"/>
+<rect x="-42.0" y="-22.2" width="84.0" height="44.4" rx="0" fill="#8fd3ea"/>
+<rect x="-41.9" y="-26.9" width="9.0" height="53.8" rx="0" fill="#7a4a21"/>
+<rect x="-22.2" y="-22.4" width="9.0" height="44.8" rx="0" fill="#15172b"/>
+<rect x="-4.5" y="-22.4" width="9.0" height="44.8" rx="0" fill="#15172b"/>
+<rect x="13.2" y="-22.4" width="9.0" height="44.8" rx="0" fill="#c9a227"/>
+<rect x="32.9" y="-26.9" width="9.0" height="53.8" rx="0" fill="#7a4a21"/>
+</g>
+<circle cx="69.0" cy="1683.0" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
+<circle cx="261.0" cy="1683.0" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
+<text x="300.0" y="1696.3" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">R24</text>
+<text x="430.0" y="1662.8" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">10 Ω resistor</text>
+<text x="430.0" y="1690.3" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">side by side with R22 and R23</text>
+<text x="430.0" y="1719.0" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">bands: brown black black gold brown</text>
+<text x="930.0" y="1691.0" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">9I and 14I</text>
+<path d="M69.0 1794.0L261.0 1794.0" fill="none" stroke="#0b0c10" stroke-width="11" stroke-linejoin="round"/>
+<path d="M69.0 1794.0L261.0 1794.0" fill="none" stroke="#d9dce6" stroke-width="7" stroke-linejoin="round"/>
+<g transform="translate(165.0 1794.0) rotate(0.0)">
 <rect x="-46.0" y="-23.5" width="92.0" height="47.0" rx="4" fill="#8fd3ea" stroke="#0b0c10" stroke-width="2.4"/>
 <rect x="-52.0" y="-28.0" width="26.0" height="56.0" rx="10" fill="#8fd3ea" stroke="#0b0c10" stroke-width="2.4"/>
 <rect x="26.0" y="-28.0" width="26.0" height="56.0" rx="10" fill="#8fd3ea" stroke="#0b0c10" stroke-width="2.4"/>
@@ -294,17 +289,19 @@
 <rect x="13.2" y="-22.4" width="9.0" height="44.8" rx="0" fill="#e02b2b"/>
 <rect x="32.9" y="-26.9" width="9.0" height="53.8" rx="0" fill="#7a4a21"/>
 </g>
-<circle cx="69.0" cy="1695.0" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
-<circle cx="261.0" cy="1695.0" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
-<text x="300.0" y="1708.3" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">R26</text>
-<text x="430.0" y="1674.8" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">10 kΩ resistor</text>
-<text x="430.0" y="1702.3" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">scales the signal for the Pico, top half</text>
-<text x="430.0" y="1731.0" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">bands: brown black black red brown</text>
-<text x="930.0" y="1703.0" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">16J and 19J</text>
-<rect x="0.0" y="1744.0" width="1320.0" height="98.0" rx="0" fill="#f2f4fa"/>
-<path d="M69.0 1793.0L261.0 1793.0" fill="none" stroke="#0b0c10" stroke-width="11" stroke-linejoin="round"/>
-<path d="M69.0 1793.0L261.0 1793.0" fill="none" stroke="#d9dce6" stroke-width="7" stroke-linejoin="round"/>
-<g transform="translate(165.0 1793.0) rotate(0.0)">
+<circle cx="69.0" cy="1794.0" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
+<circle cx="261.0" cy="1794.0" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
+<text x="300.0" y="1807.3" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">R26</text>
+<text x="430.0" y="1773.8" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">10 kΩ resistor</text>
+<text x="430.0" y="1801.3" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">scales the signal for the Pico, top half</text>
+<text x="430.0" y="1830.0" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">bands: brown black black red brown</text>
+<text x="930.0" y="1772.0" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">20I and 16I</text>
+<text x="930.0" y="1801.3" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">insulate the leg in 16I</text>
+<text x="930.0" y="1831.3" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">insulate the leg in 20I</text>
+<rect x="0.0" y="1856.0" width="1320.0" height="98.0" rx="0" fill="#f2f4fa"/>
+<path d="M69.0 1905.0L261.0 1905.0" fill="none" stroke="#0b0c10" stroke-width="11" stroke-linejoin="round"/>
+<path d="M69.0 1905.0L261.0 1905.0" fill="none" stroke="#d9dce6" stroke-width="7" stroke-linejoin="round"/>
+<g transform="translate(165.0 1905.0) rotate(0.0)">
 <rect x="-46.0" y="-23.5" width="92.0" height="47.0" rx="4" fill="#8fd3ea" stroke="#0b0c10" stroke-width="2.4"/>
 <rect x="-52.0" y="-28.0" width="26.0" height="56.0" rx="10" fill="#8fd3ea" stroke="#0b0c10" stroke-width="2.4"/>
 <rect x="26.0" y="-28.0" width="26.0" height="56.0" rx="10" fill="#8fd3ea" stroke="#0b0c10" stroke-width="2.4"/>
@@ -315,408 +312,434 @@
 <rect x="13.2" y="-22.4" width="9.0" height="44.8" rx="0" fill="#e02b2b"/>
 <rect x="32.9" y="-26.9" width="9.0" height="53.8" rx="0" fill="#7a4a21"/>
 </g>
-<circle cx="69.0" cy="1793.0" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
-<circle cx="261.0" cy="1793.0" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
-<text x="300.0" y="1806.3" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">R27</text>
-<text x="430.0" y="1772.8" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">15 kΩ resistor</text>
-<text x="430.0" y="1800.3" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">scales the signal for the Pico, bottom half</text>
-<text x="430.0" y="1829.0" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">bands: brown green black red brown</text>
-<text x="930.0" y="1801.0" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">19H and 21H</text>
-<rect x="0.0" y="1842.0" width="1320.0" height="50.0" rx="0" fill="#15172b"/>
-<text x="40.0" y="1877.1" font-size="26" fill="#fff" text-anchor="start" font-weight="800">Ferrite bead</text>
-<text x="227.2" y="1875.7" font-size="22" fill="#ffe14d" text-anchor="start" font-weight="600">either way round</text>
-<text x="1280.0" y="1875.0" font-size="20" fill="#aab0c6" text-anchor="end" font-weight="600">Radar board</text>
-<path d="M82.4 1944.0L247.6 1944.0" fill="none" stroke="#0b0c10" stroke-width="7.975" stroke-linejoin="round"/>
-<path d="M82.4 1944.0L247.6 1944.0" fill="none" stroke="#d9dce6" stroke-width="5.075" stroke-linejoin="round"/>
-<g transform="translate(165.0 1944.0) rotate(0.0)">
+<circle cx="69.0" cy="1905.0" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
+<circle cx="261.0" cy="1905.0" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
+<text x="300.0" y="1918.3" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">R27</text>
+<text x="430.0" y="1884.8" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">15 kΩ resistor</text>
+<text x="430.0" y="1912.3" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">scales the signal for the Pico, bottom half</text>
+<text x="430.0" y="1941.0" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">bands: brown green black red brown</text>
+<text x="930.0" y="1913.0" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">16G and 18G</text>
+<rect x="0.0" y="1954.0" width="1320.0" height="50.0" rx="0" fill="#15172b"/>
+<text x="40.0" y="1989.1" font-size="26" fill="#fff" text-anchor="start" font-weight="800">Ferrite bead</text>
+<text x="227.2" y="1987.7" font-size="22" fill="#ffe14d" text-anchor="start" font-weight="600">either way round</text>
+<text x="1280.0" y="1987.0" font-size="20" fill="#aab0c6" text-anchor="end" font-weight="600">Radar board</text>
+<path d="M82.4 2056.0L247.6 2056.0" fill="none" stroke="#0b0c10" stroke-width="7.975" stroke-linejoin="round"/>
+<path d="M82.4 2056.0L247.6 2056.0" fill="none" stroke="#d9dce6" stroke-width="5.075" stroke-linejoin="round"/>
+<g transform="translate(165.0 2056.0) rotate(0.0)">
 <rect x="-50.8" y="-40.0" width="101.5" height="80.0" rx="15.95" fill="#767b8f" stroke="#0b0c10" stroke-width="1.7"/>
 </g>
-<circle cx="82.4" cy="1944.0" r="6.2" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.3"/>
-<circle cx="247.6" cy="1944.0" r="6.2" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.3"/>
-<text x="165.0" y="1942.8" font-size="17.4" fill="#fff" text-anchor="middle" font-weight="800">FB1</text>
-<text x="165.0" y="1959.1" font-size="12.325" fill="#fff" text-anchor="middle" font-weight="700">ferrite</text>
-<text x="300.0" y="1957.3" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">FB1</text>
-<text x="430.0" y="1923.8" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">Ferrite bead</text>
-<text x="430.0" y="1951.4" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">keeps the Pico's noise out of the radar</text>
-<text x="430.0" y="1980.0" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">gray bead on a wire</text>
-<text x="930.0" y="1952.1" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">28F and 28E</text>
-<rect x="0.0" y="1996.0" width="1320.0" height="50.0" rx="0" fill="#15172b"/>
-<text x="40.0" y="2031.1" font-size="26" fill="#fff" text-anchor="start" font-weight="800">Small transistors and chips</text>
-<text x="431.2" y="2029.7" font-size="22" fill="#ffe14d" text-anchor="start" font-weight="600">the flat side, or the dot, matters</text>
-<text x="1280.0" y="2029.0" font-size="20" fill="#aab0c6" text-anchor="end" font-weight="600">Radar board</text>
-<path d="M115.4 2071.1V2188.9H155.7A58.9 58.9 0 0 0 155.7 2071.1Z" fill="#4b4f66" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/>
-<circle cx="146.4" cy="2068.0" r="11.6" fill="#fff" stroke="#15172b" stroke-width="1.5"/>
-<text x="146.4" y="2073.2" font-size="14.725" fill="#15172b" text-anchor="middle" font-weight="800">E</text>
-<circle cx="146.4" cy="2130.0" r="11.6" fill="#fff" stroke="#15172b" stroke-width="1.5"/>
-<text x="146.4" y="2135.2" font-size="14.725" fill="#15172b" text-anchor="middle" font-weight="800">B</text>
-<circle cx="146.4" cy="2192.0" r="11.6" fill="#fff" stroke="#15172b" stroke-width="1.5"/>
-<text x="146.4" y="2197.2" font-size="14.725" fill="#15172b" text-anchor="middle" font-weight="800">C</text>
-<text x="185.2" y="2128.5" font-size="21.7" fill="#fff" text-anchor="middle" font-weight="800">Q4</text>
-<text x="185.2" y="2147.0" font-size="10.075" fill="#fff" text-anchor="middle" font-weight="700">2N3904</text>
-<text x="300.0" y="2143.3" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">Q4</text>
-<text x="430.0" y="2109.8" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">2N3904 transistor</text>
-<text x="430.0" y="2137.4" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">switches Q2 on</text>
-<text x="430.0" y="2166.0" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">printed 2N3904</text>
-<text x="930.0" y="2123.1" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">E in 25G, B in 26G, C in 27G</text>
-<text x="930.0" y="2152.4" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">flat side to the left</text>
-<rect x="0.0" y="2214.0" width="1320.0" height="266.0" rx="0" fill="#f2f4fa"/>
-<rect x="71.5" y="2226.0" width="187.0" height="242.0" rx="4.95" fill="#1d4fa8" stroke="#fff" stroke-width="1.5"/>
-<rect x="130.9" y="2278.3" width="68.2" height="66.0" rx="2.75" fill="#23252f"/>
-<circle cx="138.6" cy="2286.0" r="3.3" fill="#fff"/>
-<text x="165.0" y="2309.4" font-size="19.8" fill="#ffe14d" text-anchor="middle" font-weight="800">U1</text>
-<text x="165.0" y="2327.1" font-size="11.55" fill="#ffe14d" text-anchor="middle" font-weight="700">OPA2365</text>
-<circle cx="99.0" cy="2281.0" r="8.2" fill="#fff" stroke="#15172b" stroke-width="1.1"/>
-<text x="99.0" y="2284.7" font-size="10.45" fill="#15172b" text-anchor="middle" font-weight="800">1</text>
-<circle cx="99.0" cy="2325.0" r="8.2" fill="#fff" stroke="#15172b" stroke-width="1.1"/>
-<text x="99.0" y="2328.7" font-size="10.45" fill="#15172b" text-anchor="middle" font-weight="800">2</text>
-<circle cx="99.0" cy="2369.0" r="8.2" fill="#fff" stroke="#15172b" stroke-width="1.1"/>
-<text x="99.0" y="2372.7" font-size="10.45" fill="#15172b" text-anchor="middle" font-weight="800">3</text>
-<circle cx="99.0" cy="2413.0" r="8.2" fill="#fff" stroke="#15172b" stroke-width="1.1"/>
-<text x="99.0" y="2416.7" font-size="10.45" fill="#15172b" text-anchor="middle" font-weight="800">4</text>
-<circle cx="231.0" cy="2413.0" r="8.2" fill="#fff" stroke="#15172b" stroke-width="1.1"/>
-<text x="231.0" y="2416.7" font-size="10.45" fill="#15172b" text-anchor="middle" font-weight="800">5</text>
-<circle cx="231.0" cy="2369.0" r="8.2" fill="#fff" stroke="#15172b" stroke-width="1.1"/>
-<text x="231.0" y="2372.7" font-size="10.45" fill="#15172b" text-anchor="middle" font-weight="800">6</text>
-<circle cx="231.0" cy="2325.0" r="8.2" fill="#fff" stroke="#15172b" stroke-width="1.1"/>
-<text x="231.0" y="2328.7" font-size="10.45" fill="#15172b" text-anchor="middle" font-weight="800">7</text>
-<circle cx="231.0" cy="2281.0" r="8.2" fill="#fff" stroke="#15172b" stroke-width="1.1"/>
-<text x="231.0" y="2284.7" font-size="10.45" fill="#15172b" text-anchor="middle" font-weight="800">8</text>
-<text x="300.0" y="2360.3" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">U1</text>
-<text x="430.0" y="2326.8" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">OPA2365 amplifier</text>
-<text x="430.0" y="2354.4" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">amplifies the radar's tiny signal, twice</text>
-<text x="430.0" y="2383.0" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">chip soldered to its blue adapter first</text>
-<text x="930.0" y="2325.1" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">pins 1–4: 15E–18E</text>
-<text x="930.0" y="2354.4" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">pins 5–8: 18F–15F</text>
-<text x="930.0" y="2384.4" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">dot at the top left</text>
-<path d="M115.4 2505.1V2622.9H155.7A58.9 58.9 0 0 0 155.7 2505.1Z" fill="#4b4f66" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/>
-<circle cx="146.4" cy="2502.0" r="13.2" fill="#fff" stroke="#15172b" stroke-width="1.5"/>
-<text x="146.4" y="2505.7" font-size="10.4625" fill="#15172b" text-anchor="middle" font-weight="800">GND</text>
-<circle cx="146.4" cy="2564.0" r="11.6" fill="#fff" stroke="#15172b" stroke-width="1.5"/>
-<text x="146.4" y="2568.1" font-size="11.625" fill="#15172b" text-anchor="middle" font-weight="800">IN</text>
-<circle cx="146.4" cy="2626.0" r="13.2" fill="#fff" stroke="#15172b" stroke-width="1.5"/>
-<text x="146.4" y="2629.7" font-size="10.4625" fill="#15172b" text-anchor="middle" font-weight="800">OUT</text>
-<text x="185.2" y="2562.5" font-size="21.7" fill="#fff" text-anchor="middle" font-weight="800">U3</text>
-<text x="185.2" y="2581.0" font-size="10.075" fill="#fff" text-anchor="middle" font-weight="700">MCP1702</text>
-<text x="300.0" y="2577.3" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">U3</text>
-<text x="430.0" y="2543.8" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">MCP1702 regulator, 5 V</text>
-<text x="430.0" y="2571.4" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">makes quiet 5 V for the radar and U1</text>
-<text x="430.0" y="2600.0" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">printed 1702; looks like a 2N3904, so read it</text>
-<text x="930.0" y="2557.1" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">GND in 3B, IN in 4B, OUT in 5B</text>
-<text x="930.0" y="2586.4" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">flat side to the left</text>
-<rect x="0.0" y="2648.0" width="1320.0" height="50.0" rx="0" fill="#15172b"/>
-<text x="40.0" y="2683.1" font-size="26" fill="#fff" text-anchor="start" font-weight="800">Small capacitors</text>
-<text x="281.6" y="2681.7" font-size="22" fill="#ffe14d" text-anchor="start" font-weight="600">either way round</text>
-<text x="1280.0" y="2681.0" font-size="20" fill="#aab0c6" text-anchor="end" font-weight="600">Radar board</text>
-<path d="M165.0 2734.1L165.0 2850.1" fill="none" stroke="#0b0c10" stroke-width="7.25" stroke-linejoin="round"/>
-<path d="M165.0 2734.1L165.0 2850.1" fill="none" stroke="#d9dce6" stroke-width="4.35" stroke-linejoin="round"/>
-<g transform="translate(165.0 2792.1) rotate(90.0)">
+<circle cx="82.4" cy="2056.0" r="6.2" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.3"/>
+<circle cx="247.6" cy="2056.0" r="6.2" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.3"/>
+<text x="165.0" y="2054.8" font-size="17.4" fill="#fff" text-anchor="middle" font-weight="800">FB1</text>
+<text x="165.0" y="2071.1" font-size="12.325" fill="#fff" text-anchor="middle" font-weight="700">ferrite</text>
+<text x="300.0" y="2069.3" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">FB1</text>
+<text x="430.0" y="2035.8" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">Ferrite bead</text>
+<text x="430.0" y="2063.4" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">keeps the Pico's noise out of the radar</text>
+<text x="430.0" y="2092.0" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">gray bead on a wire</text>
+<text x="930.0" y="2064.1" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">4E and 3F</text>
+<rect x="0.0" y="2108.0" width="1320.0" height="50.0" rx="0" fill="#15172b"/>
+<text x="40.0" y="2143.1" font-size="26" fill="#fff" text-anchor="start" font-weight="800">Small transistors and chips</text>
+<text x="431.2" y="2141.7" font-size="22" fill="#ffe14d" text-anchor="start" font-weight="600">the flat side, or the dot, matters</text>
+<text x="1280.0" y="2141.0" font-size="20" fill="#aab0c6" text-anchor="end" font-weight="600">Radar board</text>
+<path d="M115.4 2183.1V2300.9H155.7A58.9 58.9 0 0 0 155.7 2183.1Z" fill="#4b4f66" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="146.4" cy="2180.0" r="11.6" fill="#fff" stroke="#15172b" stroke-width="1.5"/>
+<text x="146.4" y="2185.2" font-size="14.725" fill="#15172b" text-anchor="middle" font-weight="800">E</text>
+<circle cx="146.4" cy="2242.0" r="11.6" fill="#fff" stroke="#15172b" stroke-width="1.5"/>
+<text x="146.4" y="2247.2" font-size="14.725" fill="#15172b" text-anchor="middle" font-weight="800">B</text>
+<circle cx="146.4" cy="2304.0" r="11.6" fill="#fff" stroke="#15172b" stroke-width="1.5"/>
+<text x="146.4" y="2309.2" font-size="14.725" fill="#15172b" text-anchor="middle" font-weight="800">C</text>
+<text x="185.2" y="2240.5" font-size="21.7" fill="#fff" text-anchor="middle" font-weight="800">Q4</text>
+<text x="185.2" y="2259.0" font-size="10.075" fill="#fff" text-anchor="middle" font-weight="700">2N3904</text>
+<text x="300.0" y="2255.3" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">Q4</text>
+<text x="430.0" y="2221.8" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">2N3904 transistor</text>
+<text x="430.0" y="2249.4" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">switches Q2 on</text>
+<text x="430.0" y="2278.0" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">printed 2N3904</text>
+<text x="930.0" y="2235.1" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">E in 1E, B in 2E, C in 3E</text>
+<text x="930.0" y="2264.4" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">flat side to the left</text>
+<rect x="0.0" y="2326.0" width="1320.0" height="266.0" rx="0" fill="#f2f4fa"/>
+<rect x="71.5" y="2338.0" width="187.0" height="242.0" rx="4.95" fill="#1d4fa8" stroke="#fff" stroke-width="1.5"/>
+<rect x="130.9" y="2390.3" width="68.2" height="66.0" rx="2.75" fill="#23252f"/>
+<circle cx="138.6" cy="2398.0" r="3.3" fill="#fff"/>
+<text x="165.0" y="2421.4" font-size="19.8" fill="#ffe14d" text-anchor="middle" font-weight="800">U1</text>
+<text x="165.0" y="2439.1" font-size="11.55" fill="#ffe14d" text-anchor="middle" font-weight="700">OPA2365</text>
+<circle cx="99.0" cy="2393.0" r="8.2" fill="#fff" stroke="#15172b" stroke-width="1.1"/>
+<text x="99.0" y="2396.7" font-size="10.45" fill="#15172b" text-anchor="middle" font-weight="800">1</text>
+<circle cx="99.0" cy="2437.0" r="8.2" fill="#fff" stroke="#15172b" stroke-width="1.1"/>
+<text x="99.0" y="2440.7" font-size="10.45" fill="#15172b" text-anchor="middle" font-weight="800">2</text>
+<circle cx="99.0" cy="2481.0" r="8.2" fill="#fff" stroke="#15172b" stroke-width="1.1"/>
+<text x="99.0" y="2484.7" font-size="10.45" fill="#15172b" text-anchor="middle" font-weight="800">3</text>
+<circle cx="99.0" cy="2525.0" r="8.2" fill="#fff" stroke="#15172b" stroke-width="1.1"/>
+<text x="99.0" y="2528.7" font-size="10.45" fill="#15172b" text-anchor="middle" font-weight="800">4</text>
+<circle cx="231.0" cy="2525.0" r="8.2" fill="#fff" stroke="#15172b" stroke-width="1.1"/>
+<text x="231.0" y="2528.7" font-size="10.45" fill="#15172b" text-anchor="middle" font-weight="800">5</text>
+<circle cx="231.0" cy="2481.0" r="8.2" fill="#fff" stroke="#15172b" stroke-width="1.1"/>
+<text x="231.0" y="2484.7" font-size="10.45" fill="#15172b" text-anchor="middle" font-weight="800">6</text>
+<circle cx="231.0" cy="2437.0" r="8.2" fill="#fff" stroke="#15172b" stroke-width="1.1"/>
+<text x="231.0" y="2440.7" font-size="10.45" fill="#15172b" text-anchor="middle" font-weight="800">7</text>
+<circle cx="231.0" cy="2393.0" r="8.2" fill="#fff" stroke="#15172b" stroke-width="1.1"/>
+<text x="231.0" y="2396.7" font-size="10.45" fill="#15172b" text-anchor="middle" font-weight="800">8</text>
+<text x="300.0" y="2472.3" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">U1</text>
+<text x="430.0" y="2438.8" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">OPA2365 amplifier</text>
+<text x="430.0" y="2466.4" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">amplifies the radar's tiny signal, twice</text>
+<text x="430.0" y="2495.0" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">chip soldered to its blue adapter first</text>
+<text x="930.0" y="2437.1" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">pins 1–4: 19E–22E</text>
+<text x="930.0" y="2466.4" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">pins 5–8: 22F–19F</text>
+<text x="930.0" y="2496.4" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">dot at the top left</text>
+<path d="M115.4 2617.1V2734.9H155.7A58.9 58.9 0 0 0 155.7 2617.1Z" fill="#4b4f66" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="146.4" cy="2614.0" r="13.2" fill="#fff" stroke="#15172b" stroke-width="1.5"/>
+<text x="146.4" y="2617.7" font-size="10.4625" fill="#15172b" text-anchor="middle" font-weight="800">GND</text>
+<circle cx="146.4" cy="2676.0" r="11.6" fill="#fff" stroke="#15172b" stroke-width="1.5"/>
+<text x="146.4" y="2680.1" font-size="11.625" fill="#15172b" text-anchor="middle" font-weight="800">IN</text>
+<circle cx="146.4" cy="2738.0" r="13.2" fill="#fff" stroke="#15172b" stroke-width="1.5"/>
+<text x="146.4" y="2741.7" font-size="10.4625" fill="#15172b" text-anchor="middle" font-weight="800">OUT</text>
+<text x="185.2" y="2674.5" font-size="21.7" fill="#fff" text-anchor="middle" font-weight="800">U3</text>
+<text x="185.2" y="2693.0" font-size="10.075" fill="#fff" text-anchor="middle" font-weight="700">MCP1702</text>
+<text x="300.0" y="2689.3" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">U3</text>
+<text x="430.0" y="2655.8" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">MCP1702 regulator, 5 V</text>
+<text x="430.0" y="2683.4" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">makes quiet 5 V for the radar and U1</text>
+<text x="430.0" y="2712.0" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">printed 1702; looks like a 2N3904, so read it</text>
+<text x="930.0" y="2654.1" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">GND in 7C, IN in 8C,</text>
+<text x="930.0" y="2684.1" font-size="23" fill="#15172b" text-anchor="start" font-weight="600">OUT in 9C</text>
+<text x="930.0" y="2713.4" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">flat side to the left</text>
+<rect x="0.0" y="2760.0" width="1320.0" height="50.0" rx="0" fill="#15172b"/>
+<text x="40.0" y="2795.1" font-size="26" fill="#fff" text-anchor="start" font-weight="800">Small capacitors</text>
+<text x="281.6" y="2793.7" font-size="22" fill="#ffe14d" text-anchor="start" font-weight="600">either way round</text>
+<text x="1280.0" y="2793.0" font-size="20" fill="#aab0c6" text-anchor="end" font-weight="600">Radar board</text>
+<path d="M165.0 2962.1L165.0 2846.1" fill="none" stroke="#0b0c10" stroke-width="7.25" stroke-linejoin="round"/>
+<path d="M165.0 2962.1L165.0 2846.1" fill="none" stroke="#d9dce6" stroke-width="4.35" stroke-linejoin="round"/>
+<g transform="translate(165.0 2904.1) rotate(-90.0)">
 <rect x="-82.1" y="-28.4" width="164.1" height="56.8" rx="2.9" fill="#d8443c" stroke="#0b0c10" stroke-width="1.7"/>
 </g>
-<circle cx="165.0" cy="2734.1" r="5.1" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.3"/>
-<circle cx="165.0" cy="2850.1" r="5.1" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.3"/>
-<text x="165.0" y="2790.9" font-size="17.4" fill="#fff" text-anchor="middle" font-weight="800">C3</text>
-<text x="165.0" y="2807.5" font-size="13.05" fill="#fff" text-anchor="middle" font-weight="700">22 nF</text>
-<text x="300.0" y="2805.4" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">C3</text>
-<text x="430.0" y="2771.9" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">22 nF film capacitor</text>
-<text x="430.0" y="2799.5" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">blocks slow things like hands, stage 1</text>
-<text x="430.0" y="2828.1" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">red box, printed .022 or 22n</text>
-<text x="930.0" y="2785.2" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">10D and 12D</text>
-<text x="930.0" y="2814.5" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">use a socket: you may swap it</text>
-<rect x="0.0" y="2886.2" width="1320.0" height="111.0" rx="0" fill="#f2f4fa"/>
-<path d="M165.0 2970.7L165.0 2912.7" fill="none" stroke="#0b0c10" stroke-width="7.25" stroke-linejoin="round"/>
-<path d="M165.0 2970.7L165.0 2912.7" fill="none" stroke="#d9dce6" stroke-width="4.35" stroke-linejoin="round"/>
-<g transform="translate(165.0 2941.7) rotate(-90.0)">
+<circle cx="165.0" cy="2962.1" r="5.1" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.3"/>
+<circle cx="165.0" cy="2846.1" r="5.1" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.3"/>
+<text x="165.0" y="2902.9" font-size="17.4" fill="#fff" text-anchor="middle" font-weight="800">C3</text>
+<text x="165.0" y="2919.5" font-size="13.05" fill="#fff" text-anchor="middle" font-weight="700">22 nF</text>
+<text x="300.0" y="2917.4" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">C3</text>
+<text x="430.0" y="2883.9" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">22 nF film capacitor</text>
+<text x="430.0" y="2911.5" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">blocks slow things like hands, stage 1</text>
+<text x="430.0" y="2940.1" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">red box, printed .022 or 22n</text>
+<text x="930.0" y="2897.2" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">25C and 23C</text>
+<text x="930.0" y="2926.5" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">use a socket: you may swap it</text>
+<rect x="0.0" y="2998.2" width="1320.0" height="111.0" rx="0" fill="#f2f4fa"/>
+<path d="M165.0 3082.7L165.0 3024.7" fill="none" stroke="#0b0c10" stroke-width="7.25" stroke-linejoin="round"/>
+<path d="M165.0 3082.7L165.0 3024.7" fill="none" stroke="#d9dce6" stroke-width="4.35" stroke-linejoin="round"/>
+<g transform="translate(165.0 3053.7) rotate(-90.0)">
 <rect x="-43.5" y="-29.0" width="87.0" height="58.0" rx="18.85" fill="#f0b43a" stroke="#0b0c10" stroke-width="1.7"/>
 </g>
-<circle cx="165.0" cy="2970.7" r="5.1" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.3"/>
-<circle cx="165.0" cy="2912.7" r="5.1" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.3"/>
-<text x="165.0" y="2940.5" font-size="17.4" fill="#3d2600" text-anchor="middle" font-weight="800">C6</text>
-<text x="165.0" y="2956.3" font-size="10.875" fill="#3d2600" text-anchor="middle" font-weight="700">27 pF</text>
-<text x="300.0" y="2955.0" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">C6</text>
-<text x="430.0" y="2921.4" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">27 pF capacitor</text>
-<text x="430.0" y="2949.0" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">cuts noise above the signal, stage 1</text>
-<text x="430.0" y="2977.7" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">printed 270 (or 27)</text>
-<text x="930.0" y="2934.7" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">16C and 15C</text>
-<text x="930.0" y="2964.0" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">use a socket: you may swap it</text>
-<path d="M165.0 3081.7L165.0 3023.7" fill="none" stroke="#0b0c10" stroke-width="7.25" stroke-linejoin="round"/>
-<path d="M165.0 3081.7L165.0 3023.7" fill="none" stroke="#d9dce6" stroke-width="4.35" stroke-linejoin="round"/>
-<g transform="translate(165.0 3052.7) rotate(-90.0)">
+<circle cx="165.0" cy="3082.7" r="5.1" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.3"/>
+<circle cx="165.0" cy="3024.7" r="5.1" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.3"/>
+<text x="165.0" y="3052.5" font-size="17.4" fill="#3d2600" text-anchor="middle" font-weight="800">C6</text>
+<text x="165.0" y="3068.3" font-size="10.875" fill="#3d2600" text-anchor="middle" font-weight="700">27 pF</text>
+<text x="300.0" y="3067.0" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">C6</text>
+<text x="430.0" y="3033.4" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">27 pF capacitor</text>
+<text x="430.0" y="3061.0" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">cuts noise above the signal, stage 1</text>
+<text x="430.0" y="3089.7" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">printed 270 (or 27)</text>
+<text x="930.0" y="3046.7" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">20C and 19C</text>
+<text x="930.0" y="3076.0" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">use a socket: you may swap it</text>
+<path d="M165.0 3193.7L165.0 3135.7" fill="none" stroke="#0b0c10" stroke-width="7.25" stroke-linejoin="round"/>
+<path d="M165.0 3193.7L165.0 3135.7" fill="none" stroke="#d9dce6" stroke-width="4.35" stroke-linejoin="round"/>
+<g transform="translate(165.0 3164.7) rotate(-90.0)">
 <rect x="-43.5" y="-29.0" width="87.0" height="58.0" rx="18.85" fill="#f0b43a" stroke="#0b0c10" stroke-width="1.7"/>
 </g>
-<circle cx="165.0" cy="3081.7" r="5.1" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.3"/>
-<circle cx="165.0" cy="3023.7" r="5.1" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.3"/>
-<text x="165.0" y="3051.5" font-size="17.4" fill="#3d2600" text-anchor="middle" font-weight="800">C7</text>
-<text x="165.0" y="3067.3" font-size="10.875" fill="#3d2600" text-anchor="middle" font-weight="700">27 pF</text>
-<text x="300.0" y="3066.0" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">C7</text>
-<text x="430.0" y="3032.4" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">27 pF capacitor</text>
-<text x="430.0" y="3060.0" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">cuts noise above the signal, stage 2</text>
-<text x="430.0" y="3088.7" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">printed 270 (or 27)</text>
-<text x="930.0" y="3045.7" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">17I and 16I</text>
-<text x="930.0" y="3075.0" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">use a socket: you may swap it</text>
-<rect x="0.0" y="3108.2" width="1320.0" height="188.1" rx="0" fill="#f2f4fa"/>
-<path d="M165.0 3260.2L165.0 3144.2" fill="none" stroke="#0b0c10" stroke-width="7.25" stroke-linejoin="round"/>
-<path d="M165.0 3260.2L165.0 3144.2" fill="none" stroke="#d9dce6" stroke-width="4.35" stroke-linejoin="round"/>
-<g transform="translate(165.0 3202.2) rotate(-90.0)">
+<circle cx="165.0" cy="3193.7" r="5.1" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.3"/>
+<circle cx="165.0" cy="3135.7" r="5.1" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.3"/>
+<text x="165.0" y="3163.5" font-size="17.4" fill="#3d2600" text-anchor="middle" font-weight="800">C7</text>
+<text x="165.0" y="3179.3" font-size="10.875" fill="#3d2600" text-anchor="middle" font-weight="700">27 pF</text>
+<text x="300.0" y="3178.0" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">C7</text>
+<text x="430.0" y="3144.4" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">27 pF capacitor</text>
+<text x="430.0" y="3172.0" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">cuts noise above the signal, stage 2</text>
+<text x="430.0" y="3200.7" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">printed 270 (or 27)</text>
+<text x="930.0" y="3157.7" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">21J and 20J</text>
+<text x="930.0" y="3187.0" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">use a socket: you may swap it</text>
+<rect x="0.0" y="3220.2" width="1320.0" height="188.1" rx="0" fill="#f2f4fa"/>
+<path d="M165.0 3372.2L165.0 3256.2" fill="none" stroke="#0b0c10" stroke-width="7.25" stroke-linejoin="round"/>
+<path d="M165.0 3372.2L165.0 3256.2" fill="none" stroke="#d9dce6" stroke-width="4.35" stroke-linejoin="round"/>
+<g transform="translate(165.0 3314.2) rotate(-90.0)">
 <rect x="-82.1" y="-28.4" width="164.1" height="56.8" rx="2.9" fill="#d8443c" stroke="#0b0c10" stroke-width="1.7"/>
 </g>
-<circle cx="165.0" cy="3260.2" r="5.1" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.3"/>
-<circle cx="165.0" cy="3144.2" r="5.1" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.3"/>
-<text x="165.0" y="3201.0" font-size="17.4" fill="#fff" text-anchor="middle" font-weight="800">C8</text>
-<text x="165.0" y="3217.6" font-size="13.05" fill="#fff" text-anchor="middle" font-weight="700">22 nF</text>
-<text x="300.0" y="3215.6" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">C8</text>
-<text x="430.0" y="3182.0" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">22 nF film capacitor</text>
-<text x="430.0" y="3209.6" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">blocks slow things like hands, stage 2</text>
-<text x="430.0" y="3238.2" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">red box, printed .022 or 22n</text>
-<text x="930.0" y="3195.3" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">15A and 13A</text>
-<text x="930.0" y="3224.6" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">use a socket: you may swap it</text>
-<path d="M165.0 3429.2L165.0 3313.2" fill="none" stroke="#0b0c10" stroke-width="7.25" stroke-linejoin="round"/>
-<path d="M165.0 3429.2L165.0 3313.2" fill="none" stroke="#d9dce6" stroke-width="4.35" stroke-linejoin="round"/>
-<g transform="translate(165.0 3371.2) rotate(-90.0)">
+<circle cx="165.0" cy="3372.2" r="5.1" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.3"/>
+<circle cx="165.0" cy="3256.2" r="5.1" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.3"/>
+<text x="165.0" y="3313.0" font-size="17.4" fill="#fff" text-anchor="middle" font-weight="800">C8</text>
+<text x="165.0" y="3329.6" font-size="13.05" fill="#fff" text-anchor="middle" font-weight="700">22 nF</text>
+<text x="300.0" y="3327.6" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">C8</text>
+<text x="430.0" y="3294.0" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">22 nF film capacitor</text>
+<text x="430.0" y="3321.6" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">blocks slow things like hands, stage 2</text>
+<text x="430.0" y="3350.2" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">red box, printed .022 or 22n</text>
+<text x="930.0" y="3307.3" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">19A and 17A</text>
+<text x="930.0" y="3336.6" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">use a socket: you may swap it</text>
+<path d="M252.0 3460.3L78.0 3460.3" fill="none" stroke="#0b0c10" stroke-width="7.25" stroke-linejoin="round"/>
+<path d="M252.0 3460.3L78.0 3460.3" fill="none" stroke="#d9dce6" stroke-width="4.35" stroke-linejoin="round"/>
+<g transform="translate(165.0 3460.3) rotate(180.0)">
 <rect x="-62.9" y="-40.0" width="125.9" height="80.0" rx="18.85" fill="#f0b43a" stroke="#0b0c10" stroke-width="1.7"/>
 </g>
-<circle cx="165.0" cy="3429.2" r="5.1" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.3"/>
-<circle cx="165.0" cy="3313.2" r="5.1" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.3"/>
-<text x="165.0" y="3370.0" font-size="17.4" fill="#3d2600" text-anchor="middle" font-weight="800">C16</text>
-<text x="165.0" y="3386.6" font-size="13.05" fill="#3d2600" text-anchor="middle" font-weight="700">1 µF</text>
-<text x="300.0" y="3384.5" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">C16</text>
-<text x="430.0" y="3351.0" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">1 µF capacitor</text>
-<text x="430.0" y="3378.6" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">steadies the power into U3</text>
-<text x="430.0" y="3407.2" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">printed 105</text>
-<text x="930.0" y="3379.3" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">4D and 2D</text>
-<rect x="0.0" y="3446.2" width="1320.0" height="149.9" rx="0" fill="#f2f4fa"/>
-<path d="M165.0 3463.1L165.0 3579.1" fill="none" stroke="#0b0c10" stroke-width="7.25" stroke-linejoin="round"/>
-<path d="M165.0 3463.1L165.0 3579.1" fill="none" stroke="#d9dce6" stroke-width="4.35" stroke-linejoin="round"/>
-<g transform="translate(165.0 3521.1) rotate(90.0)">
+<circle cx="252.0" cy="3460.3" r="5.1" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.3"/>
+<circle cx="78.0" cy="3460.3" r="5.1" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.3"/>
+<text x="165.0" y="3459.1" font-size="17.4" fill="#3d2600" text-anchor="middle" font-weight="800">C16</text>
+<text x="165.0" y="3475.7" font-size="13.05" fill="#3d2600" text-anchor="middle" font-weight="700">1 µF</text>
+<text x="300.0" y="3473.6" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">C16</text>
+<text x="430.0" y="3440.1" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">1 µF capacitor</text>
+<text x="430.0" y="3467.7" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">steadies the power into U3</text>
+<text x="430.0" y="3496.3" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">printed 105</text>
+<text x="930.0" y="3468.4" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">7F and 7E</text>
+<rect x="0.0" y="3512.4" width="1320.0" height="172.4" rx="0" fill="#f2f4fa"/>
+<path d="M136.0 3656.5L194.0 3540.5" fill="none" stroke="#0b0c10" stroke-width="7.25" stroke-linejoin="round"/>
+<path d="M136.0 3656.5L194.0 3540.5" fill="none" stroke="#d9dce6" stroke-width="4.35" stroke-linejoin="round"/>
+<g transform="translate(165.0 3598.5) rotate(-63.4)">
 <rect x="-62.9" y="-40.0" width="125.9" height="80.0" rx="18.85" fill="#f0b43a" stroke="#0b0c10" stroke-width="1.7"/>
 </g>
-<circle cx="165.0" cy="3463.1" r="5.1" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.3"/>
-<circle cx="165.0" cy="3579.1" r="5.1" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.3"/>
-<text x="165.0" y="3519.9" font-size="17.4" fill="#3d2600" text-anchor="middle" font-weight="800">C17</text>
-<text x="165.0" y="3536.5" font-size="13.05" fill="#3d2600" text-anchor="middle" font-weight="700">1 µF</text>
-<text x="300.0" y="3534.4" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">C17</text>
-<text x="430.0" y="3500.9" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">1 µF capacitor</text>
-<text x="430.0" y="3528.5" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">steadies the 5 V out of U3</text>
-<text x="430.0" y="3557.1" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">printed 105</text>
-<text x="930.0" y="3529.2" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">5H and 7H</text>
-<path d="M136.0 3645.0L194.0 3645.0" fill="none" stroke="#0b0c10" stroke-width="7.25" stroke-linejoin="round"/>
-<path d="M136.0 3645.0L194.0 3645.0" fill="none" stroke="#d9dce6" stroke-width="4.35" stroke-linejoin="round"/>
-<g transform="translate(165.0 3645.0) rotate(0.0)">
+<circle cx="136.0" cy="3656.5" r="5.1" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.3"/>
+<circle cx="194.0" cy="3540.5" r="5.1" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.3"/>
+<text x="165.0" y="3597.3" font-size="17.4" fill="#3d2600" text-anchor="middle" font-weight="800">C17</text>
+<text x="165.0" y="3613.9" font-size="13.05" fill="#3d2600" text-anchor="middle" font-weight="700">1 µF</text>
+<text x="300.0" y="3611.8" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">C17</text>
+<text x="430.0" y="3578.3" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">1 µF capacitor</text>
+<text x="430.0" y="3605.9" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">steadies the 5 V out of U3</text>
+<text x="430.0" y="3634.5" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">printed 105</text>
+<text x="930.0" y="3606.6" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">R+8 and R−6</text>
+<path d="M136.0 3733.7L194.0 3733.7" fill="none" stroke="#0b0c10" stroke-width="7.25" stroke-linejoin="round"/>
+<path d="M136.0 3733.7L194.0 3733.7" fill="none" stroke="#d9dce6" stroke-width="4.35" stroke-linejoin="round"/>
+<g transform="translate(165.0 3733.7) rotate(0.0)">
 <rect x="-43.5" y="-29.0" width="87.0" height="58.0" rx="18.85" fill="#f0b43a" stroke="#0b0c10" stroke-width="1.7"/>
 </g>
-<circle cx="136.0" cy="3645.0" r="5.1" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.3"/>
-<circle cx="194.0" cy="3645.0" r="5.1" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.3"/>
-<text x="165.0" y="3643.8" font-size="17.4" fill="#3d2600" text-anchor="middle" font-weight="800">C20</text>
-<text x="165.0" y="3659.6" font-size="10.875" fill="#3d2600" text-anchor="middle" font-weight="700">100 nF</text>
-<text x="300.0" y="3658.3" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">C20</text>
-<text x="430.0" y="3624.8" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">100 nF capacitor</text>
-<text x="430.0" y="3652.4" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">steadies U1's power</text>
-<text x="430.0" y="3681.0" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">printed 104</text>
-<text x="930.0" y="3638.1" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">on top of U1,</text>
-<text x="930.0" y="3667.4" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">from its pin 8 to its pin 4</text>
-<rect x="0.0" y="3694.0" width="1320.0" height="111.0" rx="0" fill="#f2f4fa"/>
-<path d="M165.0 3720.5L165.0 3778.5" fill="none" stroke="#0b0c10" stroke-width="7.25" stroke-linejoin="round"/>
-<path d="M165.0 3720.5L165.0 3778.5" fill="none" stroke="#d9dce6" stroke-width="4.35" stroke-linejoin="round"/>
-<g transform="translate(165.0 3749.5) rotate(90.0)">
+<circle cx="136.0" cy="3733.7" r="5.1" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.3"/>
+<circle cx="194.0" cy="3733.7" r="5.1" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.3"/>
+<text x="165.0" y="3732.5" font-size="17.4" fill="#3d2600" text-anchor="middle" font-weight="800">C20</text>
+<text x="165.0" y="3748.3" font-size="10.875" fill="#3d2600" text-anchor="middle" font-weight="700">100 nF</text>
+<text x="300.0" y="3747.0" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">C20</text>
+<text x="430.0" y="3713.5" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">100 nF capacitor</text>
+<text x="430.0" y="3741.1" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">steadies U1's power</text>
+<text x="430.0" y="3769.7" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">printed 104</text>
+<text x="930.0" y="3726.8" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">on top of U1,</text>
+<text x="930.0" y="3756.1" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">from its pin 8 to its pin 4</text>
+<rect x="0.0" y="3782.7" width="1320.0" height="111.0" rx="0" fill="#f2f4fa"/>
+<path d="M165.0 3809.2L165.0 3867.2" fill="none" stroke="#0b0c10" stroke-width="7.25" stroke-linejoin="round"/>
+<path d="M165.0 3809.2L165.0 3867.2" fill="none" stroke="#d9dce6" stroke-width="4.35" stroke-linejoin="round"/>
+<g transform="translate(165.0 3838.2) rotate(90.0)">
 <rect x="-43.5" y="-29.0" width="87.0" height="58.0" rx="18.85" fill="#f0b43a" stroke="#0b0c10" stroke-width="1.7"/>
 </g>
-<circle cx="165.0" cy="3720.5" r="5.1" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.3"/>
-<circle cx="165.0" cy="3778.5" r="5.1" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.3"/>
-<text x="165.0" y="3748.3" font-size="17.4" fill="#3d2600" text-anchor="middle" font-weight="800">C21</text>
-<text x="165.0" y="3764.1" font-size="10.875" fill="#3d2600" text-anchor="middle" font-weight="700">100 nF</text>
-<text x="300.0" y="3762.8" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">C21</text>
-<text x="430.0" y="3729.3" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">100 nF capacitor</text>
-<text x="430.0" y="3756.9" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">steadies the 2.5 V reference</text>
-<text x="430.0" y="3785.5" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">printed 104</text>
-<text x="930.0" y="3757.6" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">17C and 18C</text>
-<rect x="0.0" y="3805.0" width="1320.0" height="50.0" rx="0" fill="#15172b"/>
-<text x="40.0" y="3840.1" font-size="26" fill="#fff" text-anchor="start" font-weight="800">Radar socket</text>
-<text x="227.2" y="3838.7" font-size="22" fill="#ffe14d" text-anchor="start" font-weight="600">on the BACK; solder it before C18 gets in the way</text>
-<text x="1280.0" y="3838.0" font-size="20" fill="#aab0c6" text-anchor="end" font-weight="600">Radar board</text>
-<rect x="149.1" y="3861.2" width="31.9" height="162.4" rx="6.525" fill="#15161b" stroke="#5cf2a0" stroke-width="2.5"/>
-<circle cx="165.0" cy="3884.4" r="10.1" fill="#5cf2a0" stroke="#15172b" stroke-width="1.4"/>
-<text x="165.0" y="3888.9" font-size="12.8567" fill="#15172b" text-anchor="middle" font-weight="800">V</text>
-<circle cx="165.0" cy="3942.4" r="10.1" fill="#5cf2a0" stroke="#15172b" stroke-width="1.4"/>
-<text x="165.0" y="3946.9" font-size="12.8567" fill="#15172b" text-anchor="middle" font-weight="800">S</text>
-<circle cx="165.0" cy="4000.4" r="10.1" fill="#5cf2a0" stroke="#15172b" stroke-width="1.4"/>
-<text x="165.0" y="4004.9" font-size="12.8567" fill="#15172b" text-anchor="middle" font-weight="800">G</text>
-<text x="300.0" y="3952.9" font-size="30" fill="#15172b" text-anchor="start" font-weight="800">V S G</text>
-<text x="430.0" y="3922.2" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">3-pin socket for the radar</text>
-<text x="430.0" y="3949.8" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">the radar plugs into it</text>
-<text x="430.0" y="3978.4" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">check your radar's printing against V S G</text>
-<text x="930.0" y="3920.5" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">V = VCC, in 9B</text>
-<text x="930.0" y="3949.8" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">S = IF, the signal, in 10B</text>
-<text x="930.0" y="3979.8" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">G = GND, in 11B</text>
-<rect x="0.0" y="4029.8" width="1320.0" height="50.0" rx="0" fill="#15172b"/>
-<text x="40.0" y="4064.9" font-size="26" fill="#fff" text-anchor="start" font-weight="800">Big capacitors</text>
-<text x="254.4" y="4063.5" font-size="22" fill="#ffe14d" text-anchor="start" font-weight="600">+ and − matter</text>
-<text x="1280.0" y="4062.8" font-size="20" fill="#aab0c6" text-anchor="end" font-weight="600">Radar board</text>
-<circle cx="165.0" cy="4156.8" r="65.0" fill="#3a4aa8" stroke="#0b0c10" stroke-width="1.8"/>
-<path d="M228.8 4168.8A65.0 65.0 0 0 1 177.0 4220.6Z" fill="#e8eaf2" stroke="#0b0c10" stroke-width="1.1"/>
-<text x="207.0" y="4205.3" font-size="18.3425" fill="#15172b" text-anchor="middle" font-weight="800">−</text>
-<circle cx="135.0" cy="4126.8" r="9.7" fill="#fff" stroke="#15172b" stroke-width="1.5"/>
-<text x="135.0" y="4131.1" font-size="12.35" fill="#15172b" text-anchor="middle" font-weight="800">+</text>
-<circle cx="195.0" cy="4186.8" r="9.7" fill="#fff" stroke="#15172b" stroke-width="1.5"/>
-<text x="195.0" y="4191.1" font-size="12.35" fill="#15172b" text-anchor="middle" font-weight="800">−</text>
-<text x="165.0" y="4135.4" font-size="18" fill="#fff" text-anchor="middle" font-weight="800">C4</text>
-<text x="165.0" y="4188.3" font-size="12.75" fill="#fff" text-anchor="middle" font-weight="700">10 µF</text>
-<text x="300.0" y="4170.1" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">C4</text>
-<text x="430.0" y="4136.6" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">10 µF capacitor, 50 V</text>
-<text x="430.0" y="4164.2" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">steadies the 2.5 V reference</text>
-<text x="430.0" y="4192.8" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">round can with its value printed on it</text>
-<text x="930.0" y="4149.9" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">+ in 20C (long leg)</text>
-<text x="930.0" y="4179.9" font-size="23" fill="#15172b" text-anchor="start" font-weight="600">− in 21D (stripe side)</text>
-<rect x="0.0" y="4233.8" width="1320.0" height="208.1" rx="0" fill="#f2f4fa"/>
-<circle cx="165.0" cy="4337.8" r="92.0" fill="#3a4aa8" stroke="#0b0c10" stroke-width="1.6"/>
-<path d="M241.0 4285.8A92.0 92.0 0 0 1 241.0 4389.8Z" fill="#e8eaf2" stroke="#0b0c10" stroke-width="1.0"/>
-<text x="249.2" y="4345.8" font-size="22.9852" fill="#15172b" text-anchor="middle" font-weight="800">−</text>
-<circle cx="123.5" cy="4337.8" r="8.9" fill="#fff" stroke="#15172b" stroke-width="1.4"/>
-<text x="123.5" y="4341.8" font-size="11.3208" fill="#15172b" text-anchor="middle" font-weight="800">+</text>
-<circle cx="179.0" cy="4337.8" r="8.9" fill="#fff" stroke="#15172b" stroke-width="1.4"/>
-<text x="179.0" y="4341.8" font-size="11.3208" fill="#15172b" text-anchor="middle" font-weight="800">−</text>
-<text x="165.0" y="4302.9" font-size="22" fill="#fff" text-anchor="middle" font-weight="800">C15</text>
-<text x="165.0" y="4385.5" font-size="14.4375" fill="#fff" text-anchor="middle" font-weight="700">470 µF</text>
-<text x="300.0" y="4351.1" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">C15</text>
-<text x="430.0" y="4317.5" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">470 µF capacitor, 16 V</text>
-<text x="430.0" y="4345.1" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">smooths the battery power into U3</text>
-<text x="430.0" y="4373.8" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">round can with its value printed on it</text>
-<text x="930.0" y="4330.8" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">+ in L+6 (long leg)</text>
-<text x="930.0" y="4360.8" font-size="23" fill="#15172b" text-anchor="start" font-weight="600">− in L−6 (stripe side)</text>
-<circle cx="165.0" cy="4557.2" r="103.3" fill="#3a4aa8" stroke="#0b0c10" stroke-width="1.5"/>
-<path d="M223.4 4642.5A103.3 103.3 0 0 1 106.6 4642.5Z" fill="#e8eaf2" stroke="#0b0c10" stroke-width="0.9"/>
-<text x="165.0" y="4660.3" font-size="24.6358" fill="#15172b" text-anchor="middle" font-weight="800">−</text>
-<circle cx="235.0" cy="4507.2" r="8.1" fill="#fff" stroke="#15172b" stroke-width="1.2"/>
-<text x="235.0" y="4510.8" font-size="10.2917" fill="#15172b" text-anchor="middle" font-weight="800">+</text>
-<circle cx="235.0" cy="4607.2" r="8.1" fill="#fff" stroke="#15172b" stroke-width="1.2"/>
-<text x="235.0" y="4610.8" font-size="10.2917" fill="#15172b" text-anchor="middle" font-weight="800">−</text>
-<text x="147.5" y="4554.2" font-size="20" fill="#fff" text-anchor="middle" font-weight="800">C18</text>
-<text x="147.5" y="4573.0" font-size="13.125" fill="#fff" text-anchor="middle" font-weight="700">1000 µF</text>
-<text x="300.0" y="4570.5" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">C18</text>
-<text x="430.0" y="4536.9" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">1000 µF capacitor, 16 V</text>
-<text x="430.0" y="4564.5" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">smooths the radar's 5 V</text>
-<text x="430.0" y="4593.2" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">round can with its value printed on it</text>
-<text x="930.0" y="4550.2" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">+ in 9A (long leg)</text>
-<text x="930.0" y="4580.2" font-size="23" fill="#15172b" text-anchor="start" font-weight="600">− in 11A (stripe side)</text>
-<rect x="0.0" y="4672.5" width="1320.0" height="153.9" rx="0" fill="#f2f4fa"/>
-<circle cx="165.0" cy="4749.5" r="65.0" fill="#3a4aa8" stroke="#0b0c10" stroke-width="1.8"/>
-<path d="M218.6 4712.8A65.0 65.0 0 0 1 218.6 4786.1Z" fill="#e8eaf2" stroke="#0b0c10" stroke-width="1.1"/>
-<text x="224.4" y="4755.9" font-size="18.3425" fill="#15172b" text-anchor="middle" font-weight="800">−</text>
-<circle cx="135.0" cy="4749.5" r="9.7" fill="#fff" stroke="#15172b" stroke-width="1.5"/>
-<text x="135.0" y="4753.8" font-size="12.35" fill="#15172b" text-anchor="middle" font-weight="800">+</text>
-<circle cx="195.0" cy="4749.5" r="9.7" fill="#fff" stroke="#15172b" stroke-width="1.5"/>
-<text x="195.0" y="4753.8" font-size="12.35" fill="#15172b" text-anchor="middle" font-weight="800">−</text>
-<text x="165.0" y="4728.0" font-size="18" fill="#fff" text-anchor="middle" font-weight="800">C19</text>
-<text x="165.0" y="4780.9" font-size="12.75" fill="#fff" text-anchor="middle" font-weight="700">10 µF</text>
-<text x="300.0" y="4762.8" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">C19</text>
-<text x="430.0" y="4729.2" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">10 µF capacitor, 50 V</text>
-<text x="430.0" y="4756.8" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">steadies U1's power</text>
-<text x="430.0" y="4785.5" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">round can with its value printed on it</text>
-<text x="930.0" y="4742.5" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">+ in R+17 (long leg)</text>
-<text x="930.0" y="4772.5" font-size="23" fill="#15172b" text-anchor="start" font-weight="600">− in R−17 (stripe side)</text>
-<rect x="0.0" y="4826.4" width="1320.0" height="50.0" rx="0" fill="#15172b"/>
-<text x="40.0" y="4861.5" font-size="26" fill="#fff" text-anchor="start" font-weight="800">Tall ones</text>
-<text x="186.4" y="4860.1" font-size="22" fill="#ffe14d" text-anchor="start" font-weight="600">the printed face matters</text>
-<text x="1280.0" y="4859.4" font-size="20" fill="#aab0c6" text-anchor="end" font-weight="600">Radar board</text>
-<rect x="111.6" y="4888.4" width="106.7" height="235.5" rx="2.9" fill="#4b4f66" stroke="#fff" stroke-width="2.0"/>
-<rect x="199.8" y="4888.4" width="18.6" height="235.5" rx="0" fill="#d9dce6" stroke="#fff" stroke-width="2.0"/>
-<text x="209.1" y="5010.5" font-size="12.325" fill="#15172b" text-anchor="middle" font-weight="700" transform="rotate(-90 209.1 5006.2)">metal back</text>
-<text x="121.1" y="5010.0" font-size="10.875" fill="#c8ccd8" text-anchor="middle" font-weight="600" transform="rotate(-90 121.1 5006.2)">printed face</text>
-<circle cx="156.9" cy="4948.2" r="10.9" fill="#fff" stroke="#15172b" stroke-width="1.4"/>
-<text x="156.9" y="4953.0" font-size="13.775" fill="#15172b" text-anchor="middle" font-weight="800">G</text>
-<circle cx="156.9" cy="5006.2" r="10.9" fill="#fff" stroke="#15172b" stroke-width="1.4"/>
-<text x="156.9" y="5011.0" font-size="13.775" fill="#15172b" text-anchor="middle" font-weight="800">D</text>
-<circle cx="156.9" cy="5064.2" r="10.9" fill="#fff" stroke="#15172b" stroke-width="1.4"/>
-<text x="156.9" y="5069.0" font-size="13.775" fill="#15172b" text-anchor="middle" font-weight="800">S</text>
-<text x="155.7" y="4922.7" font-size="27.55" fill="#ffe14d" text-anchor="middle" font-weight="800">Q2</text>
-<text x="155.7" y="5095.4" font-size="13.775" fill="#fff" text-anchor="middle" font-weight="700">FQP27P06</text>
-<text x="300.0" y="5019.5" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">Q2</text>
-<text x="430.0" y="4985.9" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">FQP27P06 MOSFET</text>
-<text x="430.0" y="5013.5" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">switches the radar board on and off</text>
-<text x="430.0" y="5042.2" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">printed FQP27P06</text>
-<text x="930.0" y="4999.2" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">G in 27J, D in 28J, S in 29J</text>
-<text x="930.0" y="5028.5" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">printed face to the left</text>
-<rect x="0.0" y="5135.9" width="1320.0" height="50.0" rx="0" fill="#15172b"/>
-<text x="40.0" y="5171.0" font-size="26" fill="#fff" text-anchor="start" font-weight="800">Jumper wires</text>
-<text x="240.0" y="5169.6" font-size="22" fill="#ffe14d" text-anchor="start" font-weight="600">both ends on this board</text>
-<text x="1280.0" y="5168.9" font-size="20" fill="#aab0c6" text-anchor="end" font-weight="600">Radar board</text>
-<rect x="40.0" y="5199.9" width="200.0" height="18.0" rx="9" fill="#8b93a7" stroke="#15172b" stroke-width="1.5"/>
-<text x="300.0" y="5218.7" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W1</text>
-<text x="430.0" y="5217.3" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">bottom edge pair</text>
-<text x="660.0" y="5216.6" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">joins the two ground rails</text>
-<rect x="0.0" y="5231.9" width="1320.0" height="46.0" rx="0" fill="#f2f4fa"/>
-<rect x="40.0" y="5245.9" width="200.0" height="18.0" rx="9" fill="#8b93a7" stroke="#15172b" stroke-width="1.5"/>
-<text x="300.0" y="5264.7" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W2</text>
-<text x="430.0" y="5263.3" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">2A to L−2</text>
-<text x="660.0" y="5262.6" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">ground for C16</text>
-<rect x="40.0" y="5291.9" width="200.0" height="18.0" rx="9" fill="#8b93a7" stroke="#15172b" stroke-width="1.5"/>
-<text x="300.0" y="5310.7" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W3</text>
-<text x="430.0" y="5309.3" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">3A to L−3</text>
-<text x="660.0" y="5308.6" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">ground for U3</text>
-<rect x="0.0" y="5323.9" width="1320.0" height="46.0" rx="0" fill="#f2f4fa"/>
-<rect x="40.0" y="5337.9" width="200.0" height="18.0" rx="9" fill="#ff3b30" stroke="#15172b" stroke-width="1.5"/>
-<text x="300.0" y="5356.7" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W4</text>
-<text x="430.0" y="5355.3" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">4A to L+4</text>
-<text x="660.0" y="5354.6" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">filtered battery to U3</text>
-<rect x="40.0" y="5383.9" width="200.0" height="18.0" rx="9" fill="#ff9500" stroke="#15172b" stroke-width="1.5"/>
-<text x="300.0" y="5402.7" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W5</text>
-<text x="430.0" y="5401.3" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">5E to 5F</text>
-<text x="660.0" y="5400.6" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">quiet 5 V to the right half</text>
-<rect x="0.0" y="5415.9" width="1320.0" height="46.0" rx="0" fill="#f2f4fa"/>
-<rect x="40.0" y="5429.9" width="200.0" height="18.0" rx="9" fill="#ff9500" stroke="#15172b" stroke-width="1.5"/>
-<text x="300.0" y="5448.7" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W6</text>
-<text x="430.0" y="5447.3" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">5J to R+5</text>
-<text x="660.0" y="5446.6" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">quiet 5 V to the right + rail</text>
-<rect x="40.0" y="5475.9" width="200.0" height="18.0" rx="9" fill="#8b93a7" stroke="#15172b" stroke-width="1.5"/>
-<text x="300.0" y="5494.7" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W7</text>
-<text x="430.0" y="5493.3" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">7J to R−7</text>
-<text x="660.0" y="5492.6" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">ground for C17</text>
-<rect x="0.0" y="5507.9" width="1320.0" height="46.0" rx="0" fill="#f2f4fa"/>
-<rect x="40.0" y="5521.9" width="200.0" height="18.0" rx="9" fill="#ff9500" stroke="#15172b" stroke-width="1.5"/>
-<text x="300.0" y="5540.7" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W8</text>
-<text x="430.0" y="5539.3" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">9J to R+9</text>
-<text x="660.0" y="5538.6" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">5 V for R24</text>
-<rect x="40.0" y="5567.9" width="200.0" height="18.0" rx="9" fill="#8b93a7" stroke="#15172b" stroke-width="1.5"/>
-<text x="300.0" y="5586.7" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W9</text>
-<text x="430.0" y="5585.3" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">11E to 11F</text>
-<text x="660.0" y="5584.6" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">radar ground, first half</text>
-<rect x="0.0" y="5599.9" width="1320.0" height="46.0" rx="0" fill="#f2f4fa"/>
-<rect x="40.0" y="5613.9" width="200.0" height="18.0" rx="9" fill="#8b93a7" stroke="#15172b" stroke-width="1.5"/>
-<text x="300.0" y="5632.7" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W10</text>
-<text x="430.0" y="5631.3" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">11J to R−11</text>
-<text x="660.0" y="5630.6" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">radar ground, second half</text>
-<rect x="40.0" y="5659.9" width="200.0" height="18.0" rx="9" fill="#32d74b" stroke="#15172b" stroke-width="1.5"/>
-<text x="300.0" y="5678.7" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W11</text>
-<text x="430.0" y="5677.3" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">13E to 13F</text>
-<text x="660.0" y="5676.6" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">stage 1 to stage 2</text>
-<rect x="0.0" y="5691.9" width="1320.0" height="46.0" rx="0" fill="#f2f4fa"/>
-<rect x="40.0" y="5705.9" width="200.0" height="18.0" rx="9" fill="#ff9500" stroke="#15172b" stroke-width="1.5"/>
-<text x="300.0" y="5724.7" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W12</text>
-<text x="430.0" y="5723.3" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">15J to R+15</text>
-<text x="660.0" y="5722.6" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">5 V for U1</text>
-<rect x="40.0" y="5751.9" width="200.0" height="18.0" rx="9" fill="#8b93a7" stroke="#15172b" stroke-width="1.5"/>
-<text x="300.0" y="5770.7" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W13</text>
-<text x="430.0" y="5769.3" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">18A to L−18</text>
-<text x="660.0" y="5768.6" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">ground for U1</text>
-<rect x="0.0" y="5783.9" width="1320.0" height="46.0" rx="0" fill="#f2f4fa"/>
-<rect x="40.0" y="5797.9" width="200.0" height="18.0" rx="9" fill="#ff9500" stroke="#15172b" stroke-width="1.5"/>
-<text x="300.0" y="5816.7" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W14</text>
-<text x="430.0" y="5815.3" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">20J to R+20</text>
-<text x="660.0" y="5814.6" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">5 V for the reference</text>
-<rect x="40.0" y="5843.9" width="200.0" height="18.0" rx="9" fill="#8b93a7" stroke="#15172b" stroke-width="1.5"/>
-<text x="300.0" y="5862.7" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W15</text>
-<text x="430.0" y="5861.3" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">21A to L−21</text>
-<text x="660.0" y="5860.6" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">ground for C4</text>
-<rect x="0.0" y="5875.9" width="1320.0" height="46.0" rx="0" fill="#f2f4fa"/>
-<rect x="40.0" y="5889.9" width="200.0" height="18.0" rx="9" fill="#8b93a7" stroke="#15172b" stroke-width="1.5"/>
-<text x="300.0" y="5908.7" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W16</text>
-<text x="430.0" y="5907.3" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">21J to R−21</text>
-<text x="660.0" y="5906.6" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">output ground</text>
-<rect x="40.0" y="5935.9" width="200.0" height="18.0" rx="9" fill="#8b93a7" stroke="#15172b" stroke-width="1.5"/>
-<text x="300.0" y="5954.7" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W17</text>
-<text x="430.0" y="5953.3" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">25J to R−25</text>
-<text x="660.0" y="5952.6" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">ground for Q4</text>
-<rect x="0.0" y="5967.9" width="1320.0" height="46.0" rx="0" fill="#f2f4fa"/>
-<rect x="40.0" y="5981.9" width="200.0" height="18.0" rx="9" fill="#bf5af2" stroke="#15172b" stroke-width="1.5" stroke-dasharray="9 6"/>
-<text x="300.0" y="6000.7" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W18</text>
-<text x="430.0" y="5999.3" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">17D to 18G</text>
-<text x="660.0" y="5998.6" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">reference to U1 pin 5 (on the BACK)</text>
+<circle cx="165.0" cy="3809.2" r="5.1" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.3"/>
+<circle cx="165.0" cy="3867.2" r="5.1" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.3"/>
+<text x="165.0" y="3837.0" font-size="17.4" fill="#3d2600" text-anchor="middle" font-weight="800">C21</text>
+<text x="165.0" y="3852.8" font-size="10.875" fill="#3d2600" text-anchor="middle" font-weight="700">100 nF</text>
+<text x="300.0" y="3851.5" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">C21</text>
+<text x="430.0" y="3818.0" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">100 nF capacitor</text>
+<text x="430.0" y="3845.6" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">steadies the 2.5 V reference</text>
+<text x="430.0" y="3874.2" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">printed 104</text>
+<text x="930.0" y="3846.3" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">21C and 22C</text>
+<rect x="0.0" y="3893.7" width="1320.0" height="50.0" rx="0" fill="#15172b"/>
+<text x="40.0" y="3928.8" font-size="26" fill="#fff" text-anchor="start" font-weight="800">Big capacitors</text>
+<text x="254.4" y="3927.4" font-size="22" fill="#ffe14d" text-anchor="start" font-weight="600">+ and − matter</text>
+<text x="1280.0" y="3926.7" font-size="20" fill="#aab0c6" text-anchor="end" font-weight="600">Radar board</text>
+<circle cx="165.0" cy="4020.7" r="65.0" fill="#3a4aa8" stroke="#0b0c10" stroke-width="1.8"/>
+<path d="M201.7 4074.3A65.0 65.0 0 0 1 128.3 4074.3Z" fill="#e8eaf2" stroke="#0b0c10" stroke-width="1.1"/>
+<text x="165.0" y="4086.5" font-size="18.3425" fill="#15172b" text-anchor="middle" font-weight="800">−</text>
+<circle cx="165.0" cy="3990.7" r="9.7" fill="#fff" stroke="#15172b" stroke-width="1.5"/>
+<text x="165.0" y="3995.0" font-size="12.35" fill="#15172b" text-anchor="middle" font-weight="800">+</text>
+<circle cx="165.0" cy="4050.7" r="9.7" fill="#fff" stroke="#15172b" stroke-width="1.5"/>
+<text x="165.0" y="4055.0" font-size="12.35" fill="#15172b" text-anchor="middle" font-weight="800">−</text>
+<text x="131.2" y="4027.3" font-size="18.75" fill="#fff" text-anchor="middle" font-weight="800">C4</text>
+<text x="200.2" y="4024.9" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">10 µF</text>
+<text x="300.0" y="4034.0" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">C4</text>
+<text x="430.0" y="4000.4" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">10 µF capacitor, 50 V</text>
+<text x="430.0" y="4028.0" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">steadies the 2.5 V reference</text>
+<text x="430.0" y="4056.7" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">round can with its value printed on it</text>
+<text x="930.0" y="3998.7" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">+ in 25F (long leg)</text>
+<text x="930.0" y="4028.7" font-size="23" fill="#15172b" text-anchor="start" font-weight="600">− in 26F (stripe side)</text>
+<text x="930.0" y="4058.0" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">stands up</text>
+<rect x="0.0" y="4097.6" width="1320.0" height="220.2" rx="0" fill="#f2f4fa"/>
+<path d="M141.0 4109.6L141.6 4138.5" fill="none" stroke="#0b0c10" stroke-width="4.25" stroke-linejoin="round"/>
+<path d="M141.0 4109.6L141.6 4138.5" fill="none" stroke="#d9dce6" stroke-width="2.55" stroke-linejoin="round"/>
+<path d="M175.4 4109.6L188.4 4138.5" fill="none" stroke="#0b0c10" stroke-width="4.25" stroke-linejoin="round"/>
+<path d="M175.4 4109.6L188.4 4138.5" fill="none" stroke="#d9dce6" stroke-width="2.55" stroke-linejoin="round"/>
+<rect x="108.1" y="4138.5" width="113.8" height="167.3" rx="6.8" fill="#3a4aa8" stroke="#0b0c10" stroke-width="1.0"/>
+<rect x="197.0" y="4142.4" width="22.8" height="159.7" rx="2.125" fill="#e8eaf2"/>
+<text x="208.4" y="4178.2" font-size="11.05" fill="#15172b" text-anchor="middle" font-weight="800">−</text>
+<text x="208.4" y="4226.1" font-size="11.05" fill="#15172b" text-anchor="middle" font-weight="800">−</text>
+<text x="208.4" y="4274.0" font-size="11.05" fill="#15172b" text-anchor="middle" font-weight="800">−</text>
+<path d="M108.1 4153.0L221.9 4153.0" fill="none" stroke="#0b0c10" stroke-width="1.02" stroke-linejoin="round"/>
+<text x="153.6" y="4209.2" font-size="16.15" fill="#fff" text-anchor="middle" font-weight="800">C15</text>
+<text x="153.6" y="4223.5" font-size="10.982" fill="#fff" text-anchor="middle" font-weight="800">470 µF</text>
+<circle cx="141.0" cy="4109.6" r="5.5" fill="#fff" stroke="#15172b" stroke-width="0.8"/>
+<circle cx="175.4" cy="4109.6" r="5.5" fill="#fff" stroke="#15172b" stroke-width="0.8"/>
+<text x="300.0" y="4221.1" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">C15</text>
+<text x="430.0" y="4187.5" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">470 µF capacitor, 16 V</text>
+<text x="430.0" y="4215.1" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">smooths the battery power into U3</text>
+<text x="430.0" y="4243.8" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">round can with its value printed on it</text>
+<text x="930.0" y="4185.8" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">+ in L+9 (long leg)</text>
+<text x="930.0" y="4215.8" font-size="23" fill="#15172b" text-anchor="start" font-weight="600">− in L−9 (stripe side)</text>
+<text x="930.0" y="4245.1" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">lies on its side, toward the bottom</text>
+<path d="M270.6 4415.7L246.8 4415.3" fill="none" stroke="#0b0c10" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M270.6 4415.7L246.8 4415.3" fill="none" stroke="#d9dce6" stroke-width="2.1" stroke-linejoin="round"/>
+<path d="M270.6 4359.7L246.8 4360.2" fill="none" stroke="#0b0c10" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M270.6 4359.7L246.8 4360.2" fill="none" stroke="#d9dce6" stroke-width="2.1" stroke-linejoin="round"/>
+<rect x="59.4" y="4329.9" width="187.4" height="115.7" rx="5.6" fill="#3a4aa8" stroke="#0b0c10" stroke-width="0.8"/>
+<rect x="62.5" y="4331.6" width="181.1" height="23.1" rx="1.75" fill="#e8eaf2"/>
+<text x="98.8" y="4346.4" font-size="9.1" fill="#15172b" text-anchor="middle" font-weight="800">−</text>
+<text x="153.1" y="4346.4" font-size="9.1" fill="#15172b" text-anchor="middle" font-weight="800">−</text>
+<text x="207.4" y="4346.4" font-size="9.1" fill="#15172b" text-anchor="middle" font-weight="800">−</text>
+<path d="M234.9 4329.9L234.9 4445.6" fill="none" stroke="#0b0c10" stroke-width="0.84" stroke-linejoin="round"/>
+<text x="153.1" y="4388.6" font-size="13.3" fill="#fff" text-anchor="middle" font-weight="800">C18</text>
+<text x="153.1" y="4400.4" font-size="9.044" fill="#fff" text-anchor="middle" font-weight="800">1000 µF</text>
+<circle cx="270.6" cy="4415.7" r="4.6" fill="#fff" stroke="#15172b" stroke-width="0.7"/>
+<circle cx="270.6" cy="4359.7" r="4.6" fill="#fff" stroke="#15172b" stroke-width="0.7"/>
+<text x="300.0" y="4401.0" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">C18</text>
+<text x="430.0" y="4367.5" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">1000 µF capacitor, 16 V</text>
+<text x="430.0" y="4395.1" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">smooths the radar's 5 V</text>
+<text x="430.0" y="4423.7" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">round can with its value printed on it</text>
+<text x="930.0" y="4365.8" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">+ in 14F (long leg)</text>
+<text x="930.0" y="4395.8" font-size="23" fill="#15172b" text-anchor="start" font-weight="600">− in 12F (stripe side)</text>
+<text x="930.0" y="4425.1" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">lies on its side, toward the left</text>
+<rect x="0.0" y="4457.6" width="1320.0" height="153.9" rx="0" fill="#f2f4fa"/>
+<circle cx="165.0" cy="4534.6" r="65.0" fill="#3a4aa8" stroke="#0b0c10" stroke-width="1.8"/>
+<path d="M218.6 4497.9A65.0 65.0 0 0 1 218.6 4571.3Z" fill="#e8eaf2" stroke="#0b0c10" stroke-width="1.1"/>
+<text x="224.4" y="4541.0" font-size="18.3425" fill="#15172b" text-anchor="middle" font-weight="800">−</text>
+<circle cx="135.0" cy="4534.6" r="9.7" fill="#fff" stroke="#15172b" stroke-width="1.5"/>
+<text x="135.0" y="4538.9" font-size="12.35" fill="#15172b" text-anchor="middle" font-weight="800">+</text>
+<circle cx="195.0" cy="4534.6" r="9.7" fill="#fff" stroke="#15172b" stroke-width="1.5"/>
+<text x="195.0" y="4538.9" font-size="12.35" fill="#15172b" text-anchor="middle" font-weight="800">−</text>
+<text x="165.0" y="4513.1" font-size="18" fill="#fff" text-anchor="middle" font-weight="800">C19</text>
+<text x="165.0" y="4566.0" font-size="12.75" fill="#fff" text-anchor="middle" font-weight="700">10 µF</text>
+<text x="300.0" y="4547.9" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">C19</text>
+<text x="430.0" y="4514.3" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">10 µF capacitor, 50 V</text>
+<text x="430.0" y="4541.9" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">steadies U1's power</text>
+<text x="430.0" y="4570.6" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">round can with its value printed on it</text>
+<text x="930.0" y="4512.6" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">+ in R+21 (long leg)</text>
+<text x="930.0" y="4542.6" font-size="23" fill="#15172b" text-anchor="start" font-weight="600">− in R−21 (stripe side)</text>
+<text x="930.0" y="4571.9" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">stands up</text>
+<rect x="0.0" y="4611.5" width="1320.0" height="50.0" rx="0" fill="#15172b"/>
+<text x="40.0" y="4646.6" font-size="26" fill="#fff" text-anchor="start" font-weight="800">Power parts</text>
+<text x="213.6" y="4645.2" font-size="22" fill="#ffe14d" text-anchor="start" font-weight="600">lay them flat, metal side up, with tape over the metal</text>
+<text x="1280.0" y="4644.5" font-size="20" fill="#aab0c6" text-anchor="end" font-weight="600">Radar board</text>
+<path d="M277.1 4702.4L228.5 4702.4" fill="none" stroke="#0b0c10" stroke-width="8.775" stroke-linejoin="round"/>
+<path d="M277.1 4702.4L228.5 4702.4" fill="none" stroke="#d9dce6" stroke-width="7.425" stroke-linejoin="round"/>
+<path d="M277.1 4729.4L228.5 4729.4" fill="none" stroke="#0b0c10" stroke-width="8.775" stroke-linejoin="round"/>
+<path d="M277.1 4729.4L228.5 4729.4" fill="none" stroke="#d9dce6" stroke-width="7.425" stroke-linejoin="round"/>
+<path d="M277.1 4756.4L228.5 4756.4" fill="none" stroke="#0b0c10" stroke-width="8.775" stroke-linejoin="round"/>
+<path d="M277.1 4756.4L228.5 4756.4" fill="none" stroke="#d9dce6" stroke-width="7.425" stroke-linejoin="round"/>
+<rect x="128.4" y="4673.5" width="100.0" height="111.8" rx="1.6875" fill="#4b4f66" stroke="#0b0c10" stroke-width="0.8"/>
+<rect x="52.9" y="4682.3" width="164.0" height="94.2" rx="1.0125" fill="#d9dce6"/>
+<rect x="52.9" y="4673.5" width="75.5" height="111.8" rx="1.6875" fill="#d9dce6" stroke="#0b0c10" stroke-width="0.8"/>
+<circle cx="86.2" cy="4729.4" r="19.2" fill="#fff" stroke="#0b0c10" stroke-width="0.8"/>
+<text x="175.7" y="4713.9" font-size="15.525" fill="#15172b" text-anchor="middle" font-weight="800">Q2</text>
+<circle cx="277.1" cy="4702.4" r="5.1" fill="#fff" stroke="#15172b" stroke-width="0.7"/>
+<circle cx="277.1" cy="4729.4" r="5.1" fill="#fff" stroke="#15172b" stroke-width="0.7"/>
+<circle cx="277.1" cy="4756.4" r="5.1" fill="#fff" stroke="#15172b" stroke-width="0.7"/>
+<text x="300.0" y="4742.7" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">Q2</text>
+<text x="430.0" y="4709.2" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">FQP27P06 MOSFET</text>
+<text x="430.0" y="4736.8" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">switches the radar board on and off</text>
+<text x="430.0" y="4765.4" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">printed FQP27P06</text>
+<text x="930.0" y="4722.5" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">G in 3A, D in 4A, S in 5A</text>
+<text x="930.0" y="4751.8" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">lies flat, past the left edge</text>
+<rect x="0.0" y="4797.3" width="1320.0" height="50.0" rx="0" fill="#15172b"/>
+<text x="40.0" y="4832.4" font-size="26" fill="#fff" text-anchor="start" font-weight="800">Radar socket</text>
+<text x="227.2" y="4831.0" font-size="22" fill="#ffe14d" text-anchor="start" font-weight="600">the radar itself plugs in after the meter checks</text>
+<text x="1280.0" y="4830.3" font-size="20" fill="#aab0c6" text-anchor="end" font-weight="600">Radar board</text>
+<rect x="66.6" y="4859.3" width="196.8" height="196.8" rx="2" fill="#12864f" stroke="#fff" stroke-width="0.8"/>
+<rect x="75.6" y="4881.3" width="160.0" height="48.0" rx="1" fill="#eef0ea"/>
+<rect x="85.0" y="4888.3" width="24.4" height="24.4" rx="0.5" fill="#e0a93a" stroke="#8a6412" stroke-width="0.5"/>
+<rect x="124.2" y="4888.3" width="24.4" height="24.4" rx="0.5" fill="#e0a93a" stroke="#8a6412" stroke-width="0.5"/>
+<rect x="163.4" y="4888.3" width="24.4" height="24.4" rx="0.5" fill="#e0a93a" stroke="#8a6412" stroke-width="0.5"/>
+<rect x="202.6" y="4888.3" width="24.4" height="24.4" rx="0.5" fill="#e0a93a" stroke="#8a6412" stroke-width="0.5"/>
+<rect x="75.6" y="4986.1" width="160.0" height="48.0" rx="1" fill="#eef0ea"/>
+<rect x="85.0" y="5002.7" width="24.4" height="24.4" rx="0.5" fill="#e0a93a" stroke="#8a6412" stroke-width="0.5"/>
+<rect x="124.2" y="5002.7" width="24.4" height="24.4" rx="0.5" fill="#e0a93a" stroke="#8a6412" stroke-width="0.5"/>
+<rect x="163.4" y="5002.7" width="24.4" height="24.4" rx="0.5" fill="#e0a93a" stroke="#8a6412" stroke-width="0.5"/>
+<rect x="202.6" y="5002.7" width="24.4" height="24.4" rx="0.5" fill="#e0a93a" stroke="#8a6412" stroke-width="0.5"/>
+<text x="154.6" y="4952.6" font-size="11" fill="#fff" text-anchor="middle" font-weight="800">RADAR</text>
+<circle cx="253.6" cy="4937.7" r="3.5" fill="#fff" stroke="#15172b" stroke-width="0.5"/>
+<circle cx="253.6" cy="4957.7" r="3.5" fill="#fff" stroke="#15172b" stroke-width="0.5"/>
+<circle cx="253.6" cy="4977.7" r="3.5" fill="#fff" stroke="#15172b" stroke-width="0.5"/>
+<text x="300.0" y="4968.2" font-size="30" fill="#15172b" text-anchor="start" font-weight="800">V S G</text>
+<text x="430.0" y="4937.5" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">3-pin socket for the radar</text>
+<text x="430.0" y="4965.1" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">the radar plugs into it</text>
+<text x="430.0" y="4993.7" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">check your radar's printing against V S G</text>
+<text x="930.0" y="4920.8" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">V = VCC, in 24A</text>
+<text x="930.0" y="4950.8" font-size="23" fill="#15172b" text-anchor="start" font-weight="600">S = IF, the signal, in 25A</text>
+<text x="930.0" y="4980.8" font-size="23" fill="#15172b" text-anchor="start" font-weight="600">G = GND, in 26A</text>
+<text x="930.0" y="5010.1" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">gold squares face out</text>
+<rect x="0.0" y="5068.1" width="1320.0" height="50.0" rx="0" fill="#15172b"/>
+<text x="40.0" y="5103.2" font-size="26" fill="#fff" text-anchor="start" font-weight="800">Jumper wires</text>
+<text x="240.0" y="5101.8" font-size="22" fill="#ffe14d" text-anchor="start" font-weight="600">both ends on this board</text>
+<text x="1280.0" y="5101.1" font-size="20" fill="#aab0c6" text-anchor="end" font-weight="600">Radar board</text>
+<rect x="40.0" y="5132.1" width="200.0" height="18.0" rx="9" fill="#8b93a7" stroke="#15172b" stroke-width="1.5"/>
+<text x="300.0" y="5150.9" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W1</text>
+<text x="430.0" y="5149.5" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">bottom edge pair</text>
+<text x="660.0" y="5148.8" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">joins the two ground rails</text>
+<rect x="0.0" y="5164.1" width="1320.0" height="46.0" rx="0" fill="#f2f4fa"/>
+<rect x="40.0" y="5178.1" width="200.0" height="18.0" rx="9" fill="#8b93a7" stroke="#15172b" stroke-width="1.5"/>
+<text x="300.0" y="5196.9" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W2</text>
+<text x="430.0" y="5195.5" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">1A to L−1</text>
+<text x="660.0" y="5194.8" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">ground for Q4</text>
+<rect x="40.0" y="5224.1" width="200.0" height="18.0" rx="9" fill="#8b93a7" stroke="#15172b" stroke-width="1.5"/>
+<text x="300.0" y="5242.9" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W3</text>
+<text x="430.0" y="5241.5" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">7A to L−7</text>
+<text x="660.0" y="5240.8" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">ground for U3 and C16</text>
+<rect x="0.0" y="5256.1" width="1320.0" height="46.0" rx="0" fill="#f2f4fa"/>
+<rect x="40.0" y="5270.1" width="200.0" height="18.0" rx="9" fill="#ff3b30" stroke="#15172b" stroke-width="1.5"/>
+<text x="300.0" y="5288.9" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W4</text>
+<text x="430.0" y="5287.5" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">7G to 8E</text>
+<text x="660.0" y="5286.8" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">filtered battery to U3</text>
+<rect x="40.0" y="5316.1" width="200.0" height="18.0" rx="9" fill="#ff3b30" stroke="#15172b" stroke-width="1.5"/>
+<text x="300.0" y="5334.9" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W5</text>
+<text x="430.0" y="5333.5" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">8A to L+8</text>
+<text x="660.0" y="5332.8" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">filtered battery to C15</text>
+<rect x="0.0" y="5348.1" width="1320.0" height="46.0" rx="0" fill="#f2f4fa"/>
+<rect x="40.0" y="5362.1" width="200.0" height="18.0" rx="9" fill="#ff9500" stroke="#15172b" stroke-width="1.5"/>
+<text x="300.0" y="5380.9" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W6</text>
+<text x="430.0" y="5379.5" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">9E to 9F</text>
+<text x="660.0" y="5378.8" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">quiet 5 V to the right half</text>
+<rect x="40.0" y="5408.1" width="200.0" height="18.0" rx="9" fill="#ff9500" stroke="#15172b" stroke-width="1.5"/>
+<text x="300.0" y="5426.9" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W7</text>
+<text x="430.0" y="5425.5" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">9J to R+9</text>
+<text x="660.0" y="5424.8" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">quiet 5 V to the right + rail</text>
+<rect x="0.0" y="5440.1" width="1320.0" height="46.0" rx="0" fill="#f2f4fa"/>
+<rect x="40.0" y="5454.1" width="200.0" height="18.0" rx="9" fill="#8b93a7" stroke="#15172b" stroke-width="1.5"/>
+<text x="300.0" y="5472.9" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W8</text>
+<text x="430.0" y="5471.5" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">12J to R−12</text>
+<text x="660.0" y="5470.8" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">ground for C18</text>
+<rect x="40.0" y="5500.1" width="200.0" height="18.0" rx="9" fill="#ff9500" stroke="#15172b" stroke-width="1.5"/>
+<text x="300.0" y="5518.9" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W9</text>
+<text x="430.0" y="5517.5" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">14J to 24J</text>
+<text x="660.0" y="5516.8" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">5 V for the radar, down to its row</text>
+<rect x="0.0" y="5532.1" width="1320.0" height="46.0" rx="0" fill="#f2f4fa"/>
+<rect x="40.0" y="5546.1" width="200.0" height="18.0" rx="9" fill="#ff9500" stroke="#15172b" stroke-width="1.5"/>
+<text x="300.0" y="5564.9" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W10</text>
+<text x="430.0" y="5563.5" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">24F to 24E</text>
+<text x="660.0" y="5562.8" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">5 V to the radar's socket</text>
+<rect x="40.0" y="5592.1" width="200.0" height="18.0" rx="9" fill="#32d74b" stroke="#15172b" stroke-width="1.5"/>
+<text x="300.0" y="5610.9" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W11</text>
+<text x="430.0" y="5609.5" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">17E to 17F</text>
+<text x="660.0" y="5608.8" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">stage 1 to stage 2</text>
+<rect x="0.0" y="5624.1" width="1320.0" height="46.0" rx="0" fill="#f2f4fa"/>
+<rect x="40.0" y="5638.1" width="200.0" height="18.0" rx="9" fill="#8b93a7" stroke="#15172b" stroke-width="1.5"/>
+<text x="300.0" y="5656.9" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W12</text>
+<text x="430.0" y="5655.5" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">18J to R−18</text>
+<text x="660.0" y="5654.8" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">output ground</text>
+<rect x="40.0" y="5684.1" width="200.0" height="18.0" rx="9" fill="#ff9500" stroke="#15172b" stroke-width="1.5"/>
+<text x="300.0" y="5702.9" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W13</text>
+<text x="430.0" y="5701.5" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">19J to R+19</text>
+<text x="660.0" y="5700.8" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">5 V for U1</text>
+<rect x="0.0" y="5716.1" width="1320.0" height="46.0" rx="0" fill="#f2f4fa"/>
+<rect x="40.0" y="5730.1" width="200.0" height="18.0" rx="9" fill="#8b93a7" stroke="#15172b" stroke-width="1.5"/>
+<text x="300.0" y="5748.9" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W14</text>
+<text x="430.0" y="5747.5" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">22D to 26D</text>
+<text x="660.0" y="5746.8" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">ground for U1 and the radar</text>
+<rect x="40.0" y="5776.1" width="200.0" height="18.0" rx="9" fill="#8b93a7" stroke="#15172b" stroke-width="1.5"/>
+<text x="300.0" y="5794.9" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W15</text>
+<text x="430.0" y="5793.5" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">26E to 28F</text>
+<text x="660.0" y="5792.8" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">both of them to the right half</text>
+<rect x="0.0" y="5808.1" width="1320.0" height="46.0" rx="0" fill="#f2f4fa"/>
+<rect x="40.0" y="5822.1" width="200.0" height="18.0" rx="9" fill="#8b93a7" stroke="#15172b" stroke-width="1.5"/>
+<text x="300.0" y="5840.9" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W16</text>
+<text x="430.0" y="5839.5" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">26J to R−26</text>
+<text x="660.0" y="5838.8" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">ground for C4</text>
+<rect x="40.0" y="5868.1" width="200.0" height="18.0" rx="9" fill="#8b93a7" stroke="#15172b" stroke-width="1.5"/>
+<text x="300.0" y="5886.9" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W17</text>
+<text x="430.0" y="5885.5" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">28J to R−28</text>
+<text x="660.0" y="5884.8" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">ground for the reference, U1 and the radar</text>
+<rect x="0.0" y="5900.1" width="1320.0" height="46.0" rx="0" fill="#f2f4fa"/>
+<rect x="40.0" y="5914.1" width="200.0" height="18.0" rx="9" fill="#bf5af2" stroke="#15172b" stroke-width="1.5" stroke-dasharray="9 6"/>
+<text x="300.0" y="5932.9" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W18</text>
+<text x="430.0" y="5931.5" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">21D to 22G</text>
+<text x="660.0" y="5930.8" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">reference to U1 pin 5 (on the BACK)</text>
 </svg>

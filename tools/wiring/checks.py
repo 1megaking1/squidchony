@@ -140,7 +140,7 @@ def firmware_pins(b, parts, wires, leads, config, pairs):
 def between(main, radar):
     """Each wire between the boards must be on both maps, and name the right hole on the other one."""
     bad = []
-    same = {"RADON": "GP13"}  # one wire, named after what it does on each side
+    same = {"RADON": "GP9"}  # one wire, named after what it does on each side
     ends = [{ld.ref: ld for ld in board[3] if ld.to.startswith(("main board", "radar board"))} for board in (main, radar)]
     for ref in sorted(set(ends[0]) | set(ends[1])):
         a, z = ends[0].get(ref), ends[1].get(ref)
@@ -158,6 +158,7 @@ def between(main, radar):
 # ------------------------------------------------------------------------------ the space
 
 HALF_WIRE, HALF_LEAD, HALF_LEG, PAD, SCREW = 22, 16, 12, 18, 75
+SIDE = 460  # the space beside the boards' left edge, 11.8 mm
 ROOM = {  # the smallest gap between two things, in mils; None: they may cross
     ("body", "body"): 8, ("body", "leg"): 6, ("body", "pad"): 2, ("body", "wire"): 4, ("body", "lead"): 4,
     ("leg", "leg"): 10, ("leg", "pad"): 8, ("leg", "wire"): 4, ("lead", "leg"): 4,
@@ -181,14 +182,8 @@ def footprint(b, parts, wires, leads):
         if not shape:
             continue
         out.append((p.ref, "body", shape))
-        if len(pts) == 2:  # the part of each leg that shows
-            c = (sum(v[0] for v in shape) / len(shape), sum(v[1] for v in shape) / len(shape))
-            for q in pts:
-                d = math.dist(q, c)
-                on = lambda i: (q[0] + (c[0] - q[0]) * i / d, q[1] + (c[1] - q[1]) * i / d)  # noqa: B023,E731
-                n = next((i for i in range(int(d)) if bd.inside(on(i), shape)), 0)
-                if n > 4:
-                    out.append((p.ref, "leg", bar(q, on(n), HALF_LEG)))
+        half = {"do41": 17, "up41": 17, "to220": 18}.get(p.kind, HALF_LEG)
+        out += [(p.ref, "leg", bar(q, z, half)) for q, z in p.legs(b)]
     for x, kind, half in [(w, "wire", HALF_WIRE) for w in wires] + [(ld, "lead", HALF_LEAD) for ld in leads]:
         path = x.path(b)
         out += [(x.ref, "pad", bd.circle(*b.pos[h], PAD, 12)) for h in ((x.a, x.b) if kind == "wire" else (x.hole,))]
@@ -203,6 +198,7 @@ def space(b, parts, wires, leads):
     things = footprint(b, parts, wires, leads)
     boxes = [bd.box(t[2]) for t in things]
     bad, cross = [], set()
+    left = {p.ref: -SIDE for p in parts if p.kind in ("radar", "to220") and p.face == "left"}  # only these may reach out
     for i, (r1, k1, p1) in enumerate(things):
         for j in range(i + 1, len(things)):
             r2, k2, p2 = things[j]
@@ -215,6 +211,14 @@ def space(b, parts, wires, leads):
             elif g < need:
                 how = "overlap" if g == 0 else f"are only {g:.0f} mil apart"
                 bad.append(f"{r1} ({k1}) and {r2} ({k2}) {how}")
-        if k1 in ("body", "wire") and any(not (0 <= x <= b.w and 0 <= y <= b.h) for x, y in p1):
+        if k1 in ("body", "wire") and any(not (left.get(r1, 0) <= x <= b.w and 0 <= y <= b.h) for x, y in p1):
             bad.append(f"{r1} hangs over the edge of the board")
+    for p in parts:
+        size = bd.FLAT.get(p.kind, (0,))[0]
+        if size and math.dist(*(b.pos[h] for h in p.holes())) < size + 60:
+            bad.append(f"{p.ref}: its holes are too close together for it to lie flat")
+        for y0, y1, mm in b.low:
+            shape = p.body(b)
+            if shape and max(y for _, y in shape) > y0 and min(y for _, y in shape) < y1 and p.high() > mm:
+                bad.append(f"{p.ref} is {p.high()} mm high, but there is only room for {mm} mm")
     return bad, sorted(cross)

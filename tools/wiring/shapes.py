@@ -31,13 +31,12 @@ class Svg:
         self.out.append(t)
 
     def text(self, x, y, t, size=15, fill="#fff", anchor="middle", weight=600, rot=0, halo=None):
+        if size < 9:  # too small to read, in a picture that is scaled down
+            return
         tr = f' transform="rotate({rot} {x:.1f} {y:.1f})"' if rot else ""
         ha = f' stroke="{halo}" stroke-width="{size * 0.26:.1f}" paint-order="stroke" stroke-linejoin="round"' if halo else ""
         self.add(f'<text x="{x:.1f}" y="{y + size * 0.35:.1f}" font-size="{size:g}" fill="{fill}" text-anchor="{anchor}" '
                  f'font-weight="{weight}"{ha}{tr}>{esc(t)}</text>')
-
-    def poly(self, pts, extra):
-        self.add(f'<polygon points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in pts)}" {extra}/>')
 
     def rect(self, x, y, w, h, fill, r=0, extra=""):
         self.add(f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{r:g}" fill="{fill}"{" " + extra if extra else ""}/>')
@@ -96,7 +95,7 @@ def flat(v, p, b, sleeve, painted):
     ln, wd = (n * v.s for n in bd.FLAT[p.kind])
     g.line(pts, EDGE, 11 * k)
     g.line(pts, METAL, 7 * k)
-    for end in sleeve:
+    for end in sorted(sleeve):
         a = v.at(b.pos[end])
         d = math.dist(a, (cx, cy))
         a = (a[0] + (cx - a[0]) * 15 * k / d, a[1] + (cy - a[1]) * 15 * k / d)
@@ -142,15 +141,49 @@ def can(v, p, b):
     g.text(cx + r * 0.915 * math.cos(u), cy + r * 0.915 * math.sin(u), MINUS, r * 0.19 + 8 * k, INK, weight=800)
     pin(v, (px, py), "+", 13)
     pin(v, (nx, ny), MINUS, 13)
-    if p.kind == "e5" and abs(math.sin(u)) < 0.9:  # small one: the number above the legs, the value below
+    if abs(math.sin(u)) < 0.9:  # the number above the legs, the value below
         g.text(cx, cy - 37 * k, p.ref, 24 * k, "#fff", weight=800)
         g.text(cx, cy + 36 * k, p.value, 17 * k, "#fff", weight=700)
-    else:  # beside or between the legs, whichever leaves more room
-        side = abs(math.sin(u)) > 0.9
-        x = cx - (28 * k if side and px > cx else 0)
-        y = 0 if side else 62 * k
-        g.text(x, cy - (y or 16 * k), p.ref, 32 * k, "#fff", weight=800)
-        g.text(x, cy + (y or 18 * k), p.value, 21 * k, "#fff", weight=700)
+    else:  # one on each side of the legs
+        g.text(cx - 45 * k, cy, p.ref, 25 * k, "#fff", weight=800)
+        g.text(cx + 47 * k, cy, p.value, 16 * k, "#fff", weight=700)
+
+
+def legs(v, p, b, wide=10):
+    for a, z in p.legs(b):
+        v.g.line([v.at(a), v.at(z)], EDGE, wide * v.k)
+        v.g.line([v.at(a), v.at(z)], METAL, (wide - 4) * v.k)
+
+
+def lying(v, p, b):
+    """A can on its side: legs at one end, the pale stripe along the minus side."""
+    g, k = v.g, v.k
+    x0, y0, x1, y1 = bd.box(v.pts(p.body(b)))
+    hole = dict(zip([n for n, _ in p.pins], [v.at(b.pos[h]) for h in p.holes()]))
+    line = f'stroke="{EDGE}" stroke-width="{2.4 * k:.1f}"'
+    legs(v, p, b)
+    g.rect(x0, y0, x1 - x0, y1 - y0, CAN, 16 * k, line)
+    across = p.face in ("left", "right")  # lies along the rows
+    wide = 0.2 * min(x1 - x0, y1 - y0)
+    after = hole["-"][across] > hole["+"][across]  # which side the stripe is on
+    if across:
+        sx, sy, sw, sh = x0 + 9 * k, y1 - wide - 5 * k if after else y0 + 5 * k, x1 - x0 - 18 * k, wide
+    else:
+        sx, sy, sw, sh = x1 - wide - 5 * k if after else x0 + 5 * k, y0 + 9 * k, wide, y1 - y0 - 18 * k
+    g.rect(sx, sy, sw, sh, "#e8eaf2", 5 * k)
+    for f in (0.2, 0.5, 0.8):
+        g.text(sx + sw * (f if across else 0.5), sy + sh * (0.5 if across else f), MINUS, 26 * k, INK, weight=800)
+    # the groove near the legs
+    q = {"up": (x0, y1 - 34 * k, x1, y1 - 34 * k), "down": (x0, y0 + 34 * k, x1, y0 + 34 * k),
+         "left": (x1 - 34 * k, y0, x1 - 34 * k, y1), "right": (x0 + 34 * k, y0, x0 + 34 * k, y1)}[p.face]
+    g.line([q[:2], q[2:]], EDGE, 2.4 * k)
+    cx = (x0 + x1) / 2 - (0 if across else (wide / 2 if after else -wide / 2))
+    cy = (y0 + y1) / 2 - ((wide / 2 if after else -wide / 2) if across else 0)
+    big = 30 if p.kind == "f5" else 38
+    for dy, text, size, c in ((-44, p.ref, big, "#fff"), (-6, p.value, big * 0.68, "#fff"), (24, "lies on", 17, "#b9c6ff"), (45, "its side", 17, "#b9c6ff")):
+        g.text(cx, cy + dy * k, text, size * k, c, weight=800 if dy < 0 else 600)
+    pin(v, hole["+"], "+", 13)
+    pin(v, hole["-"], MINUS, 13)
 
 
 def boxed(v, p, b):
@@ -172,7 +205,7 @@ def boxed(v, p, b):
 def to92(v, p, b):
     g, k = v.g, v.k
     pts = [v.at(b.pos[h]) for h in p.holes()]
-    (cx, cy), q, s = pts[1], 1 if p.face == "left" else -1, v.s
+    (cx, cy), q, s = v.at((b.pos[p.holes()[1]][0] + p.lean[0], b.pos[p.holes()[1]][1] + p.lean[1])), 1 if p.face == "left" else -1, v.s
     x0, h, r = cx - q * 50 * s, 95 * s, 95 * s
     g.add(f'<path d="M{x0:.1f} {cy - h:.1f}V{cy + h:.1f}H{cx + q * 15 * s:.1f}A{r:.1f} {r:.1f} 0 0 {0 if q > 0 else 1} {cx + q * 15 * s:.1f} {cy - h:.1f}Z" '
           f'fill="{BLACK}" stroke="#fff" stroke-width="{2.8 * k:.1f}" stroke-linejoin="round"/>')
@@ -182,27 +215,35 @@ def to92(v, p, b):
 
 
 def to220(v, p, b):
-    g, k, s = v.g, v.k, v.s
+    """Lying on its printed face, so the metal side is up."""
+    g, k = v.g, v.k
     pts = [v.at(b.pos[h]) for h in p.holes()]
-    (cx, cy), q = pts[1], 1 if p.face == "left" else -1
-    front, back, width, tab = (n * s for n in bd.TO220)
-    x0, y0 = min(cx - q * front, cx + q * back), cy - width / 2
-    line = f'stroke="#fff" stroke-width="{2.8 * k:.1f}"'
-    g.rect(x0, y0, front + back, width, BLACK, 4 * k, line)
-    tx = cx + q * back - (tab if q > 0 else 0)
-    g.rect(tx, y0, tab, width, METAL, 0, line)
-    g.text(tx + tab / 2, cy, "metal back", 17 * k, INK, weight=700, rot=-90)
-    g.text(cx - q * (front - 13 * k), cy, "printed face", 15 * k, "#c8ccd8", weight=600, rot=-90)
+    x0, y0, x1, y1 = bd.box(v.pts(p.body(b)))
+    q = -1 if p.face == "left" else 1  # which way it lies
+    legs(v, p, b, 26)
+    line = f'stroke="{EDGE}" stroke-width="{2.4 * k:.1f}"'
+    black = 0.57 * (x1 - x0)           # the plastic part, next to the legs
+    bx = x1 - black if q < 0 else x0
+    g.rect(bx, y0, black, y1 - y0, BLACK, 5 * k, line)
+    ins, reach = 26 * k, x1 - x0 - 34 * k  # the metal shows through the plastic
+    g.rect(x0 if q < 0 else x1 - reach, y0 + ins, reach, y1 - y0 - 2 * ins, METAL, 3 * k)
+    tab = x1 - x0 - black
+    g.rect(x0 if q < 0 else x1 - tab, y0, tab, y1 - y0, METAL, 5 * k, line)
+    hx = (x0 + tab * 0.44) if q < 0 else (x1 - tab * 0.44)
+    g.disc(hx, (y0 + y1) / 2, 71 * v.s, "#fff", line)
+    mx = bx + black / 2 - q * -8 * k
+    names_ = {"MIC2940A-5.0": ("MIC2940A", "5 V")}.get(p.value, (p.value,))
+    g.text(mx, (y0 + y1) / 2 - 62 * k, p.ref, 46 * k, INK, weight=800)
+    for i, w in enumerate(names_):
+        g.text(mx, (y0 + y1) / 2 - 18 * k + 26 * i * k, w, 23 * k, INK, weight=700)
+    for i, w in enumerate(("metal side", "up")):
+        g.text(mx, (y0 + y1) / 2 + (50 + 24 * i) * k, w, 20 * k, "#4a4f68", weight=600)
     for (n, _), xy in zip(p.pins, pts):
         if len(n) == 1:
             pin(v, xy, n)
-        else:  # the leg, with its name beside it
+        else:  # the leg, with its name on it
             g.disc(*xy, 11 * k, "#fff", f'stroke="{INK}" stroke-width="{2 * k:.1f}"')
-            g.text(xy[0] + q * 36 * k, xy[1], n, 18 * k, "#fff", weight=800)
-    mid = cx + q * (back - front - tab) / 2
-    g.text(mid, y0 + 34 * k, p.ref, 38 * k, YELLOW, weight=800)
-    for i, t in enumerate({"MIC2940A-5.0": ("MIC2940A", "5 V")}.get(p.value, (p.value,))):
-        g.text(mid, y0 + width - 46 * k + 22 * i * k, t, 19 * k, "#fff", weight=700)
+            g.text(xy[0] + q * 62 * k, xy[1], n, 18 * k, INK, weight=800)
 
 
 def pico(v, p, b):
@@ -271,15 +312,43 @@ def hair(v, p, b):
     names(v, *c, p.ref, p.value, LOOK["res"][1], 20, 14)
 
 
+def upright(v, p, b):
+    """A diode standing on one end, over its first hole: the band is at the top."""
+    g, k = v.g, v.k
+    c, z = [v.at(b.pos[h]) for h in p.holes()]
+    c = (c[0] + p.lean[0] * v.s, c[1] + p.lean[1] * v.s)
+    r, glass = bd.UPRIGHT[p.kind] * v.s, p.kind == "up35"
+    fill, ink = LOOK["do35" if glass else "do41"]
+    g.line([c, z], EDGE, (11 if glass else 14) * k)
+    g.line([c, z], METAL, (7 if glass else 10) * k)
+    dots(v, [z])
+    g.disc(*c, r, INK if glass else "#f2f4fa", f'stroke="{EDGE}" stroke-width="{2.4 * k:.1f}"')
+    g.disc(*c, r - 5 * k, fill)
+    names(v, *c, p.ref, p.value.replace("1N", ""), ink, 20 if glass else 27, 13 if glass else 17)
+
+
 def radar(v, p, b):
-    pts, k = [v.at(b.pos[h]) for h in p.holes()], v.k
-    x, y0, y1 = pts[0][0], pts[0][1] - 32 * k, pts[-1][1] + 32 * k
-    v.g.rect(x - 22 * k, y0, 44 * k, y1 - y0, "#15161b", 9 * k, f'stroke="#5cf2a0" stroke-width="{3.5 * k:.1f}"')
+    """The module from its front: two strips of four gold squares. Its metal can is underneath."""
+    g, k, s = v.g, v.k, v.s
+    x0, y0, x1, y1 = bd.box(v.pts(p.body(b)))
+    pts = [v.at(b.pos[h]) for h in p.holes()]
+    g.rect(x0, y0, x1 - x0, y1 - y0, "#12864f", 8 * k, f'stroke="#fff" stroke-width="{3 * k:.1f}"')
+    size, mid = 122 * s, (y0 + y1) / 2
+    for q in (-1, 1):
+        cy = mid + q * 262 * s
+        g.rect(x0 + 45 * s, cy - 120 * s, 800 * s, 240 * s, "#eef0ea", 4 * k)
+        for i in range(4):
+            g.rect(x0 + (92 + 196 * i) * s, cy + q * 24 * s - size / 2, size, size, "#e0a93a", 2 * k, f'stroke="#8a6412" stroke-width="{2 * k:.1f}"')
+    cx = x0 + 440 * s
+    g.text(cx, mid - 36 * k, "RADAR", 44 * k, "#fff", weight=800)
+    g.text(cx, mid + 6 * k, "gold squares face out,", 23 * k, "#d6ffe9", weight=600)
+    g.text(cx, mid + 34 * k, "metal can faces the board", 23 * k, "#d6ffe9", weight=600)
     for (n, _), xy in zip(p.pins, pts):
-        pin(v, xy, {"VCC": "V", "IF": "S", "GND": "G"}[n], 14, "#5cf2a0")
+        pin(v, xy, {"VCC": "V", "IF": "S", "GND": "G"}[n], 14)
 
 
-KIND = {"to92": to92, "to220": to220, "pico": pico, "soic8": soic8, "ontop": ontop, "hair": hair, "radar": radar}
+KIND = {"to92": to92, "to220": to220, "pico": pico, "soic8": soic8, "ontop": ontop, "hair": hair, "up35": upright, "up41": upright,
+        "radar": radar, "f5": lying, "f8": lying, "f10": lying}
 
 
 def part(v, p, b, sleeve=(), painted=False):

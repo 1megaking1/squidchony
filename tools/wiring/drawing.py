@@ -7,11 +7,11 @@ from . import shapes as sh
 
 S = 0.8                  # pixels per mil
 MX, MT = 450, 190        # margins at the sides and the top
-NUMBERS = (45, 415, 1643, 2013)  # where the row numbers go: at the edges and next to columns A and J
+NUMBERS = ((45,), (415, 358), (1643, 1802), (2013,))  # where the row numbers may go: at the edges and next to columns A and J
 NET_COLOR = {
     "GND": "#8b93a7", "BAT+": "#ff3b30", "VSW": "#ff3b30", "RADAR+": "#ff3b30", "FILT2": "#ff3b30", "GATE1": "#64d2ff",
-    "5V": "#ff9500", "5VA": "#ff9500", "3V3": "#ffd60a", "VBAT": "#32d74b", "SIG": "#32d74b", "N2": "#32d74b",
-    "VREF": "#bf5af2", "GP15": "#64d2ff", "GP13": "#64d2ff", "RADON": "#64d2ff", "MODE": "#64d2ff", "GP12": "#64d2ff",
+    "5V": "#ff9500", "5VA": "#ff9500", "VRAD": "#ff9500", "3V3": "#ffd60a", "VBAT": "#32d74b", "SIG": "#32d74b", "N2": "#32d74b",
+    "VREF": "#bf5af2", "GP18": "#64d2ff", "GP19": "#64d2ff", "GP9": "#64d2ff", "RADON": "#64d2ff", "MODE": "#64d2ff", "GP22": "#64d2ff",
     "LED_M-": "#ff6bcb", "LED_R-": "#ff6bcb",
 }
 SCREEN = "#a8a4ff"
@@ -45,18 +45,37 @@ def bare_board(v, b, used):
         g.disc(*v.at(xy), 7, "#0b0c10")
 
 
-def rows_and_columns(v, b, bodies):
-    """Row numbers and column letters, wherever no part hides them."""
+def rows_and_columns(v, b, busy):
+    """Row numbers and column letters, wherever nothing hides them. Returns the space they take."""
+    out = []
     for i in range(1, 31):
         big = i % 5 == 0
-        for x in NUMBERS:
-            spot_ = bd.rect(x, 299 + 100 * (i - 1), 36, 26)
-            if not any(bd.gap(spot_, q) < 3 for q in bodies):
+        for places in NUMBERS:
+            for x in places:
+                here = bd.rect(x, 299 + 100 * (i - 1), 36, 26)
+                if any(not bd.apart(bd.box(here), bd.box(q), 4) and bd.gap(here, q) < 3 for q in busy):
+                    continue
                 v.g.text(*v.at((x, 299 + 100 * (i - 1))), str(i), 22 if big else 20, "#fff" if big else "#c3c8d8",
                          weight=800 if big else 600, halo=BOARD)
+                out.append(here)
+                break
     for c in "ABCDEFGHIJ":
         for y in (222, 3428):
-            v.g.text(*v.at((b.pos[f"1{c}"][0], y)), c, 25, "#fff", weight=800, halo=BOARD)
+            here = bd.rect(b.pos[f"1{c}"][0], y, 30, 30)
+            if not any(bd.gap(here, q) < 3 for q in busy):
+                v.g.text(*v.at((b.pos[f"1{c}"][0], y)), c, 25, "#fff", weight=800, halo=BOARD)
+    return out
+
+
+def spread(ys, room):
+    """Moves labels up or down just enough that none are closer together than room."""
+    groups = []
+    for y in ys:
+        groups.append([y, 1])
+        while len(groups) > 1 and groups[-1][0] - groups[-2][0] < room * (groups[-1][1] + groups[-2][1]) / 2:
+            (y2, n2), (y1, n1) = groups.pop(), groups.pop()
+            groups.append([(y1 * n1 + y2 * n2) / (n1 + n2), n1 + n2])
+    return [y + room * (i - (n - 1) / 2) for y, n in groups for i in range(n)]
 
 
 def spot(b, path, taken, w, h):
@@ -78,7 +97,7 @@ def spot(b, path, taken, w, h):
     return best[1:]
 
 
-def board_map(b, parts, wires, leads, sleeve, title, sub, marks=(), notes=(), key=()):
+def board_map(b, parts, wires, leads, sleeve, title, sub, notes=(), key=()):
     low = any(ld.side == "bottom" for ld in leads)
     under = 110 if low else 50                       # room for the names of wires that leave at the bottom
     ny = MT + b.h * S + under
@@ -90,10 +109,6 @@ def board_map(b, parts, wires, leads, sleeve, title, sub, marks=(), notes=(), ke
         g.text(MX, 108 + 32 * i, t, 24, "#4a4f68", "start", 500)
     used = {h for p in parts for h in p.holes()} | {h for w in wires for h in (w.a, w.b)} | {ld.hole for ld in leads}
     bare_board(v, b, used)
-    for poly, (x, y), text in marks:  # e.g. where the radar sits on the back
-        g.poly(v.pts(poly), 'fill="#5cf2a0" fill-opacity="0.09" stroke="#5cf2a0" stroke-width="3.5" stroke-dasharray="14 10"')
-        for i, t in enumerate(text.split("|")):
-            g.text(*v.at((x, y + 34 * i)), t, 21, "#5cf2a0", weight=700, halo=BOARD)
 
     def cable(path, c, width, dash=""):
         pts = v.pts(path)
@@ -122,12 +137,11 @@ def board_map(b, parts, wires, leads, sleeve, title, sub, marks=(), notes=(), ke
         if p.kind == "ontop":
             sh.part(v, p, b)
 
-    rows_and_columns(v, b, [q for q in (p.body(b) for p in parts) if q])
+    things = checks.footprint(b, parts, wires, leads)
+    numbers = rows_and_columns(v, b, [t[2] for t in things])
 
     # the wires' numbers, where there is room
-    things = checks.footprint(b, parts, wires, leads)
-    taken = [t[2] for t in things if t[1] in ("body", "pad", "leg", "lead")]
-    taken += [bd.rect(x, 299 + 100 * i, 34, 26) for x in NUMBERS for i in range(30)]
+    taken = [t[2] for t in things if t[1] in ("body", "pad", "leg", "lead")] + numbers
     for w in sorted(front, key=lambda w: math.dist(b.pos[w.a], b.pos[w.b])):
         path = w.path(b)
         wide = 20 + 14 * len(w.ref)
@@ -144,22 +158,27 @@ def board_map(b, parts, wires, leads, sleeve, title, sub, marks=(), notes=(), ke
             g.text(px, py, f"{w.ref} on back", 19, sh.INK, weight=800)
 
     # the names of the wires that leave the board
+    sides = {-1: [], 0: [], 1: []}
     for ld in leads:
-        c, (x, y) = color(ld.net, ld.group), v.at(ld.path(b)[-1])
-        name = f"hole {ld.hole.replace('-', sh.MINUS)}  \u2192  {ld.to}"
-        if ld.side == "bottom":
-            g.line([(x, y), (x, y + 32)], "#fff", 15)
-            g.line([(x, y), (x, y + 32)], c, 9)
-            g.disc(x, y + 32, 9, c)
-            g.text(x, y + 58, ld.ref, 27, sh.INK, weight=800)
-            g.text(x, y + 88, name, 20, "#4a4f68", weight=500)
-            continue
-        way = -1 if x < g.w / 2 else 1
-        a = "end" if way < 0 else "start"
-        g.line([(x, y), (x + way * 34, y)], c, 9)
-        g.disc(x + way * 34, y, 9, c)
-        g.text(x + way * 52, y - 14, ld.ref, 27, sh.INK, a, 800)
-        g.text(x + way * 52, y + 16, name, 20, "#4a4f68", a, 500)
+        x, y = v.at(ld.path(b)[-1])
+        sides[0 if ld.side == "bottom" else -1 if x < g.w / 2 else 1].append((y, x, ld))
+    for way, found in sides.items():
+        found.sort(key=lambda q: q[0])
+        ys = spread([y for y, *_ in found], 58) if way else [y for y, *_ in found]
+        for at, (y, x, ld) in zip(ys, found):
+            c, name = color(ld.net, ld.group), f"hole {ld.hole.replace('-', sh.MINUS)}  \u2192  {ld.to}"
+            if not way:
+                g.line([(x, y), (x, y + 32)], "#fff", 15)
+                g.line([(x, y), (x, y + 32)], c, 9)
+                g.disc(x, y + 32, 9, c)
+                g.text(x, y + 58, ld.ref, 27, sh.INK, weight=800)
+                g.text(x, y + 88, name, 20, "#4a4f68", weight=500)
+                continue
+            a = "end" if way < 0 else "start"
+            g.line([(x, y), (x + way * 34, at)], c, 9)
+            g.disc(x + way * 34, at, 9, c)
+            g.text(x + way * 52, at - 14, ld.ref, 27, sh.INK, a, 800)
+            g.text(x + way * 52, at + 16, name, 20, "#4a4f68", a, 500)
     # notes, then what the colors mean
     y = ny + 20
     for head, *lines in notes:

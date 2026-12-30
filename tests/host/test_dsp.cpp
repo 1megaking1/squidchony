@@ -39,7 +39,7 @@ struct Setup {
   double v0_fps;
   double k;             // true drag constant, 1/m (dv/dx = -k v)
   double k_preset;      // what the firmware is told
-  uint8_t mount;        // 0 downrange facing the shooter, 1 beside the barrel facing downrange
+  uint8_t mount;        // 0 downrange facing the shooter, 1 on the barrel facing downrange
   double dist_m;        // downrange: muzzle-to-radar distance the user entered
   double dist_err_m;    // how far off that entry may be (uniform +-)
   double h_min, h_max;  // sideways offset of the flight line from the radar (uniform)
@@ -315,6 +315,9 @@ const Setup kSetups[] = {
     {"half dart 150 fps",               150.0, 0.127, 0.098, 0, 0.914, 0.03, 0.04, 0.10, 0.00, 16.0, 3.0},
     {"paintball 285 fps",               285.0, 0.022, 0.022, 1, 0.000, 0.00, 0.03, 0.05, 0.02, 16.0, 4.0},
     {"half dart 150 fps",               150.0, 0.098, 0.098, 1, 0.000, 0.00, 0.03, 0.05, 0.02, 16.0, 4.0},
+    // Held upright on the barrel, an inch behind the muzzle: the beam's wide side is in the offset plane.
+    {"paintball 285 fps, upright",      285.0, 0.022, 0.022, 1, 0.000, 0.00, 0.03, 0.05, 0.029, 40.0, 4.0},
+    {"half dart 150 fps, upright",      150.0, 0.098, 0.098, 1, 0.000, 0.00, 0.03, 0.05, 0.029, 40.0, 4.0},
 };
 
 bool g_verbose = false;
@@ -328,7 +331,7 @@ std::vector<SweepRow> sweep(int which, const std::vector<double>& snrs, int tria
   std::vector<SweepRow> rows;
   Config cfg = configFor(p);
   std::printf("\n%s, %s, offset %.0f-%.0f cm, beam +-%.0f deg%s; %d trials per row\n", p.name,
-              p.mount == 0 ? "radar downrange" : "radar beside the barrel", p.h_min * 100,
+              p.mount == 0 ? "radar downrange" : "radar on the barrel", p.h_min * 100,
               p.h_max * 100, p.beam_deg, p.k != p.k_preset ? ", drag preset 30% low" : "", trials);
   if (p.mount == 0)
     std::printf("  radar %.2f m (%.0f ft) from the muzzle, entered within +-%.0f cm\n", p.dist_m,
@@ -532,6 +535,8 @@ int main(int argc, char** argv) {
   if (want(3)) sweep(3, {25.0}, trials);
   if (want(4)) checkRows(kSetups[4], sweep(4, snrs, trials), 20.0, 1.0, 0.0);
   if (want(5)) checkRows(kSetups[5], sweep(5, snrs, trials), 20.0, 1.0, 0.0);
+  if (want(6)) checkRows(kSetups[6], sweep(6, snrs, trials), 20.0, 1.0, 0.0);
+  if (want(7)) checkRows(kSetups[7], sweep(7, snrs, trials), 20.0, 1.0, 0.0);
   if (only) return g_failures ? 1 : 0;
 
   // Rate of fire: five paintballs 60 ms apart (16 balls/s), each must be its own shot.
