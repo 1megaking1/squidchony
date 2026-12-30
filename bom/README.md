@@ -16,7 +16,7 @@ delete it if you use a pouch pack.
 | 1 | 2648-SC1634-ND | Raspberry Pi Pico 2 WH | controller (W = Wi-Fi, H = headers fitted) |
 | 1 | 1528-4311-ND | Adafruit 4311, 2.0" 320×240 IPS (ST7789) | screen |
 | 2 | 296-20801-ND | OPA2365AID | amplifier op-amp (1 + spare) |
-| 1 | 1528-1071-ND | Adafruit 1212 SOIC-8 adapters (6-pack) | op-amp onto perfboard |
+| 1 | 1528-1071-ND | Adafruit 1212 SOIC-8 adapters (6-pack) | op-amp onto the breadboard |
 | 6 | 2N3904FS-ND | 2N3904 | button LEDs (2), power hold (1), radar switch (1), spares (2) |
 
 **Power**
@@ -42,7 +42,7 @@ delete it if you use a pouch pack.
 | 10 | 1928-1635-ND | 22 nF film (WIMA MKS2) | C3, C8 (and the series/parallel trick) |
 | 4 | 399-14074-ND | 27 pF C0G | C6, C7 |
 | 3 | BC1025CT-ND | 1 nF C0G (Vishay K102J15C0GF5TL2) | at the Pico's ADC pin |
-| 10 | BC1084CT-ND | 100 nF | decoupling, battery sense |
+| 10 | BC1084CT-ND | 100 nF | op-amp supply, op-amp reference, battery sense (3) |
 | 10 | 399-6599-ND | 10 µF 50 V (KEMET ESK106M050AC3AA) | bias and supply decoupling |
 | 3 | S7001-ND | 3-pin socket | the radar module plugs in |
 
@@ -63,7 +63,7 @@ as three.
 
 | Qty | DigiKey # | Value | Where (how many used) |
 |---|---|---|---|
-| 10 | S10CACT-ND | 10 Ω | radar supply filter before the MCP1702 (1); four in parallel after it (4) |
+| 10 | S10CACT-ND | 10 Ω | radar supply filter before the MCP1702 (1); three in parallel after it (3) |
 | 10 | S4.7KCACT-ND | 4.7 kΩ | amplifier R4, R5, R6 (3); LED transistor bases (2) |
 | 10 | S10KCACT-ND | 10 kΩ | bias divider R2, R3 (2); ADC divider top (1); power and radar switch transistor bases (2) |
 | 10 | S15KCACT-ND | 15 kΩ | ADC divider bottom (1) |
@@ -75,7 +75,7 @@ as three.
 | 10 | S150CACT-ND | 150 Ω | button LEDs, only if they have no built-in resistor (2) |
 
 The radar supply filter after the MCP1702 was a single 2.2 Ω, which DigiKey has on backorder
-until late December 2026. Four of the 10 Ω in parallel (2.5 Ω) do the same job: anything from
+until late December 2026. Three of the 10 Ω in parallel (3.3 Ω) do the same job: anything from
 1 to 3.3 Ω works there.
 
 Backup if something sells out: 1 nF `C315C102JAG5TA-ND`; 1000 µF 16 V `493-1044-ND` (Nichicon
@@ -88,9 +88,10 @@ UVR1C102MPD).
 | CDM324 24 GHz radar module, ×2 | AliExpress (ordered) | an InnoSenT IPM-165 copy: 4.75 to 5.25 V |
 | LED momentary buttons, ×2 | AliExpress (ordered) | check what voltage their LEDs are rated for (see docs/hardware.md) |
 | 2S battery | see below | either a 2S Li-ion/LiPo pouch pack or 2 × 18650 cells |
-| 2S BMS (protection) board | AliExpress: "2S 7.4V BMS balance", e.g. HX-2S-D20 | the Li-ion/LiPo (4.2 V per cell) version, not LiFePO4. Skip it only if the pack has protection built in |
-| USB-C 2S charger board (IP2326) | AliExpress: "Type-C 2S 8.4V boost charging board IP2326" (for example the LX-LISC board) | 2S, 8.4 V, with a balance (midpoint) pad |
-| Perfboard, pin headers, wire, heat-shrink | anywhere | |
+| 2S BMS (protection) board | AliExpress: "2S 7.4V BMS balance", e.g. HX-2S-JH20 | the Li-ion/LiPo (4.2 V per cell) version, not LiFePO4. Skip it only if the pack has protection built in |
+| USB-C 2S charger board (IP2326) | AliExpress: "Type-C 2S 8.4V boost charging board IP2326" (for example the "Nextronics" Type-C 2S/3S board, 2S version) | 2S, 8.4 V, with a balance (midpoint) pad |
+| Solderable half-size breadboards, ×2 | ElectroCookie 5-pack plus a mini board (Amazon B07ZYNWJ1S) | one for the Pico side, one for the amplifier: see docs/wiring.md |
+| Hookup wire, heat-shrink | anywhere | thin solid wire for the jumpers, stranded for the rest |
 | Copper foil tape with conductive adhesive | anywhere | shielding |
 | Enclosure | 3D print or project box | see docs/hardware.md for the radar window |
 

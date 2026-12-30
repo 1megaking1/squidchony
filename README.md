@@ -17,6 +17,8 @@ hardware yet. Expect to tune things once there are real echoes to look at.
 ## Docs
 
 - [Using the chrono](docs/using.md): buttons, screen, phone, getting good readings
+- [Wiring map](docs/wiring.md): where every part and wire goes on the solderable breadboards,
+  in what order, and what to check with a meter
 - [Hardware](docs/hardware.md): amplifier, power, pins, shielding, where to put it
 - [Firmware](docs/firmware.md): building, how it works, settings, HTTP API, what to tune
 - [Parts](bom/README.md): DigiKey list (`bom/digikey-bulk-add.txt`) and the parts from elsewhere
@@ -29,7 +31,7 @@ hardware yet. Expect to tune things once there are real echoes to look at.
 | `firmware/squidchrony/dsp.*` | Signal processing: decimation filter, per-frame spectrum, shot tracking, drag and geometry fit. Plain C++, so it also runs on a PC |
 | `tests/host/` | Simulated shots run through the same code, plus settings, shot-log and power tests (`make -C tests/host`) |
 | `web/chrono-remote.html` | The phone page. Served by the chrono it shows live data; opened anywhere else it's a demo with simulated shots |
-| `tools/` | `design_fir.py` (decimation filter), `make_web_header.py` (packs the page into the firmware), `mock_chrono.py` (fake API for working on the page) |
+| `tools/` | `design_fir.py` (decimation filter), `make_web_header.py` (packs the page into the firmware), `mock_chrono.py` (fake API for working on the page), `wiring_map.py` (draws the wiring maps and checks them against the circuit and the firmware's pins) |
 | `sim/` | The original feasibility simulation and amplifier frequency-response check |
 
 ## How a shot is measured

@@ -1,12 +1,13 @@
 # Hardware
 
-Nothing here has been built yet. These are the plans the firmware is written against. Check
-each step with a multimeter as you go.
+Nothing here has been built yet. These are the plans the firmware is written against. To build
+it, follow the [wiring map](wiring.md): it shows where every part and wire goes, with the checks
+to make with a multimeter along the way.
 
 ```
              radar chamber (copper-shielded)                 digital chamber
  ┌──────────────────────────────────────────────┐  ┌──────────────────────────────────┐
- │ CDM324 ──► 2-stage OPA2365 amp ──► 10k/15k ──┼──┼─► GP26 (ADC0)   Pico 2 W         │
+ │ CDM324 ──► 2-stage OPA2365 amp ──► 10k/15k ──┼──┼─► GP27 (ADC1)   Pico 2 W         │
  │   ▲            ▲   (67 dB, 1.5–27 kHz)  + 1 nF│  │                  ├─ SPI ─► 2.0" screen
  │   └── 5 V ─────┴── MCP1702 ◄── RC filter ◄────┼──┼── switched 2S     ├─ READ / MODE buttons
  └──────────────────────────────────────────────┘  │  battery          └─ Wi-Fi ─► phone
@@ -38,8 +39,9 @@ values change, because his board was tuned for people walking:
 | C6, C7 | 270 pF | 27 pF C0G | high cutoff 1 kHz → 27 kHz |
 
 R4, R5, R6 are 4.7 kΩ. The bias divider R2/R3 is 10 kΩ/10 kΩ with C4 = 10 µF, so the output
-rests at 2.5 V. From the output (pin 7), a 10 kΩ/15 kΩ divider brings the 0–5 V swing down to
-0–3 V for the Pico, with 1 nF C0G from GP26 to ground. Use C0G or film capacitors in the
+rests at 2.5 V; 100 nF from the op-amps' reference pins (3 and 5) to ground keeps that quiet
+(C21, not on his board). From the output (pin 7), a 10 kΩ/15 kΩ divider brings the 0–5 V swing down to
+0–3 V for the Pico, with 1 nF C0G from GP27 to ground. Use C0G or film capacitors in the
 signal path: ordinary ceramics are microphonic, so the marker's vibration would show up as
 signal.
 
@@ -78,14 +80,14 @@ USB-C ─ IP2326 charger ─┐  (switches only while plugged in)
 2S pack ─ 2S BMS ─ P+ ──┴─ 1N5817 ─ Q1 ─┬─ 470µF ─ MIC2940A-5.0 ─┬─ 100µF ─ 1N5817 ─ Pico VSYS
                          soft power     │                         └─ button LEDs (2N3904)
                          switch         ├─ Q2 ─ 10Ω ─ 470µF ─ MCP1702 (1µF in/out) ─┬─ amplifier
-                                        │  radar switch                             └─ 2.5Ω ─ 1000µF ─ radar
-                                        └─ 470k ─┬─ GP27 (battery level)
+                                        │  radar switch                             └─ 3.3Ω ─ 1000µF ─ radar
+                                        └─ 470k ─┬─ GP26 (battery level)
                                                  100k ∥ 100nF to GND
 ```
 
 - The charger connects to the BMS's P+ and P− just like the chrono, so the BMS guards both.
   Use the Li-ion (4.2 V per cell) version of the BMS, and leave the charger set to 2S (8.4 V).
-- **2.5 Ω** is four 10 Ω resistors in parallel (anything from 1 to 3.3 Ω works there).
+- **3.3 Ω** is three 10 Ω resistors in parallel (anything from 1 to 3.3 Ω works there).
 - The MCP1702 rejects supply ripple poorly at 3–20 kHz, which is why the RC filters are there.
 - The second 1N5817 keeps USB from back-feeding the battery when you program the Pico.
 - The Pico 2 W's own 3.3 V converter (RT6154) would skip pulses at light load and put bursts
@@ -104,20 +106,20 @@ USB-C ─ IP2326 charger ─┐  (switches only while plugged in)
               gate ●───────┘
                    │
                    ├───────── Q3 collector   (2N3904: emitter to GND,
-                   │                          base 10k to GP12 and 100k to GND)
+                   │                          base 10k to GP15 and 100k to GND)
                    ▼ D1 1N4148
                    │
-  GP14 ──►|────────●───── MODE button ───── GND
+  GP13 ──►|────────●───── MODE button ───── GND
        D2 1N4148
 ```
 
 - Pressing MODE pulls Q1's gate down through D1, which switches everything on. The Pico
-  starts, sets GP12 high so that Q3 holds the gate down, and checks that MODE is still held a
+  starts, sets GP15 high so that Q3 holds the gate down, and checks that MODE is still held a
   moment later, so a knock in a bag switches it straight back off. Hold MODE until the
   readings appear (about a second).
-- The Pico still reads MODE on GP14, through D2: about 0.5 V while pressed, which reads as
-  low. D2 also keeps the gate's battery voltage away from GP14 while the Pico is unpowered.
-- To switch off, the Pico saves, sets GP12 low and the 100k turns Q1 off. If MODE is still
+- The Pico still reads MODE on GP13, through D2: about 0.5 V while pressed, which reads as
+  low. D2 also keeps the gate's battery voltage away from GP13 while the Pico is unpowered.
+- To switch off, the Pico saves, sets GP15 low and the 100k turns Q1 off. If MODE is still
   held, D1 keeps the power on until it's let go.
 - Off, the only drain is the BMS and charger boards, about 10–20 µA, so a charged pack lasts
   months (its own self-discharge is the limit). Check that the charger board has no LED lit
@@ -136,7 +138,7 @@ USB-C ─ IP2326 charger ─┐  (switches only while plugged in)
                    ●───────┘
                    │
                    └───────── Q4 collector   (2N3904: emitter to GND,
-                                              base 10k to GP9 and 100k to GND)
+                                              base 10k to GP16; 100k from GP16 to GND)
 ```
 
 - The radar and amplifier draw about 45 mA, a third of the total. The firmware switches them
@@ -191,24 +193,28 @@ charger may never see the current fall and its "full" light may not come on.)
   after a short circuit (a big capacitor charging at switch-on can look like one) and only
   come back once the charger is plugged in.
 - If it starts but goes off as soon as you let go of MODE, Q3 isn't holding the gate: check
-  the 10k from GP12 to its base and the transistor's pinout.
+  the 10k from GP15 to its base and the transistor's pinout.
 
 ## Pico pins
 
+These match the [wiring map](wiring.md), which shows every part and wire on the solderable
+breadboards. The screen's fast signals run down one side of the Pico and the two analog inputs
+sit on the other.
+
 | Pin | Use |
 |---|---|
-| GP26 (ADC0) | radar signal from the 10k/15k divider, 1 nF to GND |
-| GP27 (ADC1) | battery, from the 470k/100k divider, 100 nF to GND |
-| GP18 / GP19 / GP16 | SPI0 SCK / MOSI / MISO to the screen (MISO only for its microSD) |
-| GP17 | screen chip select (TCS) |
-| GP20 / GP21 | screen DC / RST |
-| GP22 | screen backlight (Lite): on/off only |
-| GP13 | screen's microSD chip select (unused for now, held high) |
-| GP15 | READ button to GND (internal pull-up) |
-| GP14 | MODE button, through D2 (internal pull-up) |
-| GP11 / GP10 | READ / MODE LEDs, through 4.7 kΩ to each 2N3904 base |
-| GP12 | soft power switch: high holds the chrono on (10 kΩ to Q3's base) |
-| GP9 | radar switch: high powers the radar and amplifier (10 kΩ to Q4's base) |
+| GP0 / GP2 / GP3 | SPI0 MISO / SCK / MOSI to the screen (MISO only for its microSD) |
+| GP1 | screen chip select (TCS) |
+| GP4 / GP5 | screen DC / RST |
+| GP6 | screen backlight (Lite): on/off only |
+| GP7 | screen's microSD chip select (unused for now, held high) |
+| GP12 | READ button to GND (internal pull-up) |
+| GP13 | MODE button, through D2 (internal pull-up) |
+| GP17 / GP14 | READ / MODE LEDs, through 4.7 kΩ to each 2N3904 base |
+| GP15 | soft power switch: high holds the chrono on (10 kΩ to Q3's base) |
+| GP16 | radar switch: high powers the radar and amplifier (10 kΩ to Q4's base) |
+| GP26 (ADC0) | battery, from the 470k/100k divider, 100 nF to GND |
+| GP27 (ADC1) | radar signal from the 10k/15k divider, 1 nF to GND |
 | 3V3(OUT) | screen VIN (keep the total under 300 mA) |
 
 Avoid GP23, GP24, GP25 and GP29: the Pico 2 W uses them for the wireless chip.
@@ -220,7 +226,7 @@ the 5 V rail and the collector. Check what your buttons' LEDs are rated for. One
 ever switches them fully on or off, never dims them, and doesn't change them while a shot is
 being measured. The LED needs its own two pins, separate from the switch's (most LED buttons
 have C, NO and NC for the switch plus + and − for the LED). Wire MODE's switch between GND and
-the two diodes, and READ's between GND and GP15.
+the two diodes, and READ's between GND and GP12.
 
 ## Shielding and enclosure
 

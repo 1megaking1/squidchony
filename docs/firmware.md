@@ -35,7 +35,7 @@ With arduino-cli: `arduino-cli compile --fqbn rp2040:rp2040:rpipico2w firmware/s
 
 ### Sampling
 
-The ADC alternates between the radar (GP26) and the battery (GP27) at 400 kS/s, 200 kS/s
+The ADC alternates between the radar (GP27) and the battery (GP26) at 400 kS/s, 200 kS/s
 each. One DMA channel copies samples into a 16 KB ring. It uses the RP2350's self-retrigger
 mode, and the ring wrap is done in hardware, so the DMA can never run past its buffer. Every
 1024 samples it interrupts core 1. The interrupt filters the radar samples with a 64-tap
@@ -82,10 +82,10 @@ Meanwhile the history keeps filling, and the frame loop catches up afterwards.
 ### Power
 
 There's no power switch (docs/hardware.md). MODE switches the soft power switch on through a
-diode; the firmware then holds it on with GP12 and lets go of it to switch off. `PowerPolicy`
+diode; the firmware then holds it on with GP15 and lets go of it to switch off. `PowerPolicy`
 (`power.cpp`) makes the decisions and `squidchrony.ino` drives the pins:
 
-- **Switching on.** If MODE is down at power-up, GP12 goes high at once and the splash says
+- **Switching on.** If MODE is down at power-up, GP15 goes high at once and the splash says
   "Keep holding MODE". `setup()` waits until MODE has stayed down another 0.4 s before
   starting Wi-Fi; let go sooner and it switches off again without writing anything. Booted
   any other way (USB), it waits a second before switching the battery in and touching flash.
@@ -94,9 +94,9 @@ diode; the firmware then holds it on with GP12 and lets go of it to switch off. 
 - **Switching off:** MODE held 3 s, `c=off` from the phone, `auto_off_min` without use (a
   15 s countdown first), the battery below 6.4 V for 10 s, or MODE never let go after
   switching on (stuck, 10 s). It stops measuring, saves settings and the log, stops Wi-Fi and
-  drops GP12. If the Pico is still running a moment later, MODE is still held or it's on USB
+  drops GP15. If the Pico is still running a moment later, MODE is still held or it's on USB
   power, and the screen says which.
-- **The radar** (GP9) is on while measuring is wanted (READ held, Auto read, the phone's
+- **The radar** (GP16) is on while measuring is wanted (READ held, Auto read, the phone's
   Measure) and for `radar_hold_s` after. Measuring starts 0.5 s after it powers up; the
   background is then relearned, since the noise it learned before belongs to a radar that was
   off. While it's off the frame loop idles.

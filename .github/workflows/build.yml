@@ -14,6 +14,8 @@ jobs:
         run: make -C tests/host
       - name: Phone page is packed into the firmware
         run: python3 tools/make_web_header.py --check
+      - name: Wiring map matches the circuit and the firmware's pins
+        run: python3 tools/wiring_map.py --check
 
   firmware:
     name: Compile firmware (Pico 2 W)
