@@ -1533,9 +1533,9 @@ a.btn { display: inline-flex; align-items: center; justify-content: center; text
     else toast(v ? `On the chrono, it switches itself off after ${v} unused minutes.` : 'On the chrono, it stays on until you switch it off.');
   });
   $('powerOff').addEventListener('click', () => {
-    toast('Switch the chrono off? Your shots get saved first.', () => {
-      liveCmd({ c: 'off' }, 'Switching off. Hold MODE about a second to switch it back on.');
-    }, 'Switch off');
+    toast('Turn the chrono off? Your shots get saved first.', () => {
+      liveCmd({ c: 'off' }, 'Turning off. Hold MODE about a second to turn it back on.');
+    }, 'Turn off');
   });
   $('autoRead').addEventListener('change', (e) => {
     if (live.on) sendSetting('auto', e.target.checked ? 1 : 0);
