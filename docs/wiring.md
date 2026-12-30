@@ -34,7 +34,7 @@ wire before it can hurt the Pico or the radar.
 - **The left rails are not joined to the right rails** on this board. Jumpers do that where
   it's wanted.
 - Every part is drawn at its real size and shape, seen from above, turned the way it goes in.
-  Look for the flat side or printed face of a transistor, the band on a diode, the stripe
+  Look for the flat side of a small transistor, the band on a diode, the stripe
   (minus) on a big capacitor and the dot on the amplifier chip.
 - Q1, Q2 and U2 are drawn lying flat with their metal side up, and C11, C12, C15 and C18 lying
   on their sides. Bend their legs to fit.
@@ -399,6 +399,8 @@ the wrong way round would damage it.
   Radar + and Radar GND on the radar's side, Signal and Signal GND on the other.
 - **The screen** goes on the back, behind the Pico and right above the barrel. The buttons and the
   battery sit above the boards.
+- **USB:** the Pico's socket faces the bottom end of the case. Leave an opening there and you can
+  update the firmware without taking anything apart.
 - **Wi-Fi:** the plate is also right behind the Pico's antenna. Try the phone's range before you
   close the case. If it's short, cut a notch in the plate behind the antenna (rows 9 to 14 of the
   radar board).

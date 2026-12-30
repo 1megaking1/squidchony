@@ -1601,7 +1601,7 @@
 <text x="2142.0" y="2692.2" font-size="20" fill="#4a4f68" text-anchor="start" font-weight="500">hole R−29  →  BMS board, P−</text>
 <text x="450.0" y="3129.1" font-size="26" fill="#15172b" text-anchor="start" font-weight="800">Q1 and U2 lie flat, past the left edge, metal side up.</text>
 <text x="450.0" y="3157.7" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">Q1's metal carries the battery. Cover both with tape.</text>
-<text x="450.0" y="3197.1" font-size="26" fill="#15172b" text-anchor="start" font-weight="800">C11 and C12 lie on their side.</text>
+<text x="450.0" y="3197.1" font-size="26" fill="#15172b" text-anchor="start" font-weight="800">C11 and C12 lie on their sides.</text>
 <text x="450.0" y="3225.7" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">Bend the legs before you solder. A dab of hot glue underneath stops them rattling.</text>
 <text x="450.0" y="3265.1" font-size="26" fill="#15172b" text-anchor="start" font-weight="800">R13, D2 and D3 stand on one end,</text>
 <text x="450.0" y="3293.7" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">with the other leg bent over. On D2 and D3 the band is at the top.</text>
