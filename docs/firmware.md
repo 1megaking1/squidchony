@@ -30,7 +30,10 @@ With arduino-cli: `arduino-cli compile --fqbn rp2040:rp2040:rpipico2w firmware/s
 | `power.*` | core 0 | when the radar is powered and when the chrono switches itself off (host-tested) |
 | `settings.*`, `shotlog.*` | core 0 | settings, strings of shots, statistics, journal (host-tested) |
 | `storage.*` | core 0 | LittleFS files |
-| `display.*`, `controls.*` | core 0 | ST7789 screen, buttons and LEDs |
+| `screens.*`, `gfx.*` | core 0 | what the screen shows, and painting any part of it (host-tested) |
+| `pet.*` | core 0 | the squid: its moods and growing up (host-tested) |
+| `art.*` | core 0 | the squid's pictures, splats, icons, letters and ink colors; made by `tools/make_art.py` |
+| `display.*`, `controls.*` | core 0 | ST7789 screen driver, buttons and LEDs |
 | `web.*`, `web_page.h` | core 0 | Wi-Fi access point, HTTP API, the packed phone page |
 
 ### Sampling
@@ -103,12 +106,24 @@ diode; the firmware then holds it on with GP15 and lets go of it to switch off. 
 - **Use**, for the idle timer: shots, button presses and phone requests. Holding READ by itself
   doesn't count, so a button stuck down in a bag can't keep the chrono on.
 
+### Drawing the screen
+
+Forty times a second the sketch fills in a `Model` (the last shot, the statistics, the squid's
+`Look`, a message). `layout()` turns it into a `View`: exactly what should be on the screen, as
+text and picture numbers. `changes()` compares that with what is on the screen now and lists the
+boxes that differ, and `paint()` draws any box of a `View` into a buffer. Painting always goes
+through the whole scene, cut to the box, so a partial redraw can't look different from a full one.
+A squid frame is a 34 × 36 grid of color numbers, so every ink works with the same pictures.
+
 ### Keeping it quiet
 
 - The Pico's 3.3 V converter is held in PWM mode (no pulse skipping in the audio band).
 - The screen is redrawn, LEDs switched, the backlight changed and flash written only while
-  no track is in progress. The screen draws one section per loop pass so it can stop between
-  sections.
+  no track is in progress. Each loop pass sends at most 6,400 pixels (about 2.6 ms) so the
+  screen can stop in between.
+- During a burst only the speed is redrawn; the statistics and the squid follow a quarter of a
+  second after the last shot. While measuring, the squid sits still apart from one face per
+  shot and a blink every six seconds.
 - LEDs and the backlight are only fully on or off.
 - The Wi-Fi client count is read once a second (asking the radio chip is a bus transaction).
 
@@ -126,6 +141,9 @@ Stored as `key=value` lines in `/settings.txt`. Set any of them over the API
 | `ahead_mm` | −100–200 | 20 | barrel: muzzle in front of the antenna |
 | `reading` | `muzzle`, `chrono` | muzzle | what the big number shows |
 | `units` | `fps`, `ms` | fps | |
+| `ink` | `bubblegum`, `fizz`, `grape`, `razz`, `melon`, `surprise` | bubblegum | colors of the screen and the phone page; `surprise` changes with every string |
+| `pet_name` | 1–12 plain characters, no `"` or `\` | Chrony | the squid's name |
+| `fed` | 0–999999999 | 0 | shots the squid has heard; it grows on them, and 0 is a new egg |
 | `sens` | `low`, `normal`, `high` | normal | frame threshold 18 / 15 / 12 dB, minimum track 8 / 6 / 5 frames |
 | `auto` | 0/1 | 0 | measure all the time, no need to hold READ |
 | `wifi` | 0/1 | 1 | |
@@ -145,6 +163,7 @@ at 192.168.4.1, also announced as `chrono.local`. Commands accept GET or POST.
 | Request | Returns |
 |---|---|
 | `GET /` | the phone page (gzipped) |
+| `GET /apple-touch-icon.png` | the squid icon for the phone's home screen |
 | `GET /api/state` | `rev`/`srev` (change counters), arming, `radar` (`off`, `warming`, `on`), `off_in_s` (idle countdown), battery, Wi-Fi clients, DSP counters (`noise_db`, `lost`, `gaps`, ...), current string summary, all settings. Each request counts as use. |
 | `GET /api/data[?cur=1]` | strings, newest first, each with `shots: [[muzzle_fps, chrono_fps, snr_db, flags, t_ms, sigma_fps, unix_s], ...]` |
 | `GET /api/cmd?c=new` | new string |
@@ -154,6 +173,7 @@ at 192.168.4.1, also announced as `chrono.local`. Commands accept GET or POST.
 | `c=arm&v=1` | measure for the next 60 s (the page renews it); `v=0` stops |
 | `c=time&v=<Unix ms>` | set the clock (the page does this on connect) |
 | `c=cal&v=<m/s>` | scale `cal` so the current string's average reads this |
+| `c=pet` | tickle the squid |
 | `c=off` | save and switch off |
 | `GET /api/set?key=value&...` | change settings; reports keys it refused |
 | `GET /api/export.csv` | every string as CSV |
@@ -171,7 +191,7 @@ shots in 64 strings; the oldest strings make room.
 
 ## Working on it without hardware
 
-- `make -C tests/host` runs the simulation tests and the settings/shot-log tests.
+- `make -C tests/host` runs the simulation, settings, shot-log, power, screen and squid tests.
   `./tests/host/test_dsp dump <setup> <snr> [trial]` prints every frame of one simulated
   shot and each stage of its fit.
 - `./tests/host/replay shot.wav [setting=value ...]` runs a recorded shot (the phone's
@@ -181,7 +201,14 @@ shots in 64 strings; the oldest strings make room.
   simulated shot in the same format.
 - `python3 tools/mock_chrono.py` serves the phone page with a fake API at
   `http://localhost:8000/?live=1`.
+- `make -C tests/host preview`, then `./tests/host/preview some-folder`, draws the chrono's screen
+  in 13 situations with the firmware's own code (`.ppm` pictures).
 - After editing `web/chrono-remote.html`, run `python3 tools/make_web_header.py` (CI checks).
+  The page has to carry everything it needs, since the chrono has no internet.
+- The squid, splats, icons and inks are drawn by `tools/make_art.py` (needs Pillow and numpy),
+  which rewrites `art.h`, `art.cpp` and the art inside the phone page. Run
+  `tools/make_web_header.py` after it. The poses are in `tools/art/squid.py`, the growth stages
+  and ink colors at the top of `make_art.py`.
 - After changing the decimation filter in `tools/design_fir.py`, rerun it (needs numpy).
 
 ## What to tune with real data

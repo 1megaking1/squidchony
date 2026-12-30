@@ -2,10 +2,13 @@
 
 ![build](https://github.com/1megaking1/squidchony/actions/workflows/build.yml/badge.svg)
 
-A DIY radar chronograph for paintball and half-length foam darts (about 100 to 350 fps).
+![The phone page and four of the chrono's screens: neon paint splats, big numbers and a pixel squid](docs/images/squidchrony.png)
+
+A DIY radar chronograph for paintball and half-length foam darts (about 100 to 350 fps), in
+neon paint, with a pixel squid living inside that grows up on your shots.
 A 24 GHz CDM324 Doppler radar module feeds a two-stage op-amp amplifier into a
 Raspberry Pi Pico 2 W. The Pico works out each shot's speed, shows it on a 2.0" screen with
-the string's average, SD, extreme spread, low, high and rate of fire, and serves a phone page
+the string's average, SD, spread, slowest, fastest and rate of fire, and serves a phone page
 over its own Wi-Fi network, so it works in the woods with no internet or cell signal. There
 is no power switch: holding MODE switches it on, it switches itself off when unused, and
 off it draws so little that a charged battery lasts months in a gear bag.
@@ -16,7 +19,7 @@ hardware yet. Expect to tune things once there are real echoes to look at.
 
 ## Docs
 
-- [Using the chrono](docs/using.md): buttons, screen, phone, getting good readings
+- [Using the chrono](docs/using.md): buttons, screen, the squid, phone, getting good readings
 - [Wiring map](docs/wiring.md): where every part and wire goes on the solderable breadboards,
   in what order, and what to check with a meter
 - [Hardware](docs/hardware.md): amplifier, power, pins, shielding, where to put it
@@ -29,9 +32,10 @@ hardware yet. Expect to tune things once there are real echoes to look at.
 | --- | --- |
 | `firmware/squidchrony/` | Arduino sketch for the Pico 2 W (earlephilhower arduino-pico core) |
 | `firmware/squidchrony/dsp.*` | Signal processing: decimation filter, per-frame spectrum, shot tracking, drag and geometry fit. Plain C++, so it also runs on a PC |
-| `tests/host/` | Simulated shots run through the same code, plus settings, shot-log and power tests (`make -C tests/host`) |
+| `firmware/squidchrony/screens.*`, `pet.*` | What the screen shows and what the squid does. Plain C++ too, so the screen can be drawn and tested on a PC |
+| `tests/host/` | Simulated shots run through the same code, plus settings, shot-log, power, screen and squid tests (`make -C tests/host`) |
 | `web/chrono-remote.html` | The phone page. Served by the chrono it shows live data; opened anywhere else it's a demo with simulated shots |
-| `tools/` | `design_fir.py` (decimation filter), `make_web_header.py` (packs the page into the firmware), `mock_chrono.py` (fake API for working on the page), `wiring_map.py` (draws the wiring maps and checks them against the circuit and the firmware's pins) |
+| `tools/` | `make_art.py` (draws the squid, splats, icons and letters for the screen and the page), `make_web_header.py` (packs the page into the firmware), `mock_chrono.py` (fake API for working on the page), `design_fir.py` (decimation filter), `wiring_map.py` (draws the wiring maps and checks them against the circuit and the firmware's pins) |
 | `sim/` | The original feasibility simulation and amplifier frequency-response check |
 
 ## How a shot is measured
@@ -64,8 +68,16 @@ hardware is built.
   trials; `./tests/host/test_dsp dump 0 25` prints the frames and fit stages of one shot.
 - Phone page without hardware: `python3 tools/mock_chrono.py`, then open
   `http://localhost:8000/?live=1`.
+- Pictures of the screen without hardware: `make -C tests/host preview`, then
+  `./tests/host/preview some-folder`.
 
 ## Credits
 
 The amplifier is based on limpkin's [cdm324_backpack](https://github.com/limpkin/cdm324_backpack)
 (CERN OHL v1.2), with the gain and filter values changed for projectile speeds.
+
+The splashy look is inspired by Splatoon. All the art, names and code here are original, drawn by
+`tools/make_art.py`; nothing comes from the games. The fonts are
+[Titan One](https://fonts.google.com/specimen/Titan+One) and
+[Fredoka](https://fonts.google.com/specimen/Fredoka) (SIL Open Font License; fonts and licenses
+are in `tools/art/fonts/`).

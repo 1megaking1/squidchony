@@ -1,8 +1,10 @@
 // Draws the chrono's screen on a PC, with the firmware's own code: one picture per situation.
 //   ./preview DIR     writes DIR/<name>.ppm (320x240)
+#include <math.h>
 #include <stdio.h>
 #include <string.h>
 
+#include <algorithm>
 #include <functional>
 #include <string>
 #include <vector>
@@ -45,19 +47,25 @@ int main(int argc, char** argv) {
   Model m;
   m.batt_pct = 82;
   m.wifi = 1;
-  auto shot = [&](Model& a, int n, float v, float avg, float sd) {
+  // Speeds in the order they were shot; the statistics are worked out from them.
+  std::vector<float> burst = {283.6f, 286.1f, 284.4f, 285.9f, 283.1f, 287.2f, 284.8f, 286.6f, 283.9f, 285.2f, 282.3f, 287.4f};
+  auto shots = [](Model& a, const std::vector<float>& v, float scale = 1) {
+    double sum = 0, sq = 0;
+    for (float x : v) sum += x * scale;
+    const double avg = sum / v.size();
+    for (float x : v) sq += (x * scale - avg) * (x * scale - avg);
     a.have_shot = true;
-    a.shot_no = a.n = n;
-    a.value = v;
-    a.avg = avg;
-    a.sd = sd;
-    a.es = sd * 3.1f;
-    a.lo = avg - sd * 1.7f;
-    a.hi = avg + sd * 1.4f;
-    a.rof = 6.4f;
+    a.shot_no = a.n = (int)v.size();
+    a.value = v.back() * scale;
+    a.avg = (float)avg;
+    a.sd = v.size() > 1 ? (float)sqrt(sq / (v.size() - 1)) : 0;
+    a.lo = *std::min_element(v.begin(), v.end()) * scale;
+    a.hi = *std::max_element(v.begin(), v.end()) * scale;
+    a.es = a.hi - a.lo;
+    a.rof = v.size() > 2 ? 6.4f : 0;
     a.snr_db = 28;
-    a.has_vs_avg = n > 1;
-    a.vs_avg = v - avg;
+    a.has_vs_avg = v.size() > 1;
+    a.vs_avg = a.value - a.avg;
   };
   auto out = [&](const char* name, const Model& a) {
     View v;
@@ -74,31 +82,32 @@ int main(int argc, char** argv) {
   }
   {
     Model a = m;
-    shot(a, 1, 283.6f, 283.6f, 0);
+    shots(a, {283.6f});
     a.armed = true;
     a.pet = moodAt(30, 60, [](pet::Pet& p, pet::Input& in) { in.measuring = true; p.update(in); p.shot(in.now_ms, pet::Heard::Good); });
     out("03-first", a);
-    shot(a, 12, 287.4f, 284.9f, 1.62f);
+    shots(a, burst);
     a.wifi = 2;
     a.pet = moodAt(30, 100, [](pet::Pet&, pet::Input& in) { in.measuring = true; });
     out("04-string", a);
     a.armed = false;
     a.ink = 1;
     a.pet = moodAt(120, 100, [](pet::Pet& p, pet::Input& in) { in.measuring = true; p.update(in); p.shot(in.now_ms, pet::Heard::Good); in.measuring = false; });
-    shot(a, 13, 285.1f, 284.9f, 1.56f);
+    burst.push_back(285.1f);
+    shots(a, burst);
     out("05-dance", a);
     a.ink = 2;
-    a.pet = moodAt(600, 100, [](pet::Pet&, pet::Input&) {});
-    shot(a, 14, 291.3f, 285.4f, 4.2f);
-    a.message = "New string: String 4";
+    a.pet = moodAt(499, 1800, [](pet::Pet&, pet::Input& in) { in.fed = 500; });
+    burst.push_back(284.3f);
+    shots(a, burst);
+    a.message = "Bow to Chrony, Squid Royalty!";
     out("06-bubble", a);
     a.message = nullptr;
     a.ink = 3;
     a.weak = true;
-    a.snr_db = 9;
     a.dart = true;
     a.pet = moodAt(40, 100, [](pet::Pet& p, pet::Input& in) { p.shot(in.now_ms, pet::Heard::Weak); });
-    shot(a, 15, 104.7f, 131.0f, 9.0f);
+    shots(a, {131.6f, 128.9f, 133.2f, 130.4f, 132.0f, 104.7f});
     a.snr_db = 9;
     out("07-weak", a);
     a.weak = false;
@@ -107,13 +116,14 @@ int main(int argc, char** argv) {
     a.units = "m/s";
     a.decimals = 2;
     a.pet = moodAt(40, 200, [](pet::Pet&, pet::Input& in) { in.idle_ms = 60000; });
-    shot(a, 16, 87.52f, 86.91f, 0.41f);
+    shots(a, burst, 0.3048f);
     a.auto_read = true;
     out("08-sleepy", a);
   }
   {
     Model a = m;
-    shot(a, 12, 287.4f, 284.9f, 1.62f);
+    burst.resize(12);
+    shots(a, burst);
     a.menu = true;
     a.menu_index = 9;
     a.menu_count = 12;
@@ -130,7 +140,7 @@ int main(int argc, char** argv) {
     a.batt_low = false;
     a.batt_pct = 64;
     a.message = "Chrony hatched!";
-    a.ink = 0;
+    shots(a, {283.6f});
     a.pet = moodAt(0, 1800, [](pet::Pet&, pet::Input& in) { in.fed = 1; });
     out("11-hatch", a);
   }

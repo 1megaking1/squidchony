@@ -660,7 +660,7 @@ a.btn { display: inline-flex; align-items: center; justify-content: center; text
 
   // What the squid is up to: the same moods as firmware/squidchrony/pet.cpp.
   const still = matchMedia('(prefers-reduced-motion: reduce)');
-  const pet = { mood: 'hello', stage: 0, since: performance.now(), until: performance.now() + 3000, heard: 0, measuring: false, wasMeasuring: false, grown: false, used: performance.now(), offline: false, low: false, key: '' };
+  const pet = { mood: 'hello', stage: 0, since: performance.now(), until: performance.now() + 3000, heard: 0, danceNext: false, measuring: false, wasMeasuring: false, grown: false, used: performance.now(), offline: false, low: false, key: '' };
 
   function stageFor(fed) {
     let s = 0;
@@ -697,7 +697,7 @@ a.btn { display: inline-flex; align-items: center; justify-content: center; text
     if (stageFor(state.fed) < pet.stage) { pet.stage = stageFor(state.fed); pet.key = ''; }
     const stopped = pet.wasMeasuring && !pet.measuring;
     pet.wasMeasuring = pet.measuring;
-    if (stopped && pet.heard) { pet.heard = 0; feel('dance', 2400); }
+    if (stopped && pet.heard) pet.danceNext = true;  // once it has finished cheering
     if (pet.mood === 'grow') {
       if (!pet.grown && now - pet.since >= 1300) {
         pet.grown = true;
@@ -713,6 +713,10 @@ a.btn { display: inline-flex; align-items: center; justify-content: center; text
     }
     const brief = ['hello', 'cheer', 'dizzy', 'confused', 'dance', 'tickled'].includes(pet.mood);
     if (brief && now < pet.until) return;
+    if (pet.danceNext) {
+      pet.danceNext = false;
+      if (!pet.measuring) { pet.heard = 0; feel('dance', 2400); return; }
+    }
     const next = pet.offline ? 'sleepy' : pet.measuring ? 'listen' : pet.low ? 'tired' : now - pet.used > 45000 ? 'sleepy' : 'idle';
     if (next !== pet.mood) feel(next);
   }
@@ -771,7 +775,7 @@ a.btn { display: inline-flex; align-items: center; justify-content: center; text
       const known = s <= pet.stage;
       c.setAttribute('aria-label', known ? ART.names[s] : 'Still a secret');
       drawSquid(c.getContext('2d'), s, 'IDLE_A', 0, 0, 1, known ? pack.pal : quiet);
-      li.append(c, el('span', '', known ? ART.names[s] : `${start} shots`));
+      li.append(c, el('span', '', known ? ART.names[s].replace('shooter', '\u00adshooter') : `${start} shots`));
       box.append(li);
     });
     renderGrowth();

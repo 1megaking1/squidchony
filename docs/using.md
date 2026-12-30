@@ -2,8 +2,8 @@
 
 ## Quick start
 
-1. Hold MODE for about a second, until the readings appear, to switch it on. The screen shows
-   the Wi-Fi name (`CHRONO-xxxx`) for a few seconds.
+1. Hold MODE for about a second, until the readings appear, to switch it on. The squid tells
+   you the Wi-Fi name (`CHRONO-xxxx`) for a few seconds.
 2. Set it up downrange (3–6 ft in front of the muzzle, aimed back at it, the shot passing a
    few inches over it) or strap it beside the barrel. Pick the same mounting in the menu or on
    the phone, and enter the distance.
@@ -15,6 +15,7 @@
 | Button | Press | Does |
 |---|---|---|
 | READ | hold | measure while held (the READ LED is on; it blinks off once per shot) |
+| READ | click | tickle the squid |
 | MODE | hold about 1 s, while off | switch on |
 | MODE | click | start a new string |
 | MODE | hold about 1 s and let go | open the menu |
@@ -25,23 +26,53 @@ While you hold MODE, the screen says what letting go will do.
 
 **Menu:** MODE moves to the next item, READ changes it, holding MODE closes the menu (it also
 closes after 30 s). Items: projectile, report (muzzle or at the chrono), units, sensitivity,
-mounting, distance (downrange only), auto read, auto off, Wi-Fi, delete last shot.
+mounting, distance (downrange only), auto read, auto off, Wi-Fi, delete last shot, ink, and the
+squid itself (how many shots until it grows).
 
 **MODE LED:** on when a phone is connected, blinking while Wi-Fi waits for one, off with Wi-Fi off.
 
 ## The screen
 
-- Top line: what the big number is (MUZZLE or AT CHRONO), the projectile (`+A` = auto read),
-  `Wi` when a phone is connected (lowercase while waiting), and the battery. A green line
-  under it means it's measuring.
-- The big number is the last shot.
-- Below it: the shot number in this string, how far the echo stood above the noise (dB), and
-  how far the shot was from the average. WEAK in yellow means the echo was weak or the track
-  didn't fit well; treat that reading with suspicion.
-- The tiles: average (with the shot count), SD, extreme spread, low, high, and rate of fire
-  for the latest burst (3+ shots under 0.6 s apart).
-- Messages replace the shot line for a few seconds: "New string", "No reading: weak echo",
-  "Echo clipped: move back", "Battery low", "Radar warming up", "Off in 15 s: tap a button".
+![Six screens: ready, listening, a string of shots, a weak echo, the menu, low battery](images/screen.png)
+
+- **Top strip:** what the big number is (MUZZLE or AT CHRONO), a paintball or a dart, a clock when
+  Auto read is on, the Wi-Fi sign (dim until a phone connects), and the battery. The dripping
+  paint turns neon while it's measuring.
+- **The big number** is the last shot.
+- **Below it:** the shot's number in this string, how far it was from the average, and how far the
+  echo stood above the noise (dB). "weak" in yellow means the echo was weak or the track didn't
+  fit well; treat that reading with suspicion.
+- **Hearts** show how consistent the string is, from the third shot on. Five hearts means the SD
+  is at most 0.7% of the average (2 fps at 285), four at most 1.2% (3.4 fps), three 2% (5.7 fps),
+  two 3.5% (10 fps), and one is anything wilder.
+- **The tiles:** average, SD, spread (fastest minus slowest), slowest, fastest, and shots per
+  second in the latest burst (3+ shots under 0.6 s apart).
+- **Messages** come up in the squid's speech bubble: "New string", "No reading: weak echo", "Echo
+  clipped: move back", "Battery low: charge soon", "Radar warming up", "Off in 15 s: tap a button".
+
+## The squid
+
+Chrony lives in the chrono and grows up on the shots it hears. It never gets hungry and can't
+die, so there's nothing to look after.
+
+| Shots heard | It is |
+|---|---|
+| 0 | an egg |
+| 1 | a Hatchling |
+| 25 | a Squirt |
+| 100 | a Sharpshooter |
+| 500 | Squid Royalty |
+
+It listens while you hold READ, cheers at a good reading, looks puzzled at a weak one, and gets
+dizzy when a shot is far off the rest of its string. Let go of READ and it dances. It naps
+when nothing has happened for 45 seconds, looks tired when the battery is low, and likes being
+tickled (click READ, or tap it on the phone). It sits still while measuring, because redrawing the
+screen is electrical noise the radar can do without.
+
+**Ink** sets the colors of the screen and the phone page: Bubblegum, Orange Fizz, Grape Soda, Blue
+Razz or Melon, or "Surprise me" for new ink with every string. Pick it in the menu or on the
+phone. The phone page also has the squid's name (up to 12 plain letters) and "Start over with a
+new egg".
 
 ## Switching on and off
 
@@ -68,8 +99,12 @@ the minute; 0 keeps the radar on whenever the chrono is on.
 
 Join `CHRONO-xxxx` in Settings > Wi-Fi (it says "No Internet Connection"; that's expected),
 then open Safari to `192.168.4.1` or `chrono.local`. Add it to the Home Screen once and it opens
-like an app. The page shows the same numbers plus a chart, the shot log, earlier strings, and
-the settings. On the phone you can:
+from its own squid icon. The page shows the same numbers and the same squid, plus a chart, the
+shot log, earlier strings, and the settings. It follows the phone's light or dark mode.
+
+![The phone page: the squid with the last shot on its belly, the chart, and the squid's own card](images/phone.png)
+
+On the phone you can:
 
 - **Measure** without touching the chrono (it measures until you tap again, or for a minute
   after the phone goes away).
