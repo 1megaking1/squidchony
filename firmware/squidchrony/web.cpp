@@ -11,6 +11,7 @@
 #include <time.h>
 
 #include "app.h"
+#include "art.h"
 #include "config.h"
 #include "web_page.h"
 
@@ -93,6 +94,12 @@ void handleRoot() {
   server.sendHeader("Content-Encoding", "gzip");
   server.sendHeader("Cache-Control", "no-cache");
   server.send_P(200, "text/html", (PGM_P)WEB_PAGE_GZ, WEB_PAGE_GZ_LEN);
+}
+
+// Phones ask for this by themselves when the page is added to the home screen.
+void handleIcon() {
+  server.sendHeader("Cache-Control", "max-age=86400");
+  server.send_P(200, "image/png", (PGM_P)art::HOME_ICON_PNG, art::HOME_ICON_PNG_LEN);
 }
 
 void handleState() {
@@ -331,6 +338,9 @@ void begin() {
   WiFi.softAP(app::ssid(), pass);
   if (!routes_added) {
     server.on("/", HTTP_GET, handleRoot);
+    server.on("/apple-touch-icon.png", HTTP_GET, handleIcon);
+    server.on("/apple-touch-icon-precomposed.png", HTTP_GET, handleIcon);
+    server.on("/favicon.ico", HTTP_GET, handleIcon);
     server.on("/api/state", HTTP_GET, handleState);
     server.on("/api/data", HTTP_GET, handleData);
     server.on("/api/cmd", HTTP_ANY, handleCmd);

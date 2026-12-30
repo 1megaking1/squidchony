@@ -5,8 +5,6 @@ namespace {
 
 using namespace art;
 
-constexpr uint32_t STARTS[STAGE_N] = {0, 1, 25, 100, 500};
-const char* const NAMES[STAGE_N] = {"Egg", "Hatchling", "Squirt", "Sharpshooter", "Squid Royalty"};
 constexpr uint32_t NAP_AFTER_MS = 45000;
 constexpr uint32_t GROW_MS = 3200, GROW_SWAP_MS = 1300;
 
@@ -18,16 +16,23 @@ Fx fx(IconId icon, int scale, int x, int y) {
   f.y = (int16_t)y;
   return f;
 }
+// The egg and the hatchling are short, so things float lower beside them.
+Look lowered(Look k) {
+  for (Fx& f : k.fx) {
+    if (k.stage <= HATCHLING && f.icon != ICON_N && f.y < 40) f.y += 24;
+  }
+  return k;
+}
 
 }  // namespace
 
 Stage stageFor(uint32_t fed) {
   int s = 0;
-  while (s + 1 < STAGE_N && fed >= STARTS[s + 1]) s++;
+  while (s + 1 < STAGE_N && fed >= STAGE_START[s + 1]) s++;
   return (Stage)s;
 }
-uint32_t stageStart(Stage s) { return s < STAGE_N ? STARTS[s] : 0; }
-const char* stageName(Stage s) { return s < STAGE_N ? NAMES[s] : ""; }
+uint32_t stageStart(Stage s) { return s < STAGE_N ? STAGE_START[s] : 0; }
+const char* stageName(Stage s) { return s < STAGE_N ? STAGE_NAME[s] : ""; }
 
 Look posed(Stage s, Pose p) {
   Look k;
@@ -38,7 +43,7 @@ Look posed(Stage s, Pose p) {
 Look asleep(Stage s) {
   Look k = posed(s, SLEEP_A);
   k.fx[0] = fx(I_ZED, 3, 78, 8);
-  return k;
+  return lowered(k);
 }
 
 void Pet::set(Mood m, uint32_t now, uint32_t hold_ms) {
@@ -120,13 +125,13 @@ Look Pet::look() const {
     }
     case Mood::Listening:
       k.pose = t % 6000 > 5850 ? LISTEN_BLINK : LISTEN;
-      k.fx[0] = fx(I_WAVES, 2, 89, 10);
+      k.fx[0] = fx(I_WAVES, 2, 86, 10);
       break;
     case Mood::Cheer:
       k.pose = measuring_ ? HAPPY_A : two(260, HAPPY_A, HAPPY_B);
       if (k.pose == HAPPY_A) k.dy = -4;
-      k.fx[0] = fx(I_SPARK, 3, 0, 58);
-      k.fx[1] = fx(I_SPARK, 2, 90, 62);
+      k.fx[0] = fx(I_SPARK, 2, 2, 10);  // up in the corners, clear of the number beside the squid
+      k.fx[1] = fx(I_SPARK, 2, 86, 2);
       break;
     case Mood::Dance:
       k.pose = two(300, DANCE_L, DANCE_R);
@@ -152,8 +157,8 @@ Look Pet::look() const {
     case Mood::Sleepy: {
       const bool in_breath = t / 1100 % 2;
       k.pose = in_breath ? SLEEP_B : SLEEP_A;
-      k.fx[0] = fx(I_ZED, 2, 80, in_breath ? 20 : 24);
-      if (in_breath) k.fx[1] = fx(I_ZED, 2, 91, 6);
+      k.fx[0] = fx(I_ZED, 2, 76, in_breath ? 8 : 12);
+      if (in_breath) k.fx[1] = fx(I_ZED, 2, 90, 0);
       break;
     }
     case Mood::Tired:
@@ -172,7 +177,7 @@ Look Pet::look() const {
       }
       break;
   }
-  return k;
+  return lowered(k);
 }
 
 }  // namespace pet

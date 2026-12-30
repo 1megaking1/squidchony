@@ -3,7 +3,7 @@ ICONS = {
     "heart": [".oo.oo.", "orworro", "orrrrro", "orrrrro", ".orrro.", "..oro..", "...o..."],
     "heart_empty": [".......", ".ww.ww.", ".wwwww.", ".wwwww.", "..www..", "...w...", "......."],
     "zed": ["wwwww", "...w.", "..w..", ".w...", "wwwww"],
-    "spark": ["..w..", "..w..", "wwwww", "..w..", "..w.."],
+    "spark": ["...g...", "...g...", "..gwg..", "ggwwwgg", "..gwg..", "...g...", "...g..."],
     "star": ["...o...", "..ogo..", "ooogooo", "ogggggo", ".ogggo.", "oggoggo", "oo...oo"],
     "note": ["..oooo.", "..otto.", "..otot.", "..oo.o.", ".ooo...", "otto...", ".oo...."],
     "question": [".www.", "ww.ww", "...ww", "..ww.", "..ww.", ".....", "..ww."],

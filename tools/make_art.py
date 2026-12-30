@@ -2,8 +2,8 @@
 """
 Draw all the chrono's artwork and pack it for the screen and the phone page.
 
-    python3 tools/make_art.py            rewrite firmware/squidchrony/art.{h,cpp} and the art and
-                                         fonts inside web/chrono-remote.html
+    python3 tools/make_art.py            rewrite firmware/squidchrony/art.{h,cpp}, the art and
+                                         fonts inside web/chrono-remote.html, and web/icon.png
     python3 tools/make_art.py --page     only the page
 
 The squid, its moods and its growth stages are in tools/art/squid.py, the paint in splat.py and
@@ -13,6 +13,7 @@ committed, so nothing else does. After changing the page, run tools/make_web_hea
 Fonts (SIL Open Font License, licences in tools/art/fonts): Titan One and Fredoka.
 """
 import base64
+import io
 import json
 import pathlib
 import sys
@@ -28,6 +29,8 @@ from icons import ICONS  # noqa: E402
 
 FIRMWARE = ROOT / "firmware" / "squidchrony"
 PAGE = ROOT / "web" / "chrono-remote.html"
+ICON = ROOT / "web" / "icon.png"
+MARK = ("<!-- art:begin (made by tools/make_art.py) -->", "<!-- art:end -->")
 FONTS = ROOT / "tools" / "art" / "fonts"
 TITAN = FONTS / "titan-one-latin-400-normal.woff2"
 FREDOKA = FONTS / "fredoka-latin-600-normal.woff2"
@@ -40,11 +43,16 @@ INKS = [
     ("razz", "Blue Razz", "#25b6ff", "#ff4fb6", "#c4ff2e"),
     ("melon", "Melon", "#24e39a", "#ff6f91", "#ffe62e"),
 ]
+DEEP = {  # the first ink, dark enough to draw and write with on white (phone page, light version)
+    "bubblegum": "#c4127f", "fizz": "#b84a00", "grape": "#7b2fe0", "razz": "#0070b0", "melon": "#007f55"}
 UI = {"BG": "#1b0f45", "SPECK": "#2a1b66", "CARD": "#35257c", "CARD_LIT": "#4a37a3", "LINE": "#120833",
       "TEXT": "#ffffff", "DIM": "#c3b5f2", "RED": "#ff4d5e", "GOLD": "#ffd640", "DARK": "#1a0a3a"}
 LETTERS = ".oahstcCpkwrgGeE"  # colour numbers in a frame, 0 to 15
 
-STAGES = ["egg", "hatchling", "squirt", "sharpshooter", "royalty"]
+GROWTH = {  # stage: what it is called, and how many shots it has to hear to get there
+    "egg": ("Egg", 0), "hatchling": ("Hatchling", 1), "squirt": ("Squirt", 25),
+    "sharpshooter": ("Sharpshooter", 100), "royalty": ("Squid Royalty", 500)}
+STAGES = list(GROWTH)
 POSES = {  # how each pose is drawn; the egg has its own version of every one
     "IDLE_A": dict(), "IDLE_B": dict(squash=1, lean=0.4, sway=0.9),
     "BLINK": dict(eyes="blink"), "LOOK": dict(eyes="look", lean=1.8),
@@ -185,6 +193,8 @@ def write_firmware():
         rows = [",".join(map(str, data[i:i + 40])) for i in range(0, len(data), 40)]
         c.append(f"static const uint8_t {name}[] = {{\n" + ",\n".join(rows) + "};")
 
+    icon = home_icon()
+    size += len(icon)
     ink_rows = []
     for ink in INKS:
         pal = ", ".join(c565(v) for v in palette(ink))
@@ -270,9 +280,13 @@ constexpr int INK_N = {len(INKS)};
 {chr(10).join(f"constexpr uint16_t {k} = {c565(v)};" for k, v in UI.items())}
 
 extern const uint8_t* const FRAMES[STAGE_N][POSE_N];
+extern const char* const STAGE_NAME[STAGE_N];
+extern const uint32_t STAGE_START[STAGE_N];  // shots it has to hear to get there
 extern const Icon ICONS[ICON_N];
 extern const Ink INKS[INK_N];
 {chr(10).join(h)}
+extern const uint8_t HOME_ICON_PNG[];  // 180 x 180, for the phone's home screen
+extern const unsigned HOME_ICON_PNG_LEN;
 
 }}  // namespace art
 """)
@@ -281,6 +295,8 @@ extern const Ink INKS[INK_N];
 const uint8_t* const FRAMES[STAGE_N][POSE_N] = {{
 {chr(10).join(table)}
 }};
+const char* const STAGE_NAME[STAGE_N] = {{{", ".join(f'"{GROWTH[k][0]}"' for k in STAGES)}}};
+const uint32_t STAGE_START[STAGE_N] = {{{", ".join(str(GROWTH[k][1]) for k in STAGES)}}};
 const Icon ICONS[ICON_N] = {{
 {chr(10).join(icon_rows)}
 }};
@@ -289,12 +305,65 @@ const Ink INKS[INK_N] = {{
 }};
 {chr(10).join(mask_lines)}
 {chr(10).join(font_lines)}
+const uint8_t HOME_ICON_PNG[] = {{
+{(","+chr(10)).join(",".join(map(str, icon[i:i + 40])) for i in range(0, len(icon), 40))}
+}};
+const unsigned HOME_ICON_PNG_LEN = sizeof HOME_ICON_PNG;
 
 }}  // namespace art
 """)
     print(f"art.cpp: {len(seen)} squid frames, {size / 1024:.0f} KB in flash, {(FIRMWARE / 'art.cpp').stat().st_size / 1024:.0f} KB of source")
 
 
+def home_icon(size=180):
+    """The squid on a splat, for the phone's home screen (/apple-touch-icon.png)."""
+    ink = INKS[0]
+    im = Image.new("RGB", (size, size), UI["BG"])
+    for colour, seed, scale, x, y in ((ink[3], 31, 1.06, -0.03, -0.03), (ink[4], 21, 0.4, 0.66, 0.02)):
+        n = round(size * scale)
+        shape = splat.mask(splat.splat, n, n, seed, arms=12, core=0.66)
+        im.paste(Image.new("RGB", (n, n), colour), (round(size * x), round(size * y)), Image.fromarray(np.uint8(np.asarray(shape) * 255)))
+    pal, k = palette(ink), 4
+    x0, y0 = (size - squid.W * k) // 2, (size - squid.H * k) // 2 + 6
+    draw = ImageDraw.Draw(im)
+    for j, row in enumerate(frames()["squirt", "HAPPY_A"]):
+        for i, ch in enumerate(row):
+            if ch != ".":
+                draw.rectangle((x0 + i * k, y0 + j * k, x0 + i * k + k - 1, y0 + j * k + k - 1), fill=pal[LETTERS.index(ch)])
+    out = io.BytesIO()
+    im.quantize(64).save(out, "PNG", optimize=True)
+    return out.getvalue()
+
+
+def write_page():
+    """Put the same squid, inks, paint and fonts into the phone page, between its two art markers."""
+    fr = frames()
+    seen, table = {}, []
+    for st in STAGES:
+        table.append([seen.setdefault("".join(fr[st, pose]), len(seen)) for pose in POSES])
+    art = {
+        "w": squid.W, "h": squid.H, "letters": LETTERS, "names": [GROWTH[k][0] for k in STAGES],
+        "starts": [GROWTH[k][1] for k in STAGES], "poses": list(POSES), "table": table,
+        "icons": {k: v for k, v in ICONS.items()},
+        "inks": [{"key": i[0], "name": i[1], "ink": i[2:5], "deep": DEEP[i[0]], "pal": ["#%02x%02x%02x" % tuple(c) for c in palette(i)]} for i in INKS],
+        "splats": [splat.path(splat.splat, 216, 106, n, step=1.6, core=0.68) for n in (5, 6, 11, 13, 1)],
+        "burst": splat.path(splat.splat, 104, 112, 31, step=1.6, arms=13, core=0.62),
+        "drips": splat.path(splat.drips, 320, 30, 3, 19, 12, step=1.2, digits=1),
+        "frames": list(seen),
+    }
+    fonts = "".join(
+        f"@font-face {{ font-family: '{name}'; font-weight: {weight}; font-display: block; "
+        f"src: url(data:font/woff2;base64,{base64.b64encode(path.read_bytes()).decode()}) format('woff2'); }}\n"
+        for name, weight, path in (("Titan One", 400, TITAN), ("Fredoka", 600, FREDOKA)))
+    block = (f"{MARK[0]}\n<style>\n{fonts}</style>\n<script>\nconst ART = {json.dumps(art, separators=(',', ':'))};\n</script>\n{MARK[1]}")
+    html = PAGE.read_text(encoding="utf-8")
+    a, z = html.index(MARK[0]), html.index(MARK[1]) + len(MARK[1])
+    PAGE.write_text(html[:a] + block + html[z:], encoding="utf-8")
+    ICON.write_bytes(home_icon())
+    print(f"{PAGE.name}: {len(seen)} squid frames and 2 fonts, {len(block) / 1024:.0f} KB")
+
+
 if __name__ == "__main__":
     if "--page" not in sys.argv[1:]:
         write_firmware()
+    write_page()

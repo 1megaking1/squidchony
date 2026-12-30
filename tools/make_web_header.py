@@ -5,9 +5,9 @@ Pack the phone page into the firmware as a gzipped byte array.
     python3 tools/make_web_header.py           rewrite firmware/squidchrony/web_page.h
     python3 tools/make_web_header.py --check   fail if web_page.h is out of date (for CI)
 
-The page links Google Fonts for the hosted demo. The chrono has no internet, so anything
-between <!-- fonts:begin --> and <!-- fonts:end --> is dropped and the page uses the
-phone's own fonts. Standard library only.
+The chrono has no internet, so the page carries its own fonts and pictures (tools/make_art.py
+puts them there), and this refuses a page that would load anything from elsewhere. Standard
+library only.
 """
 import gzip
 import pathlib
@@ -21,9 +21,9 @@ OUT = ROOT / "firmware" / "squidchrony" / "web_page.h"
 
 def build():
     html = PAGE.read_text(encoding="utf-8")
-    html, n = re.subn(r"<!-- fonts:begin -->.*?<!-- fonts:end -->\n?", "", html, flags=re.S)
-    if n != 1:
-        sys.exit("expected exactly one fonts:begin/fonts:end block in the page")
+    outside = re.findall(r"""(?:src|href)=["'](?:https?:)?//[^"']+|url\(\s*["']?(?:https?:)?//[^)]+|@import[^;]+""", html)
+    if outside:
+        sys.exit(f"the page loads something from the internet, which the chrono doesn't have: {outside[0]}")
     raw = html.encode("utf-8")
     gz = gzip.compress(raw, compresslevel=9, mtime=0)  # mtime=0: same input, same bytes
     rows = []

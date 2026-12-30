@@ -100,20 +100,24 @@ def mask(shape, w, h, *args, ss=4, **kw):
     return inside.reshape(h, ss, w, ss).mean(axis=(1, 3))
 
 
-def path(shape, w, h, *args, step=2.0, **kw):
+def path(shape, w, h, *args, step=2.0, digits=0, **kw):
     """The same shape as an SVG path (marching squares, then smooth curves)."""
     nx, ny = int(w / step) + 3, int(h / step) + 3
     y, x = np.mgrid[0:ny, 0:nx]
     x, y = (x - 1) * step, (y - 1) * step
     f = shape(args[0], w, h, x, y, *args[1:], **kw)
     f[0, :] = f[-1, :] = f[:, 0] = f[:, -1] = 1.0
-    follows = {}
+    follows, at = {}, {}
 
     def cross(p, q):
-        (i, j), (k, m) = p, q
+        # Where the outline crosses the grid line between two neighbouring points. Named by those points, so
+        # that crossings which land on the same spot after rounding stay apart.
+        key = (min(p, q), max(p, q))
+        (i, j), (k, m) = key
         a, b = f[j, i], f[m, k]
         t = a / (a - b)
-        return (round(float(x[j, i] + (x[m, k] - x[j, i]) * t), 2), round(float(y[j, i] + (y[m, k] - y[j, i]) * t), 2))
+        at[key] = (x[j, i] + (x[m, k] - x[j, i]) * t, y[j, i] + (y[m, k] - y[j, i]) * t)
+        return key
 
     for j in range(ny - 1):
         for i in range(nx - 1):
@@ -133,7 +137,8 @@ def path(shape, w, h, *args, step=2.0, **kw):
             p = follows.pop(p)
         if len(loop) < 5:
             continue
-        pts = loop[::2] if len(loop) > 24 else loop
+        pts = [at[k] for k in (loop[::2] if len(loop) > 24 else loop)]
         mid = [((a[0] + b[0]) / 2, (a[1] + b[1]) / 2) for a, b in zip(pts, pts[1:] + pts[:1])]
-        d.append(f"M{mid[-1][0]:.0f} {mid[-1][1]:.0f}" + "".join(f"Q{p[0]:.0f} {p[1]:.0f} {m[0]:.0f} {m[1]:.0f}" for p, m in zip(pts, mid)) + "Z")
+        n = lambda v: f"{v:.{digits}f}".removesuffix(".0")  # noqa: E731
+        d.append(f"M{n(mid[-1][0])} {n(mid[-1][1])}" + "".join(f"Q{n(p[0])} {n(p[1])} {n(m[0])} {n(m[1])}" for p, m in zip(pts, mid)) + "Z")
     return "".join(d)

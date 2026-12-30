@@ -53,6 +53,8 @@ constexpr uint16_t GOLD = 0xFEA8;
 constexpr uint16_t DARK = 0x1847;
 
 extern const uint8_t* const FRAMES[STAGE_N][POSE_N];
+extern const char* const STAGE_NAME[STAGE_N];
+extern const uint32_t STAGE_START[STAGE_N];  // shots it has to hear to get there
 extern const Icon ICONS[ICON_N];
 extern const Ink INKS[INK_N];
 extern const Mask SPLATS[5];
@@ -71,5 +73,7 @@ extern const Font WORD;  // capitals 30 px tall
 extern const Font MID;  // capitals 17 px tall
 extern const Font TXT;  // capitals 12 px tall
 extern const Font TINY;  // capitals 10 px tall
+extern const uint8_t HOME_ICON_PNG[];  // 180 x 180, for the phone's home screen
+extern const unsigned HOME_ICON_PNG_LEN;
 
 }  // namespace art

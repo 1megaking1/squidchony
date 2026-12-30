@@ -248,10 +248,14 @@ def hatchling(eyes, mouth, arms, lean, sway, squash):
     stamp(g, m, round(AXIS - len(m[0]) / 2 + 0.01), ey + 5)
     for x in (-8, 6):
         stamp(g, ["pp", "pp"], round(AXIS + x), ey + 5)
-    if arms[1] in ("up", "wave"):
-        layer(g, {**tube([(AXIS + 7.5, top + 9), (AXIS + 11, top + 6)], 1.2, 1.2, "s"), **{(round(AXIS + 11 + i), top + 4 + j): "t" for i in (0, 1) for j in (0, 1)}})
-    if arms[0] == "up":
-        layer(g, {**tube([(AXIS - 7.5, top + 9), (AXIS - 11, top + 6)], 1.2, 1.2, "a"), **{(round(AXIS - 12 + i), top + 4 + j): "t" for i in (0, 1) for j in (0, 1)}})
+    for side, pose in zip((-1, 1), arms):
+        if pose not in ("up", "wave"):
+            continue
+        # Stubby arms, with paint-dipped mittens held clear of the fins.
+        hx, hy = AXIS + side * 13, top + (4.5 if pose == "wave" else 3.5)
+        cells = tube([(AXIS + side * 7.5, top + 10), (AXIS + side * 11.5, top + 7), (hx, hy)], 1.2, 1.2, "a" if side < 0 else "s")
+        cells.update({(x, y): "t" for y in range(H) for x in range(W) if (x - hx) ** 2 + (y - hy) ** 2 <= 1.9 ** 2})
+        layer(g, cells)
     return g
 
 

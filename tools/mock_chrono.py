@@ -122,6 +122,8 @@ class Handler(BaseHTTPRequestHandler):
         with lock:
             if url.path == "/":
                 return self.send(200, PAGE.read_bytes(), "text/html; charset=utf-8")
+            if url.path in ("/apple-touch-icon.png", "/apple-touch-icon-precomposed.png", "/favicon.ico"):
+                return self.send(200, (ROOT / "web" / "icon.png").read_bytes(), "image/png")
             if url.path == "/api/state":
                 cur = current()
                 armed = state["settings"]["auto"] or time.time() < state["armed_until"]
