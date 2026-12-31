@@ -99,8 +99,11 @@ h2 .blot { width: 20px; height: 20px; flex: none; }
 .gadget.cheer .happy { display: inline; }
 .gadget.cheer .lids { display: none; }
 .wordmark { font: 400 15px var(--titan); fill: var(--on-paint); letter-spacing: 0.08em; }
-.led { fill: var(--a-shade); stroke: var(--outline); stroke-width: 4; }
-.led.on { fill: var(--b); }
+.led { fill: var(--lit, var(--a-shade)); stroke: var(--outline); stroke-width: 4; }
+.lit-red { --lit: #ff3348; }
+.lit-green { --lit: #2ce56a; }
+.lit-blue { --lit: #2f8bff; }
+.lit-white { --lit: #fff; }
 .led-name { font: 600 10.5px var(--ui); fill: var(--on-paint); }
 .glass { fill: var(--night); }
 .glass-edge { fill: none; stroke: var(--outline); stroke-width: 7; }
@@ -234,6 +237,11 @@ a.btn { display: inline-flex; align-items: center; justify-content: center; text
 .steps { margin: 10px 0 0; padding-left: 22px; display: grid; gap: 7px; color: var(--text-2); }
 .steps b { color: var(--text); font-weight: 600; }
 .steps ::marker { color: var(--mark); font-family: var(--titan); font-weight: 400; }
+.lights { margin: 10px 0 0; display: grid; grid-template-columns: auto auto 1fr; gap: 6px 9px; align-items: center; color: var(--text-2); }
+.lights dt { color: var(--text); }
+.lights i { width: 16px; height: 16px; border-radius: 50%; background: var(--lit); border: 3px solid var(--outline); }
+.lights dd { margin: 0; }
+.lights .next { margin-top: 8px; }
 .mono { font-family: var(--mono); font-size: 13.5px; }
 
 /* bottom action bar, dripping */
@@ -293,7 +301,7 @@ a.btn { display: inline-flex; align-items: center; justify-content: center; text
       <path class="smile" d="M184 92Q187 97 190 92Q193 97 196 92"></path>
       <ellipse cx="146" cy="95" rx="8" ry="4.5" fill="#ff7fa8"></ellipse><ellipse cx="234" cy="95" rx="8" ry="4.5" fill="#ff7fa8"></ellipse>
       <circle class="led" id="ledRead" cx="62" cy="302" r="9"></circle><text class="led-name" x="77" y="306">READ</text>
-      <circle class="led" id="ledMode" cx="318" cy="302" r="9"></circle><text class="led-name" x="303" y="306" text-anchor="end">MODE</text>
+      <circle class="led lit-blue" id="ledMode" cx="318" cy="302" r="9"></circle><text class="led-name" x="303" y="306" text-anchor="end">MODE</text>
       <text class="wordmark" x="190" y="307" text-anchor="middle">SQUIDCHRONY</text>
       <svg id="scr" x="30" y="112" width="320" height="168" viewBox="0 0 320 168">
         <g clip-path="url(#glassClip)">
@@ -450,6 +458,19 @@ a.btn { display: inline-flex; align-items: center; justify-content: center; text
   <section class="card" aria-labelledby="earlierTitle">
     <h2 id="earlierTitle"><svg class="blot b" viewBox="0 0 60 60" aria-hidden="true"><use href="#blot"></use></svg>Earlier strings</h2>
     <div id="earlier"></div>
+  </section>
+
+  <section class="card" aria-labelledby="lightsTitle">
+    <h2 id="lightsTitle"><svg class="blot" viewBox="0 0 60 60" aria-hidden="true"><use href="#blot"></use></svg>What the lights mean</h2>
+    <dl class="lights">
+      <dt>READ</dt><i class="lit-blue"></i><dd>Blue: the radar is waking up</dd>
+      <dt></dt><i class="lit-green"></i><dd>Green: ready, shoot</dd>
+      <dt></dt><i class="lit-white"></i><dd>White flash: got it</dd>
+      <dt></dt><i class="lit-red"></i><dd>Red flash: not clear, shoot again</dd>
+      <dt class="next">MODE</dt><i class="lit-blue next"></i><dd class="next">Blue: phone connected</dd>
+      <dt></dt><i class="lit-blue"></i><dd>Blinking blue: waiting for a phone</dd>
+      <dt></dt><i class="lit-red"></i><dd>Red: battery low, charge soon</dd>
+    </dl>
   </section>
 
   <section class="card" aria-labelledby="howTitle">
@@ -673,6 +694,7 @@ a.btn { display: inline-flex; align-items: center; justify-content: center; text
     pet.until = pet.since + hold;
   }
   function petHears(kind) {
+    flashRead(kind === 'weak' ? 'red' : 'white');
     pet.used = performance.now();
     if (kind !== 'weak') pet.heard++;
     if (pet.mood === 'grow') return;
@@ -1151,12 +1173,23 @@ a.btn { display: inline-flex; align-items: center; justify-content: center; text
   });
   $('toast').addEventListener('keydown', (e) => { if (e.key === 'Escape') hideToast(); });
 
+  // The lights in the two buttons, in the chrono's own colors (firmware/squidchrony/lights.h).
+  const lamp = { read: '', flash: '', timer: null };
+  function setLamp(id, color) { $(id).setAttribute('class', color ? `led lit-${color}` : 'led'); }
+  function flashRead(color) {
+    lamp.flash = color;
+    clearTimeout(lamp.timer);
+    lamp.timer = setTimeout(() => { lamp.flash = ''; setLamp('ledRead', lamp.read); }, color === 'red' ? 600 : 250);
+    setLamp('ledRead', color);
+  }
+
   // The strip along the top of the gadget's screen turns neon while it measures, as on the chrono.
-  function setMeasuring(on, text) {
+  function setMeasuring(on, text, warming) {
     const changed = pet.measuring !== on;
     pet.measuring = on;
+    lamp.read = on ? 'green' : warming ? 'blue' : '';
+    setLamp('ledRead', lamp.flash || lamp.read);
     $('gadget').classList.toggle('measuring', on);
-    $('ledRead').classList.toggle('on', on);
     $('scrState').textContent = text;
     if (changed && !state.current.shots.length) renderReadout(false);
   }
@@ -1343,7 +1376,7 @@ a.btn { display: inline-flex; align-items: center; justify-content: center; text
   // ---------------------------------------------------------------- live mode
   // When the chrono serves this page, the code below talks to it and the drawing code above
   // shows its data. Anywhere else (a saved file, the hosted demo) none of this runs.
-  const live = { on: false, rev: -1, srev: -1, wantArm: false, armTimer: null, nameTimer: null, lastSet: 0, failures: 0, polling: false };
+  const live = { on: false, rev: -1, srev: -1, lost: -1, wantArm: false, armTimer: null, nameTimer: null, lastSet: 0, failures: 0, polling: false };
 
   async function api(path, params) {
     const q = params ? `?${new URLSearchParams(params)}` : '';
@@ -1391,7 +1424,7 @@ a.btn { display: inline-flex; align-items: center; justify-content: center; text
   }
 
   function setArmedUi(armed, busy, radar) {
-    setMeasuring(armed || busy, busy ? 'Measuring' : radar === 'warming' ? 'Warming up' : armed ? 'Armed' : radar === 'off' ? 'Radar asleep' : 'Ready');
+    setMeasuring(armed || busy, busy ? 'Measuring' : radar === 'warming' ? 'Warming up' : armed ? 'Armed' : radar === 'off' ? 'Radar asleep' : 'Ready', radar === 'warming');
   }
 
   function updateMountUi() {
@@ -1436,13 +1469,15 @@ a.btn { display: inline-flex; align-items: center; justify-content: center; text
     $('tankFill').style.width = `${st.batt_pct}%`;
     pet.low = st.batt_low;
     pet.offline = false;
-    $('ledMode').classList.add('on');
+    setLamp('ledMode', st.batt_low ? 'red' : 'blue');
     $('linkDot').classList.remove('off');
     $('linkPill').title = `Firmware ${st.fw} at ${location.host}`;
     $('howSsid').textContent = st.ssid;
     setArmedUi(st.armed, st.busy, st.radar);
     applySettings(st.settings);
     const d = st.dsp;
+    if (st.armed && live.lost >= 0 && d.lost > live.lost) petHears('weak');  // a shot went by without a reading
+    live.lost = d.lost;
     $('diag').hidden = false;
     $('diag').textContent = `Firmware ${st.fw} · noise floor ${d.noise_db.toFixed(0)} dB · ${d.lost} weak echo${d.lost === 1 ? '' : 'es'} · ${d.gaps} sampling gap${d.gaps === 1 ? '' : 's'} since power-on`;
   }
@@ -1460,7 +1495,7 @@ a.btn { display: inline-flex; align-items: center; justify-content: center; text
       if (++live.failures >= 3) {
         $('linkText').textContent = "Not connected: join the chrono's Wi-Fi";
         $('linkDot').classList.add('off');
-        $('ledMode').classList.remove('on');
+        setLamp('ledMode', '');
         pet.offline = true;
         setMeasuring(false, 'No signal');
       }
@@ -1561,6 +1596,7 @@ a.btn { display: inline-flex; align-items: center; justify-content: center; text
     $('linkText').textContent = 'Connecting...';
     $('tank').hidden = true;
     $('linkDot').classList.add('off');
+    setLamp('ledMode', '');
     setArmedUi(false, false, 'on');
     api('/api/cmd', { c: 'time', v: String(Date.now()) }).catch(() => {});
     await poll();

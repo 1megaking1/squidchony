@@ -1,6 +1,7 @@
 #include "controls.h"
 
 #include <Arduino.h>
+#include <hardware/gpio.h>
 
 #include "config.h"
 
@@ -25,7 +26,6 @@ Button mode_btn{PIN_BTN_MODE, MODE_DOWN, MODE_UP, MODE_CLICK, MODE_LONG, MODE_OF
 
 Event queue[8];
 uint8_t q_head = 0, q_tail = 0;
-int led_read = -1, led_mode = -1;
 
 void push(Event e) {
   uint8_t next = (q_head + 1) & 7;
@@ -69,15 +69,64 @@ void init(Button& b, uint32_t now) {
   b.ignore = b.stable;
 }
 
+// A button's light: a pin for each color, and one shared wire that goes to 5 V or to ground,
+// whichever way the button is made. A color is on when its pin pulls low (shared on 5 V) or
+// drives high (shared on ground), and off when the pin lets go. Letting go matters on 5 V: a
+// pin held at 3.3 V would leave enough across a red LED to glow.
+struct Light {
+  uint pin[3];  // red, green, blue: bits 0-2 of a Color
+  uint8_t shown = lights::OFF;
+  bool on_5v = false;
+};
+
+Light read_light{{PIN_READ_RED, PIN_READ_GREEN, PIN_READ_BLUE}};
+Light mode_light{{PIN_MODE_RED, PIN_MODE_GREEN, PIN_MODE_BLUE}};
+
+void init(Light& l) {
+  for (uint p : l.pin) {
+    gpio_init(p);
+    gpio_disable_pulls(p);
+    gpio_set_input_enabled(p, false);
+    gpio_set_drive_strength(p, GPIO_DRIVE_STRENGTH_12MA);
+  }
+}
+
+// With the shared wire on 5 V, a pin that is only pulled down weakly still reads high: the LED
+// holds it up. The input is enabled just for the reading, because on early RP2350s an enabled
+// input overpowers the pull-down (erratum E9).
+bool sharedOn5V(const Light& l) {
+  for (uint p : l.pin) gpio_pull_down(p);
+  delayMicroseconds(200);
+  bool high = false;
+  for (uint p : l.pin) {
+    gpio_set_input_enabled(p, true);
+    delayMicroseconds(2);
+    high |= gpio_get(p);
+    gpio_set_input_enabled(p, false);
+    gpio_disable_pulls(p);
+  }
+  return high;
+}
+
+void show(Light& l, uint8_t color) {
+  if (color == l.shown) return;
+  // Look again every time it comes on: on USB power alone the 5 V isn't there yet.
+  if (l.shown == lights::OFF) l.on_5v = sharedOn5V(l);
+  l.shown = color;
+  for (int i = 0; i < 3; i++) {
+    gpio_put(l.pin[i], !l.on_5v);
+    gpio_set_dir(l.pin[i], color >> i & 1);
+  }
+}
+
 }  // namespace
 
 bool begin() {
   uint32_t now = millis();
   init(read_btn, now);
   init(mode_btn, now);
-  pinMode(PIN_LED_READ, OUTPUT);
-  pinMode(PIN_LED_MODE, OUTPUT);
-  setLeds(false, false);
+  init(read_light);
+  init(mode_light);
   return mode_btn.stable;
 }
 
@@ -97,15 +146,9 @@ uint32_t modeHeldMs(uint32_t now) {
   return mode_btn.stable && !mode_btn.ignore ? now - mode_btn.down_at : 0;
 }
 
-void setLeds(bool read_on, bool mode_on) {
-  if ((int)read_on != led_read) {
-    led_read = read_on;
-    digitalWrite(PIN_LED_READ, read_on ? HIGH : LOW);
-  }
-  if ((int)mode_on != led_mode) {
-    led_mode = mode_on;
-    digitalWrite(PIN_LED_MODE, mode_on ? HIGH : LOW);
-  }
+void setLights(const lights::Pair& p) {
+  show(read_light, p.read);
+  show(mode_light, p.mode);
 }
 
 }  // namespace controls

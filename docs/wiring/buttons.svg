@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 1292" width="1320" height="1292" role="img" font-family="-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif">
+<title>The six wires of each button: what they are and which hole on the main board they go in</title>
+<rect x="0.0" y="0.0" width="1320.0" height="1292.0" rx="0" fill="#fff"/>
+<text x="40.0" y="79.4" font-size="44" fill="#15172b" text-anchor="start" font-weight="800">Both buttons: which wire goes where</text>
+<text x="40.0" y="120.4" font-size="24" fill="#4a4f68" text-anchor="start" font-weight="500">Look at the back of a button. The wires count from the left.</text>
+<path d="M488.0 312 L574.0 163 L746.0 163 L832.0 312 L746.0 461 L574.0 461Z" fill="#d9dce6" stroke="#15172b" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="660.0" cy="312.0" r="138.0" fill="#c3c8d8" stroke="#15172b" stroke-width="3"/>
+<circle cx="660.0" cy="312.0" r="118.0" fill="#f2f4fa" stroke="#15172b" stroke-width="3"/>
+<path d="M647.0 195A13 13 0 0 0 673.0 195Z" fill="#15172b"/>
+<text x="860.0" y="197.7" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="600">notch at the top</text>
+<path d="M852.0 190.0L680.0 200.0" fill="none" stroke="#4a4f68" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M602.5 332V372C602.5 430 145 410 145 566" fill="none" stroke="#15172b" stroke-width="20" stroke-linecap="round"/>
+<path d="M602.5 332V372C602.5 430 145 410 145 566" fill="none" stroke="#17a05a" stroke-width="15" stroke-linecap="round"/>
+<path d="M625.5 332V372C625.5 464 351 444 351 566" fill="none" stroke="#15172b" stroke-width="20" stroke-linecap="round"/>
+<path d="M625.5 332V372C625.5 464 351 444 351 566" fill="none" stroke="#17a05a" stroke-width="15" stroke-linecap="round"/>
+<path d="M648.5 332V372C648.5 498 557 478 557 566" fill="none" stroke="#15172b" stroke-width="20" stroke-linecap="round"/>
+<path d="M648.5 332V372C648.5 498 557 478 557 566" fill="none" stroke="#2f6bff" stroke-width="15" stroke-linecap="round"/>
+<path d="M671.5 332V372C671.5 498 763 478 763 566" fill="none" stroke="#15172b" stroke-width="20" stroke-linecap="round"/>
+<path d="M671.5 332V372C671.5 498 763 478 763 566" fill="none" stroke="#17a05a" stroke-width="15" stroke-linecap="round"/>
+<path d="M694.5 332V372C694.5 464 969 444 969 566" fill="none" stroke="#15172b" stroke-width="20" stroke-linecap="round"/>
+<path d="M694.5 332V372C694.5 464 969 444 969 566" fill="none" stroke="#e5352b" stroke-width="15" stroke-linecap="round"/>
+<path d="M717.5 332V372C717.5 430 1175 410 1175 566" fill="none" stroke="#15172b" stroke-width="20" stroke-linecap="round"/>
+<path d="M717.5 332V372C717.5 430 1175 410 1175 566" fill="none" stroke="#15161b" stroke-width="15" stroke-linecap="round"/>
+<rect x="576.0" y="270.0" width="168.0" height="72.0" rx="10" fill="#fff" stroke="#15172b" stroke-width="3"/>
+<rect x="595.5" y="298.0" width="14.0" height="44.0" rx="2" fill="#e3c97a" stroke="#15172b" stroke-width="2"/>
+<rect x="618.5" y="298.0" width="14.0" height="44.0" rx="2" fill="#e3c97a" stroke="#15172b" stroke-width="2"/>
+<rect x="641.5" y="298.0" width="14.0" height="44.0" rx="2" fill="#e3c97a" stroke="#15172b" stroke-width="2"/>
+<rect x="664.5" y="298.0" width="14.0" height="44.0" rx="2" fill="#e3c97a" stroke="#15172b" stroke-width="2"/>
+<rect x="687.5" y="298.0" width="14.0" height="44.0" rx="2" fill="#e3c97a" stroke="#15172b" stroke-width="2"/>
+<rect x="710.5" y="298.0" width="14.0" height="44.0" rx="2" fill="#e3c97a" stroke="#15172b" stroke-width="2"/>
+<circle cx="145.0" cy="566.0" r="29.0" fill="#17a05a" stroke="#15172b" stroke-width="3"/>
+<text x="145.0" y="576.5" font-size="30" fill="#fff" text-anchor="middle" font-weight="800">1</text>
+<text x="145.0" y="626.4" font-size="24" fill="#15172b" text-anchor="middle" font-weight="800">green</text>
+<text x="145.0" y="657.4" font-size="21" fill="#4a4f68" text-anchor="middle" font-weight="600">switch</text>
+<text x="145.0" y="684.4" font-size="21" fill="#4a4f68" text-anchor="middle" font-weight="600"></text>
+<circle cx="351.0" cy="566.0" r="29.0" fill="#17a05a" stroke="#15172b" stroke-width="3"/>
+<text x="351.0" y="576.5" font-size="30" fill="#fff" text-anchor="middle" font-weight="800">2</text>
+<text x="351.0" y="626.4" font-size="24" fill="#15172b" text-anchor="middle" font-weight="800">green</text>
+<text x="351.0" y="657.4" font-size="21" fill="#4a4f68" text-anchor="middle" font-weight="600">switch,</text>
+<text x="351.0" y="684.4" font-size="21" fill="#4a4f68" text-anchor="middle" font-weight="600">ground side</text>
+<circle cx="557.0" cy="566.0" r="29.0" fill="#2f6bff" stroke="#15172b" stroke-width="3"/>
+<text x="557.0" y="576.5" font-size="30" fill="#fff" text-anchor="middle" font-weight="800">3</text>
+<text x="557.0" y="626.4" font-size="24" fill="#15172b" text-anchor="middle" font-weight="800">blue</text>
+<text x="557.0" y="657.4" font-size="21" fill="#4a4f68" text-anchor="middle" font-weight="600">blue light</text>
+<text x="557.0" y="684.4" font-size="21" fill="#4a4f68" text-anchor="middle" font-weight="600"></text>
+<circle cx="763.0" cy="566.0" r="29.0" fill="#17a05a" stroke="#15172b" stroke-width="3"/>
+<text x="763.0" y="576.5" font-size="30" fill="#fff" text-anchor="middle" font-weight="800">4</text>
+<text x="763.0" y="626.4" font-size="24" fill="#15172b" text-anchor="middle" font-weight="800">green</text>
+<text x="763.0" y="657.4" font-size="21" fill="#4a4f68" text-anchor="middle" font-weight="600">green light</text>
+<text x="763.0" y="684.4" font-size="21" fill="#4a4f68" text-anchor="middle" font-weight="600"></text>
+<circle cx="969.0" cy="566.0" r="29.0" fill="#e5352b" stroke="#15172b" stroke-width="3"/>
+<text x="969.0" y="576.5" font-size="30" fill="#fff" text-anchor="middle" font-weight="800">5</text>
+<text x="969.0" y="626.4" font-size="24" fill="#15172b" text-anchor="middle" font-weight="800">red</text>
+<text x="969.0" y="657.4" font-size="21" fill="#4a4f68" text-anchor="middle" font-weight="600">red light</text>
+<text x="969.0" y="684.4" font-size="21" fill="#4a4f68" text-anchor="middle" font-weight="600"></text>
+<circle cx="1175.0" cy="566.0" r="29.0" fill="#15161b" stroke="#15172b" stroke-width="3"/>
+<text x="1175.0" y="576.5" font-size="30" fill="#fff" text-anchor="middle" font-weight="800">6</text>
+<text x="1175.0" y="626.4" font-size="24" fill="#15172b" text-anchor="middle" font-weight="800">black</text>
+<text x="1175.0" y="657.4" font-size="21" fill="#4a4f68" text-anchor="middle" font-weight="600">shared by</text>
+<text x="1175.0" y="684.4" font-size="21" fill="#4a4f68" text-anchor="middle" font-weight="600">the lights</text>
+<rect x="0.0" y="708.0" width="1320.0" height="44.0" rx="0" fill="#15172b"/>
+<text x="40.0" y="739.8" font-size="25" fill="#fff" text-anchor="start" font-weight="800">READ button</text>
+<text x="240.0" y="738.4" font-size="21" fill="#ffe14d" text-anchor="start" font-weight="600">holes on the main board</text>
+<rect x="0.0" y="752.0" width="1320.0" height="66.0" rx="0" fill="#eafbe9"/>
+<text x="145.0" y="797.9" font-size="34" fill="#15172b" text-anchor="middle" font-weight="800">12J</text>
+<text x="351.0" y="797.9" font-size="34" fill="#15172b" text-anchor="middle" font-weight="800">R−11</text>
+<text x="557.0" y="797.9" font-size="34" fill="#15172b" text-anchor="middle" font-weight="800">14J</text>
+<text x="763.0" y="797.9" font-size="34" fill="#15172b" text-anchor="middle" font-weight="800">15J</text>
+<text x="969.0" y="797.9" font-size="34" fill="#15172b" text-anchor="middle" font-weight="800">16J</text>
+<text x="1175.0" y="794.4" font-size="24" fill="#15172b" text-anchor="middle" font-weight="800">R+10 or R−10</text>
+<rect x="0.0" y="826.0" width="1320.0" height="44.0" rx="0" fill="#15172b"/>
+<text x="40.0" y="857.8" font-size="25" fill="#fff" text-anchor="start" font-weight="800">MODE button</text>
+<text x="240.0" y="856.4" font-size="21" fill="#ffe14d" text-anchor="start" font-weight="600">holes on the main board</text>
+<rect x="0.0" y="870.0" width="1320.0" height="66.0" rx="0" fill="#e9f1ff"/>
+<text x="145.0" y="915.9" font-size="34" fill="#15172b" text-anchor="middle" font-weight="800">28J</text>
+<text x="351.0" y="915.9" font-size="34" fill="#15172b" text-anchor="middle" font-weight="800">R−27</text>
+<text x="557.0" y="915.9" font-size="34" fill="#15172b" text-anchor="middle" font-weight="800">17J</text>
+<text x="763.0" y="915.9" font-size="34" fill="#15172b" text-anchor="middle" font-weight="800">19J</text>
+<text x="969.0" y="915.9" font-size="34" fill="#15172b" text-anchor="middle" font-weight="800">20J</text>
+<text x="1175.0" y="912.4" font-size="24" fill="#15172b" text-anchor="middle" font-weight="800">R+18 or R−18</text>
+<text x="40.0" y="985.2" font-size="32" fill="#15172b" text-anchor="start" font-weight="800">Is your black wire + or −? Find out before you solder it.</text>
+<text x="40.0" y="1021.7" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">Set the meter to diode. Touch wires 5 and 6 with the probes. A 3 V coin cell works too: its + side is the red probe.</text>
+<rect x="40.0" y="1046.0" width="602.0" height="210.0" rx="18" fill="#fff" stroke="#15172b" stroke-width="3"/>
+<path d="M110 1204V1232" fill="none" stroke="#15172b" stroke-width="22" stroke-linecap="round"/>
+<path d="M110 1204V1232" fill="none" stroke="#e5352b" stroke-width="17" stroke-linecap="round"/>
+<text x="134.0" y="1230.4" font-size="24" fill="#15172b" text-anchor="middle" font-weight="800">5</text>
+<path d="M110.0 1160.0L110.0 1200.0" fill="none" stroke="#15172b" stroke-width="7" stroke-linejoin="round"/>
+<rect x="97.0" y="1062.0" width="26.0" height="102.0" rx="9" fill="#e5352b" stroke="#15172b" stroke-width="3"/>
+<path d="M190 1204V1232" fill="none" stroke="#15172b" stroke-width="22" stroke-linecap="round"/>
+<path d="M190 1204V1232" fill="none" stroke="#15161b" stroke-width="17" stroke-linecap="round"/>
+<text x="214.0" y="1230.4" font-size="24" fill="#15172b" text-anchor="middle" font-weight="800">6</text>
+<path d="M190.0 1160.0L190.0 1200.0" fill="none" stroke="#15172b" stroke-width="7" stroke-linejoin="round"/>
+<rect x="177.0" y="1062.0" width="26.0" height="102.0" rx="9" fill="#33364a" stroke="#15172b" stroke-width="3"/>
+<text x="248.0" y="1104.0" font-size="23" fill="#4a4f68" text-anchor="start" font-weight="600">Red glows, or the meter reads:</text>
+<text x="248.0" y="1160.5" font-size="30" fill="#15172b" text-anchor="start" font-weight="800">black is −</text>
+<text x="248.0" y="1208.8" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">Solder it in R−10 and R−18</text>
+<rect x="678.0" y="1046.0" width="602.0" height="210.0" rx="18" fill="#fff" stroke="#15172b" stroke-width="3"/>
+<path d="M748 1204V1232" fill="none" stroke="#15172b" stroke-width="22" stroke-linecap="round"/>
+<path d="M748 1204V1232" fill="none" stroke="#e5352b" stroke-width="17" stroke-linecap="round"/>
+<text x="772.0" y="1230.4" font-size="24" fill="#15172b" text-anchor="middle" font-weight="800">5</text>
+<path d="M748.0 1160.0L748.0 1200.0" fill="none" stroke="#15172b" stroke-width="7" stroke-linejoin="round"/>
+<rect x="735.0" y="1062.0" width="26.0" height="102.0" rx="9" fill="#33364a" stroke="#15172b" stroke-width="3"/>
+<path d="M828 1204V1232" fill="none" stroke="#15172b" stroke-width="22" stroke-linecap="round"/>
+<path d="M828 1204V1232" fill="none" stroke="#15161b" stroke-width="17" stroke-linecap="round"/>
+<text x="852.0" y="1230.4" font-size="24" fill="#15172b" text-anchor="middle" font-weight="800">6</text>
+<path d="M828.0 1160.0L828.0 1200.0" fill="none" stroke="#15172b" stroke-width="7" stroke-linejoin="round"/>
+<rect x="815.0" y="1062.0" width="26.0" height="102.0" rx="9" fill="#e5352b" stroke="#15172b" stroke-width="3"/>
+<text x="886.0" y="1104.0" font-size="23" fill="#4a4f68" text-anchor="start" font-weight="600">Only with the probes swapped:</text>
+<text x="886.0" y="1160.5" font-size="30" fill="#15172b" text-anchor="start" font-weight="800">black is +</text>
+<text x="886.0" y="1208.8" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">Solder it in R+10 and R+18</text>
+</svg>

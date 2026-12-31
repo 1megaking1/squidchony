@@ -194,11 +194,11 @@ def picture(b, parts, wires, sleeve, title):
 # ------------------------------------------------------------------------------ the markdown
 
 NAMES = {  # plain names for the nets, for the "what each strip carries" lists
-    "GND": "ground", "BAT+": "battery +", "VIN": "battery, after D3", "GATE1": "Q1's gate", "GP18": "GP18, power hold",
-    "BASE3": "Q3's base", "MODE": "MODE button", "GP19": "GP19, reads MODE", "VSW": "switched battery", "GATE2": "Q2's gate",
+    "GND": "ground", "BAT+": "battery +", "VIN": "battery, after D3", "GATE1": "Q1's gate", "GP15": "GP15, power hold",
+    "BASE3": "Q3's base", "MODE": "MODE button", "GP28": "GP28, reads MODE", "VSW": "switched battery", "GATE2": "Q2's gate",
     "GP9": "GP9, radar on", "RADON": "radar on", "BASE4": "Q4's base", "RADAR+": "switched radar supply",
-    "GP16": "GP16, MODE LED", "BASE6": "Q6's base", "LED_M-": "MODE LED \u2212", "GP17": "GP17, READ LED", "BASE5": "Q5's base",
-    "LED_R-": "READ LED \u2212", "5V": "5 V", "VSYS": "Pico supply (VSYS)", "3V3": "3.3 V", "VBAT": "battery reading",
+    "GP16": "GP16, MODE red", "GP17": "GP17, MODE green", "GP18": "GP18, MODE blue",
+    "GP19": "GP19, READ red", "GP20": "GP20, READ green", "GP21": "GP21, READ blue", "5V": "5 V", "VSYS": "Pico supply (VSYS)", "3V3": "3.3 V", "VBAT": "battery reading",
     "SIG": "signal to the Pico", "GP22": "GP22, READ button",
     "GP0": "GP0, screen MISO", "GP1": "GP1, screen TCS", "GP2": "GP2, screen SCK", "GP3": "GP3, screen MOSI",
     "GP4": "GP4, screen DC", "GP5": "GP5, screen RST", "GP6": "GP6, screen Lite", "GP7": "GP7, screen SDCS",
@@ -225,13 +225,15 @@ def markdown(b, parts, wires, leads, nets, sleeve):
            "", "</details>", "", "### Wires that leave the board", ""]
     rows = []
     for x in dict.fromkeys(ld.group for ld in leads):
-        rows += [(ld.ref, nice(ld.hole), ld.to, NAMES[ld.net]) for ld in leads if ld.group == x]
+        rows += [(ld.ref, " or ".join(map(nice, ld.holes())), ld.to,
+                  NAMES[ld.net] + (f" or {NAMES[ld.instead[1]]} ([which?](#the-black-wire))" if ld.instead else ""))
+                 for ld in leads if ld.group == x]
     out += [table(("Wire", "Hole", "Goes to", "Carries"), rows), ""]
     # what each strip carries, straight from the copper
     group = checks.connect(b, parts, wires)
     holes = {f"{p.ref}.{n}": h.lstrip("^") for p in parts for n, h in p.pins}
     net_of = {group(holes[pin]): net for net, pins in nets.items() for pin in pins.split()}
-    used = [h for p in parts for h in p.holes()] + [h for w in wires for h in (w.a, w.b)] + [ld.hole for ld in leads]
+    used = [h for p in parts for h in p.holes()] + [h for w in wires for h in (w.a, w.b)] + [h for ld in leads for h in ld.holes()]
     busy = {b.node[h] for h in used}
 
     def carries(node, hole):

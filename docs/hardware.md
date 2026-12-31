@@ -79,7 +79,7 @@ amplifier, which only get power while you're measuring.
 ```
 USB-C ─ IP2326 charger ─┐  (switches only while plugged in)
 2S pack ─ 2S BMS ─ P+ ──┴─ 1N5817 ─ Q1 ─┬─ 470µF ─ MIC2940A-5.0 ─┬─ 100µF ─ 1N5817 ─ Pico VSYS
-                         soft power     │                         └─ button LEDs (2N3904)
+                         soft power     │                         └─ button lights
                          switch         ├─ Q2 ─ 10Ω ─ 470µF ─ MCP1702 (1µF in/out) ─┬─ amplifier
                                         │  radar switch                             └─ 3.3Ω ─ 1000µF ─ radar
                                         └─ 470k ─┬─ GP26 (battery level)
@@ -107,20 +107,20 @@ USB-C ─ IP2326 charger ─┐  (switches only while plugged in)
               gate ●───────┘
                    │
                    ├───────── Q3 collector   (2N3904: emitter to GND,
-                   │                          base 10k to GP18 and 100k to GND)
+                   │                          base 10k to GP15 and 100k to GND)
                    ▼ D1 1N4148
                    │
-  GP19 ──►|────────●───── MODE button ───── GND
+  GP28 ──►|────────●───── MODE button ───── GND
        D2 1N4148
 ```
 
 - Pressing MODE pulls Q1's gate down through D1, which switches everything on. The Pico
-  starts, sets GP18 high so that Q3 holds the gate down, and checks that MODE is still held a
+  starts, sets GP15 high so that Q3 holds the gate down, and checks that MODE is still held a
   moment later, so a knock in a bag switches it straight back off. Hold MODE until the
   readings appear (about a second).
-- The Pico still reads MODE on GP19, through D2: about 0.5 V while pressed, which reads as
-  low. D2 also keeps the gate's battery voltage away from GP19 while the Pico is unpowered.
-- To switch off, the Pico saves, sets GP18 low and the 100k turns Q1 off. If MODE is still
+- The Pico still reads MODE on GP28, through D2: about 0.5 V while pressed, which reads as
+  low. D2 also keeps the gate's battery voltage away from GP28 while the Pico is unpowered.
+- To switch off, the Pico saves, sets GP15 low and the 100k turns Q1 off. If MODE is still
   held, D1 keeps the power on until it's let go.
 - Off, the only drain is the BMS and charger boards, about 10–20 µA, so a charged pack lasts
   months (its own self-discharge is the limit). Check that the charger board has no LED lit
@@ -195,7 +195,7 @@ charger may never see the current fall and its "full" light may not come on.)
   after a short circuit (a big capacitor charging at switch-on can look like one) and only
   come back once the charger is plugged in.
 - If it starts but goes off as soon as you let go of MODE, Q3 isn't holding the gate: check
-  the 10k from GP18 to its base and the transistor's pinout.
+  the 10k from GP15 to its base and the transistor's pinout.
 
 ## Pico pins
 
@@ -211,9 +211,10 @@ sit on the other.
 | GP6 | screen backlight (Lite): on/off only |
 | GP7 | screen's microSD chip select (unused for now, held high) |
 | GP22 | READ button to GND (internal pull-up) |
-| GP19 | MODE button, through D2 (internal pull-up) |
-| GP17 / GP16 | READ / MODE LEDs, through 4.7 kΩ to each 2N3904 base |
-| GP18 | soft power switch: high holds the chrono on (10 kΩ to Q3's base) |
+| GP28 | MODE button, through D2 (internal pull-up) |
+| GP21 / GP20 / GP19 | READ's light: blue / green / red |
+| GP18 / GP17 / GP16 | MODE's light: blue / green / red |
+| GP15 | soft power switch: high holds the chrono on (10 kΩ to Q3's base) |
 | GP9 | radar switch: high powers the radar and amplifier (10 kΩ to Q4's base) |
 | GP26 (ADC0) | battery, from the 470k/100k divider, 100 nF to GND |
 | GP27 (ADC1) | radar signal from the 10k/15k divider, 1 nF to GND |
@@ -221,14 +222,22 @@ sit on the other.
 
 Avoid GP23, GP24, GP25 and GP29: the Pico 2 W uses them for the wireless chip.
 
-**Button LEDs:** each 2N3904 has its emitter on ground and the LED (plus resistor) between
-the 5 V rail and the collector. Check what your buttons' LEDs are rated for. Ones marked for
-5 V usually have the resistor built in and connect straight across. A bare LED needs about
-150 Ω in series (around 15 mA at 5 V). Ones rated 12 V will be dim on 5 V. The firmware only
-ever switches them fully on or off, never dims them, and doesn't change them while a shot is
-being measured. The LED needs its own two pins, separate from the switch's (most LED buttons
-have C, NO and NC for the switch plus + and − for the LED). Wire MODE's switch between GND and
-the two diodes, and READ's between GND and GP22.
+**Button lights:** each button has a red, a green and a blue LED that share one wire, and each
+color hangs straight on a pin of its own. The shared wire goes to 5 V or to ground, whichever way
+the button is made ([how to tell](wiring.md#the-black-wire)). The firmware finds out by itself
+which one it is: with the shared wire on 5 V, the LEDs hold their pins up against a weak
+pull-down. Then a color is on when its pin pulls low (shared +) or drives high (shared −), and off
+when the pin lets go.
+
+- **Get the 3–6 V version**, with the resistors built in. At 5 V a color then draws around 10 to
+  15 mA, which a pin can take. With the shared wire on ground the pins only give 3.3 V, so green
+  and blue are dimmer. A 12 or 24 V version is dim or dark either way.
+- **Only GP0 to GP22 can take 5 V** on the Pico 2, and only while it's powered. The 5 V rail feeds
+  the Pico, so the two always come up together. GP26 to GP28 can't take it, so no light goes there.
+- The firmware only switches the lights fully on or off, never dims them, and leaves them alone
+  while a shot is being measured. What the colors mean is in `lights.h`.
+
+MODE's switch goes between GND and the two diodes, and READ's between GND and GP22.
 
 ## Shielding and enclosure
 

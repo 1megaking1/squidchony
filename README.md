@@ -11,7 +11,8 @@ Raspberry Pi Pico 2 W. The Pico works out each shot's speed, shows it on a 2.0" 
 the string's average, SD, spread, slowest, fastest and rate of fire, and serves a phone page
 over its own Wi-Fi network, so it works in the woods with no internet or cell signal. There
 is no power switch: holding MODE switches it on, it switches itself off when unused, and
-off it draws so little that a charged battery lasts months in a gear bag.
+off it draws so little that a charged battery lasts months in a gear bag. The lights in the two
+buttons say what it's doing: green for ready, a white flash for a good shot, red for try again.
 
 **Status: early development.** The signal processing runs and is tested in simulation. The
 firmware compiles for the Pico 2 W (CI builds it on every push) but has not run on real
@@ -33,7 +34,7 @@ hardware yet. Expect to tune things once there are real echoes to look at.
 | `firmware/squidchrony/` | Arduino sketch for the Pico 2 W (earlephilhower arduino-pico core) |
 | `firmware/squidchrony/dsp.*` | Signal processing: decimation filter, per-frame spectrum, shot tracking, drag and geometry fit. Plain C++, so it also runs on a PC |
 | `firmware/squidchrony/screens.*`, `pet.*` | What the screen shows and what the squid does. Plain C++ too, so the screen can be drawn and tested on a PC |
-| `tests/host/` | Simulated shots run through the same code, plus settings, shot-log, power, screen and squid tests (`make -C tests/host`) |
+| `tests/host/` | Simulated shots run through the same code, plus settings, shot-log, power, screen, squid and button-light tests (`make -C tests/host`) |
 | `web/chrono-remote.html` | The phone page. Served by the chrono it shows live data; opened anywhere else it's a demo with simulated shots |
 | `tools/` | `make_art.py` (draws the squid, splats, icons and letters for the screen and the page), `make_web_header.py` (packs the page into the firmware), `mock_chrono.py` (fake API for working on the page), `design_fir.py` (decimation filter), `wiring_map.py` (draws the wiring maps and parts tables, and checks them against the circuit and the firmware's pins; the boards are in `wiring/boards.py`) |
 | `sim/` | The original feasibility simulation and amplifier frequency-response check |

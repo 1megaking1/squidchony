@@ -15,7 +15,7 @@ from . import boards as bd
 
 # ------------------------------------------------------------------------------ the wiring
 
-SOLID_GROUND = ("U1.4 U2.GND U3.GND Q3.E Q4.E Q5.E Q6.E C4.- C11.- C12.- C13.2 C15.- C18.- "
+SOLID_GROUND = ("U1.4 U2.GND U3.GND Q3.E Q4.E C4.- C11.- C12.- C13.2 C15.- C18.- "
                 "R3.2 R13.2 R16.2 R20.2 R27.2 RADAR.GND PICO.8 PICO.28").split()
 
 
@@ -66,8 +66,9 @@ def wiring(b, parts, wires, leads, nets):
     for w in wires:
         take(w.a, w.ref)
         take(w.b, w.ref)
-    for ld in leads:
-        take(ld.hole, ld.ref)
+    ends = [(ld.ref, *at) for ld in leads for at in ((ld.hole, ld.net), ld.instead) if at]
+    for ref, hole, _ in ends:
+        take(hole, ref)
     if bad:
         return bad, sleeve
 
@@ -87,17 +88,17 @@ def wiring(b, parts, wires, leads, nets):
         group_net.setdefault(group(hole), set()).add(net)
     for w in wires:
         group_net.setdefault(group(w.a), set()).add(w.net)
-    for ld in leads:
-        group_net.setdefault(group(ld.hole), set()).add(ld.net)
+    for _, hole, net in ends:
+        group_net.setdefault(group(hole), set()).add(net)
     for pin in want:
         if pin not in pin_hole:
             bad.append(f"schematic pin {pin} is not on the board")
     for net, gs in net_groups.items():
         if len(gs) > 1:
             bad.append(f"net {net} is in {len(gs)} separate pieces")
-    for x, hole in [(w, h) for w in wires for h in (w.a, w.b)] + [(ld, ld.hole) for ld in leads]:
-        if group(hole) not in net_groups.get(x.net, ()):
-            bad.append(f"{x.ref} in {hole} doesn't reach {x.net}")
+    for ref, hole, net in [(w.ref, h, w.net) for w in wires for h in (w.a, w.b)] + ends:
+        if group(hole) not in net_groups.get(net, ()):
+            bad.append(f"{ref} in {hole} doesn't reach {net}")
     for g, ns in group_net.items():
         if len(ns) > 1:
             bad.append(f"these nets touch: {', '.join(sorted(ns))}")
@@ -186,7 +187,7 @@ def footprint(b, parts, wires, leads):
         out += [(p.ref, "leg", bar(q, z, half)) for q, z in p.legs(b)]
     for x, kind, half in [(w, "wire", HALF_WIRE) for w in wires] + [(ld, "lead", HALF_LEAD) for ld in leads]:
         path = x.path(b)
-        out += [(x.ref, "pad", bd.circle(*b.pos[h], PAD, 12)) for h in ((x.a, x.b) if kind == "wire" else (x.hole,))]
+        out += [(x.ref, "pad", bd.circle(*b.pos[h], PAD, 12)) for h in ((x.a, x.b) if kind == "wire" else x.holes())]
         if getattr(x, "side", None) != "back":
             out += [(x.ref, kind, bar(s, e, half)) for s, e in zip(path, path[1:])]
     out += [(f"the corner screw at {x},{y}", "body", bd.circle(x, y, SCREW)) for x, y, r, _ in b.mounts if r < 50]

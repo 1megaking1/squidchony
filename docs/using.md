@@ -2,20 +2,20 @@
 
 ## Quick start
 
-1. Hold MODE for about a second, until the readings appear, to switch it on. The squid tells
-   you the Wi-Fi name (`CHRONO-xxxx`) for a few seconds.
+1. Hold MODE for about a second to switch it on, until the readings appear and both buttons go
+   red, green, blue. The squid tells you the Wi-Fi name (`CHRONO-xxxx`) for a few seconds.
 2. Hold it upright on top of the barrel, like an X-Radar: radar end down, about an inch behind
    the muzzle, the screen facing you. Or stand it on its head 3–6 ft in front of the muzzle, aimed
    back at it, with the shot passing 3–4 in above the radar, and use your phone. Pick the same
    mounting in the menu or on the phone, and for downrange enter the distance.
-3. **Hold READ and shoot.** Let go when you're done. Each shot appears as a big number with
-   the string's statistics underneath. Or turn on Auto read and just shoot.
+3. **Hold READ and shoot once it's green.** Let go when you're done. Each shot appears as a big
+   number with the string's statistics underneath. Or turn on Auto read and just shoot.
 
 ## Buttons
 
 | Button | Press | Does |
 |---|---|---|
-| READ | hold | measure while held (the READ LED is on; it blinks off once per shot) |
+| READ | hold | measure while held |
 | READ | click | tickle the squid |
 | MODE | hold about 1 s, while off | switch on |
 | MODE | click | start a new string |
@@ -30,7 +30,21 @@ closes after 30 s). Items: projectile, report (muzzle or at the chrono), units, 
 mounting, distance (downrange only), auto read, auto off, Wi-Fi, delete last shot, ink, and the
 squid itself (how many shots until it grows).
 
-**MODE LED:** on when a phone is connected, blinking while Wi-Fi waits for one, off with Wi-Fi off.
+## The lights
+
+| Button | Light | Means |
+|---|---|---|
+| READ | blue | the radar is waking up (half a second) |
+| READ | green | ready: shoot |
+| READ | white flash | got the shot |
+| READ | red flash | no clear reading: shoot again |
+| MODE | blue | a phone is connected |
+| MODE | blinking blue | waiting for a phone |
+| MODE | red | battery low: charge soon |
+
+READ is dark when it isn't measuring, and MODE is dark with Wi-Fi off. In a fast burst READ stays
+white until the burst is over. When the chrono switches on, both buttons go red, green, blue once,
+so you can see that every color works. The buttons on the phone page's squid light up the same way.
 
 ## The screen
 

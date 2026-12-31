@@ -6,12 +6,12 @@ Draws the wiring maps for the chrono's two solderable breadboards, and checks th
 
 wiring/boards.py holds the two boards: every part, the holes it sits in, every wire. To move something, change it there.
 wiring/checks.py follows the copper to compare it with the schematic, and makes sure nothing overlaps.
-wiring/drawing.py, tables.py and stack.py make the pictures; wiring/shapes.py draws the parts.
+wiring/drawing.py, tables.py, buttons.py and stack.py make the pictures; wiring/shapes.py draws the parts.
 """
 import pathlib
 import sys
 
-from wiring import boards, checks, drawing, stack, tables
+from wiring import boards, buttons, checks, drawing, stack, tables
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "wiring"
@@ -22,20 +22,23 @@ FIRMWARE = {  # pin in config.h -> something on the main board that must reach i
     "PIN_RADAR_ADC": "Signal", "PIN_BATT_ADC": "R19.2", "PIN_SPI_MISO": "Screen MISO", "PIN_TFT_CS": "Screen TCS",
     "PIN_SPI_SCK": "Screen SCK", "PIN_SPI_MOSI": "Screen MOSI", "PIN_TFT_DC": "Screen DC", "PIN_TFT_RST": "Screen RST",
     "PIN_TFT_BL": "Screen Lite", "PIN_SD_CS": "Screen SDCS", "PIN_BTN_READ": "READ switch", "PIN_BTN_MODE": "D2.A",
-    "PIN_LED_READ": "R17.1", "PIN_LED_MODE": "R18.1", "PIN_POWER_HOLD": "R12.1", "PIN_RADAR_EN": "Radar on",
+    "PIN_READ_BLUE": "READ blue", "PIN_READ_GREEN": "READ green", "PIN_READ_RED": "READ red",
+    "PIN_MODE_BLUE": "MODE blue", "PIN_MODE_GREEN": "MODE green", "PIN_MODE_RED": "MODE red",
+    "PIN_POWER_HOLD": "R12.1", "PIN_RADAR_EN": "Radar on",
 }
 
 SUB = ("Parts side. Every part is drawn at its real size and shape, turned the way it goes in.",
        "Holes are row, then letter: 23A is row 23, column A. In each row, A\u2013E are joined and F\u2013J are joined.")
 BATTERY, FIVE, GROUND, SIGNAL = ("#ff3b30", "battery"), ("#ff9500", "5 V"), ("#8b93a7", "ground"), ("#32d74b", "signal")
 SLEEVE = ("#ffe14d", "slip insulation on this leg")
-KEY_MAIN = (BATTERY, FIVE, ("#ffd60a", "3.3 V"), GROUND, SIGNAL, ("#64d2ff", "buttons, on/off control"), ("#ff6bcb", "button LED"),
-            ("#a8a4ff", "screen"), SLEEVE)
+KEY_MAIN = (BATTERY, FIVE, ("#ffd60a", "3.3 V"), GROUND, SIGNAL, ("#64d2ff", "switches, on/off control"), ("#ff6bcb", "button lights"),
+            ("#a8a4ff", "screen"))
 KEY_RADAR = (BATTERY, ("#ff9500", "quiet 5 V"), GROUND, SIGNAL, ("#64d2ff", "on/off control"), ("#bf5af2", "2.5 V reference"), SLEEVE)
 NOTES_MAIN = (
     ("Q1 and U2 lie flat, past the left edge, metal side up.", "Q1's metal carries the battery. Cover both with tape."),
     ("C11 and C12 lie on their sides.", "Bend the legs before you solder. A dab of hot glue underneath stops them rattling."),
-    ("R13, D2 and D3 stand on one end,", "with the other leg bent over. On D2 and D3 the band is at the top."),
+    ("R12, D2 and D3 stand on one end,", "with the other leg bent over. On D2 and D3 the band is at the top."),
+    ("Each button's black wire (6) goes in the + rail or the \u2212 rail,", "depending on how the button is made. The guide has a one-minute test. Until then, leave it loose."),
     ("The Pico goes in last,", "after the meter checks. Nothing sits underneath it."),
 )
 NOTES_RADAR = (
@@ -57,7 +60,7 @@ def main():
     failed = False
     doc = DOC.read_text()
     both = boards.main_board(), boards.radar_board()
-    pictures = {"stack": stack.picture(*both)}
+    pictures = {"stack": stack.picture(*both), "buttons": buttons.picture(both[0][3])}
     for t in checks.between(*both):
         print("Between the boards:", t)
         failed = True

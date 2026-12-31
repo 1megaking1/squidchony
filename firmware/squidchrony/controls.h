@@ -1,10 +1,12 @@
-// The two LED push buttons. Buttons pull the pin to ground; LEDs switch fully on or off
-// (no dimming: PWM would show up as noise in the radar band).
+// The two push buttons and the RGB lights in them. A pressed button pulls its pin to ground.
+// The lights hang straight on the Pico's pins; what their colors mean is in lights.h.
 //
 // MODE is also the power button: wired through a diode to the soft power switch, it turns the
 // chrono on by itself (docs/hardware.md). The press that switched it on produces no events.
 #pragma once
 #include <stdint.h>
+
+#include "lights.h"
 
 namespace controls {
 
@@ -32,6 +34,6 @@ Event poll(uint32_t now_ms);
 bool readHeld();
 bool modeHeld();
 uint32_t modeHeldMs(uint32_t now_ms);  // how long MODE has been down (0 if up or ignored)
-void setLeds(bool read_on, bool mode_on);
+void setLights(const lights::Pair& p);
 
 }  // namespace controls

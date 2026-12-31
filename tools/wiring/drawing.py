@@ -11,15 +11,15 @@ NUMBERS = ((45,), (415, 358), (1643, 1802), (2013,))  # where the row numbers ma
 NET_COLOR = {
     "GND": "#8b93a7", "BAT+": "#ff3b30", "VSW": "#ff3b30", "RADAR+": "#ff3b30", "FILT2": "#ff3b30", "GATE1": "#64d2ff",
     "5V": "#ff9500", "5VA": "#ff9500", "VRAD": "#ff9500", "3V3": "#ffd60a", "VBAT": "#32d74b", "SIG": "#32d74b", "N2": "#32d74b",
-    "VREF": "#bf5af2", "GP18": "#64d2ff", "GP19": "#64d2ff", "GP9": "#64d2ff", "RADON": "#64d2ff", "MODE": "#64d2ff", "GP22": "#64d2ff",
-    "LED_M-": "#ff6bcb", "LED_R-": "#ff6bcb",
+    "VREF": "#bf5af2", **{f"GP{n}": "#ff6bcb" for n in range(16, 22)},  # the button lights
 }
-SCREEN = "#a8a4ff"
+SCREEN, CONTROL = "#a8a4ff", "#64d2ff"
+DYE = {"green": "#17a05a", "blue": "#2f6bff", "red": "#e5352b", "black": "#15161b"}  # the buttons' own wires
 BOARD = "#15161b"
 
 
 def color(net, group=""):
-    return NET_COLOR.get(net, SCREEN if group == "Screen" else "#64d2ff")
+    return NET_COLOR.get(net, SCREEN if group == "Screen" else CONTROL)
 
 
 def bare_board(v, b, used):
@@ -97,17 +97,23 @@ def spot(b, path, taken, w, h):
     return best[1:]
 
 
+def goes(ld):
+    """Where a wire that leaves the board starts and ends, in words."""
+    return f"hole {' or '.join(ld.holes()).replace('-', sh.MINUS)}  \u2192  {ld.to}"
+
+
 def board_map(b, parts, wires, leads, sleeve, title, sub, notes=(), key=()):
     low = any(ld.side == "bottom" for ld in leads)
     under = 110 if low else 50                       # room for the names of wires that leave at the bottom
     ny = MT + b.h * S + under
-    g = sh.Svg(int(b.w * S + 2 * MX), int(ny + sum(38 + 30 * len(n[1:]) for n in notes) + 80), f"{title}: wiring map, parts side")
+    right = max([MX] + [int(70 + 9.6 * len(goes(ld))) for ld in leads if ld.path(b)[-1][0] > b.w / 2])  # room for the names there
+    g = sh.Svg(int(b.w * S + MX + right), int(ny + sum(38 + 30 * len(n[1:]) for n in notes) + 80), f"{title}: wiring map, parts side")
     v = sh.View(g, MX, MT, S)
     g.rect(0, 0, g.w, g.h, "#fff")
     g.text(MX, 58, title, 50, sh.INK, "start", 800)
     for i, t in enumerate(sub):
         g.text(MX, 108 + 32 * i, t, 24, "#4a4f68", "start", 500)
-    used = {h for p in parts for h in p.holes()} | {h for w in wires for h in (w.a, w.b)} | {ld.hole for ld in leads}
+    used = {h for p in parts for h in p.holes()} | {h for w in wires for h in (w.a, w.b)} | {h for ld in leads for h in ld.holes()}
     bare_board(v, b, used)
 
     def cable(path, c, width, dash=""):
@@ -121,6 +127,8 @@ def board_map(b, parts, wires, leads, sleeve, title, sub, notes=(), key=()):
     for ld in leads:
         cable(ld.path(b), color(ld.net, ld.group), 9)
         g.disc(*v.at(b.pos[ld.hole]), 14, color(ld.net, ld.group), 'stroke="#fff" stroke-width="3"')
+        if ld.instead:  # the other hole it may go in: a ring
+            g.disc(*v.at(b.pos[ld.instead[0]]), 13, BOARD, f'stroke="{color(ld.instead[1])}" stroke-width="5"')
     for p in parts:
         if p.kind not in ("soic8", "ontop"):
             sh.part(v, p, b, sleeve.get(p.ref, ()))
@@ -166,7 +174,7 @@ def board_map(b, parts, wires, leads, sleeve, title, sub, notes=(), key=()):
         found.sort(key=lambda q: q[0])
         ys = spread([y for y, *_ in found], 58) if way else [y for y, *_ in found]
         for at, (y, x, ld) in zip(ys, found):
-            c, name = color(ld.net, ld.group), f"hole {ld.hole.replace('-', sh.MINUS)}  \u2192  {ld.to}"
+            c, name = color(ld.net, ld.group), goes(ld)
             if not way:
                 g.line([(x, y), (x, y + 32)], "#fff", 15)
                 g.line([(x, y), (x, y + 32)], c, 9)
@@ -176,7 +184,10 @@ def board_map(b, parts, wires, leads, sleeve, title, sub, notes=(), key=()):
                 continue
             a = "end" if way < 0 else "start"
             g.line([(x, y), (x + way * 34, at)], c, 9)
-            g.disc(x + way * 34, at, 9, c)
+            if ld.dye:  # the end that comes out of the button, in its own color
+                g.disc(x + way * 34, at, 12, DYE[ld.dye], f'stroke="{sh.INK}" stroke-width="2"')
+            else:
+                g.disc(x + way * 34, at, 9, c)
             g.text(x + way * 52, at - 14, ld.ref, 27, sh.INK, a, 800)
             g.text(x + way * 52, at + 16, name, 20, "#4a4f68", a, 500)
     # notes, then what the colors mean

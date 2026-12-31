@@ -17,7 +17,7 @@ delete it if you use a pouch pack.
 | 1 | 1528-4311-ND | Adafruit 4311, 2.0" 320×240 IPS (ST7789) | screen |
 | 2 | 296-20801-ND | OPA2365AID | amplifier op-amp (1 + spare) |
 | 1 | 1528-1071-ND | Adafruit 1212 SOIC-8 adapters (6-pack) | op-amp onto the breadboard |
-| 6 | 2N3904FS-ND | 2N3904 | button LEDs (2), power hold (1), radar switch (1), spares (2) |
+| 6 | 2N3904FS-ND | 2N3904 | power hold (1), radar switch (1), spares (4) |
 
 **Power**
 
@@ -64,7 +64,7 @@ as three.
 | Qty | DigiKey # | Value | Where (how many used) |
 |---|---|---|---|
 | 10 | S10CACT-ND | 10 Ω | radar supply filter before the MCP1702 (1); three in parallel after it (3) |
-| 10 | S4.7KCACT-ND | 4.7 kΩ | amplifier R4, R5, R6 (3); LED transistor bases (2) |
+| 10 | S4.7KCACT-ND | 4.7 kΩ | amplifier R4, R5, R6 (3) |
 | 10 | S10KCACT-ND | 10 kΩ | bias divider R2, R3 (2); ADC divider top (1); power and radar switch transistor bases (2) |
 | 10 | S15KCACT-ND | 15 kΩ | ADC divider bottom (1) |
 | 10 | S220KCACT-ND | 220 kΩ | gain R7, R8 (2), the starting value |
@@ -72,7 +72,7 @@ as three.
 | 10 | S150KCACT-ND | 150 kΩ | gain step (2) |
 | 10 | S330KCACT-ND | 330 kΩ | gain step (2) |
 | 10 | S473KCACT-ND | 470 kΩ | battery divider top (1); gain step (2) |
-| 10 | S150CACT-ND | 150 Ω | button LEDs, only if they have no built-in resistor (2) |
+| 10 | S150CACT-ND | 150 Ω | only for buttons without built-in resistors: one per color (6) |
 
 The radar supply filter after the MCP1702 was a single 2.2 Ω, which DigiKey has on backorder
 until late December 2026. Three of the 10 Ω in parallel (3.3 Ω) do the same job: anything from
@@ -86,7 +86,7 @@ UVR1C102MPD).
 | Part | Where | Notes |
 |---|---|---|
 | CDM324 24 GHz radar module, ×2 | AliExpress (ordered) | an InnoSenT IPM-165 copy: 4.75 to 5.25 V |
-| LED momentary buttons, ×2 | AliExpress (ordered) | check what voltage their LEDs are rated for (see docs/hardware.md) |
+| Momentary buttons with an RGB light, ×2 | AliExpress (ordered) | six wires each: two for the switch, four for the light. The 3–6 V version (see docs/wiring.md#the-buttons) |
 | 2S battery | see below | either a 2S Li-ion/LiPo pouch pack or 2 × 18650 cells |
 | 2S BMS (protection) board | AliExpress: "2S 7.4V BMS balance", e.g. HX-2S-JH20 | the Li-ion/LiPo (4.2 V per cell) version, not LiFePO4. Skip it only if the pack has protection built in |
 | USB-C 2S charger board (IP2326) | AliExpress: "Type-C 2S 8.4V boost charging board IP2326" (for example the "Nextronics" Type-C 2S/3S board, 2S version) | 2S, 8.4 V, with a balance (midpoint) pad |

@@ -124,7 +124,11 @@ def flat(v, p, b, sleeve, painted):
     if not painted:
         off = 0 if p.kind in ("res", "bead") else -15 * k  # clear of the band
         small = {"res": 17, "do35": 14, "do41": 17, "bead": 17}[p.kind]
-        names(v, cx + off * math.cos(u), cy + off * math.sin(u), p.ref, p.value, ink, {"res": 21, "do41": 28}.get(p.kind, 24), small)
+        tilt = (math.degrees(u) + 90) % 180 - 90
+        lean = tilt if 25 < abs(tilt) < 85 else 0  # on a steep one the words only fit along the body
+        g.add(f'<g transform="translate({cx + off * math.cos(u):.1f} {cy + off * math.sin(u):.1f}) rotate({lean:.1f})">')
+        names(v, 0, 0, p.ref, p.value, ink, {"res": 21, "do41": 28}.get(p.kind, 24), small)
+        g.add("</g>")
 
 
 def can(v, p, b):

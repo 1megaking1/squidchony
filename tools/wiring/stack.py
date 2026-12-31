@@ -14,6 +14,7 @@ DEPTH = {  # how far each layer is from the front, in mm
     "radar": 3.6, "socket": 7.1, "radar board": 15.6, "copper": 19.2, "main board": 22.2, "screen": 30.6, "back": 36.2,
 }
 DEEP = 37.4
+READY, PHONE = "#2ce56a", "#2f8bff"  # what the buttons light up in: ready to shoot, phone connected
 RADAR_ROW, RADAR_X = 25, 36     # the middle of the antenna on the radar board: row, mils from the left edge
 LINE = f'stroke="{sh.EDGE}" stroke-width="2"'
 
@@ -89,7 +90,7 @@ def from_side(g, main, radar, x0, y0, s):
         g.line(path, c, 5.5, 'stroke-linecap="round"')
     box(4, 25, 4, BOARDS - 5, "#ffe9b8", 6, f'stroke="{sh.EDGE}" stroke-width="2" stroke-dasharray="8 6"')
     g.text(X(9.7), Y(BOARDS / 2), "battery", 25, "#7a5a00", weight=800, rot=-90)
-    for y, c in ((16, "#5cf2a0"), (40, "#ff6bcb")):
+    for y, c in ((16, READY), (40, PHONE)):
         box(DEEP - 22, DEEP, y - 6.5, y + 6.5, "#4b4f66", 3)
         box(DEEP - 0.5, DEEP + 2.2, y - 8.5, y + 8.5, "#c9ccd6", 5)
         box(DEEP + 2, DEEP + 3.4, y - 5.5, y + 5.5, c, 4)
@@ -223,7 +224,7 @@ def picture(main, radar):
     g.rect(sx + 9.2 * q, sy + 2.4 * q, 40.8 * q, 30.6 * q, "#1b0f3a", 4)
     g.text(sx + 29.6 * q, sy + 14.6 * q, "284", 66, "#5cf2a0", weight=800)
     g.text(sx + 29.6 * q, sy + 27 * q, "fps", 26, "#ff6bcb", weight=800)
-    for by_, t, c in ((22, "READ", "#5cf2a0"), (46, "MODE", "#ff6bcb")):
+    for by_, t, c in ((22, "READ", READY), (46, "MODE", PHONE)):
         cx, cy = x2 + 50 * q, foot - (TALL - by_) * q
         g.disc(cx, cy, 9 * q, "#c9ccd6", LINE)
         g.disc(cx, cy, 6.6 * q, "#15161b", f'stroke="{c}" stroke-width="5"')

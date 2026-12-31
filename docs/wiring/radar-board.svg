@@ -1000,8 +1000,10 @@
 </g>
 <circle cx="1553.2" cy="1069.2" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
 <circle cx="1553.2" cy="1469.2" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
-<text x="1553.2" y="1267.7" font-size="21" fill="#0b3040" text-anchor="middle" font-weight="800">R22</text>
-<text x="1553.2" y="1288.2" font-size="17" fill="#0b3040" text-anchor="middle" font-weight="700">10 Ω</text>
+<g transform="translate(1553.2 1269.2) rotate(0.0)">
+<text x="0.0" y="-1.5" font-size="21" fill="#0b3040" text-anchor="middle" font-weight="800">R22</text>
+<text x="0.0" y="19.0" font-size="17" fill="#0b3040" text-anchor="middle" font-weight="700">10 Ω</text>
+</g>
 <path d="M1473.2 1069.2L1473.2 1469.2" fill="none" stroke="#0b0c10" stroke-width="11" stroke-linejoin="round"/>
 <path d="M1473.2 1069.2L1473.2 1469.2" fill="none" stroke="#d9dce6" stroke-width="7" stroke-linejoin="round"/>
 <g transform="translate(1473.2 1269.2) rotate(90.0)">
@@ -1012,8 +1014,10 @@
 </g>
 <circle cx="1473.2" cy="1069.2" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
 <circle cx="1473.2" cy="1469.2" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
-<text x="1473.2" y="1267.7" font-size="21" fill="#0b3040" text-anchor="middle" font-weight="800">R23</text>
-<text x="1473.2" y="1288.2" font-size="17" fill="#0b3040" text-anchor="middle" font-weight="700">10 Ω</text>
+<g transform="translate(1473.2 1269.2) rotate(0.0)">
+<text x="0.0" y="-1.5" font-size="21" fill="#0b3040" text-anchor="middle" font-weight="800">R23</text>
+<text x="0.0" y="19.0" font-size="17" fill="#0b3040" text-anchor="middle" font-weight="700">10 Ω</text>
+</g>
 <path d="M1633.2 1069.2L1633.2 1469.2" fill="none" stroke="#0b0c10" stroke-width="11" stroke-linejoin="round"/>
 <path d="M1633.2 1069.2L1633.2 1469.2" fill="none" stroke="#d9dce6" stroke-width="7" stroke-linejoin="round"/>
 <g transform="translate(1633.2 1269.2) rotate(90.0)">
@@ -1024,8 +1028,10 @@
 </g>
 <circle cx="1633.2" cy="1069.2" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
 <circle cx="1633.2" cy="1469.2" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
-<text x="1633.2" y="1267.7" font-size="21" fill="#0b3040" text-anchor="middle" font-weight="800">R24</text>
-<text x="1633.2" y="1288.2" font-size="17" fill="#0b3040" text-anchor="middle" font-weight="700">10 Ω</text>
+<g transform="translate(1633.2 1269.2) rotate(0.0)">
+<text x="0.0" y="-1.5" font-size="21" fill="#0b3040" text-anchor="middle" font-weight="800">R24</text>
+<text x="0.0" y="19.0" font-size="17" fill="#0b3040" text-anchor="middle" font-weight="700">10 Ω</text>
+</g>
 <path d="M913.2 2189.2L913.2 1949.2" fill="none" stroke="#0b0c10" stroke-width="11" stroke-linejoin="round"/>
 <path d="M913.2 2189.2L913.2 1949.2" fill="none" stroke="#d9dce6" stroke-width="7" stroke-linejoin="round"/>
 <g transform="translate(913.2 2069.2) rotate(-90.0)">
@@ -1036,8 +1042,10 @@
 </g>
 <circle cx="913.2" cy="2189.2" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
 <circle cx="913.2" cy="1949.2" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
-<text x="913.2" y="2067.7" font-size="21" fill="#0b3040" text-anchor="middle" font-weight="800">R4</text>
-<text x="913.2" y="2088.2" font-size="17" fill="#0b3040" text-anchor="middle" font-weight="700">4.7k</text>
+<g transform="translate(913.2 2069.2) rotate(0.0)">
+<text x="0.0" y="-1.5" font-size="21" fill="#0b3040" text-anchor="middle" font-weight="800">R4</text>
+<text x="0.0" y="19.0" font-size="17" fill="#0b3040" text-anchor="middle" font-weight="700">4.7k</text>
+</g>
 <path d="M1553.2 1709.2L1553.2 2029.2" fill="none" stroke="#0b0c10" stroke-width="11" stroke-linejoin="round"/>
 <path d="M1553.2 1709.2L1553.2 2029.2" fill="none" stroke="#d9dce6" stroke-width="7" stroke-linejoin="round"/>
 <path d="M1553.2 1724.2L1553.2 1869.2" fill="none" stroke="#0b0c10" stroke-width="18" stroke-linejoin="round"/>
@@ -1052,8 +1060,10 @@
 </g>
 <circle cx="1553.2" cy="1709.2" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
 <circle cx="1553.2" cy="2029.2" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
-<text x="1553.2" y="1867.7" font-size="21" fill="#0b3040" text-anchor="middle" font-weight="800">R6</text>
-<text x="1553.2" y="1888.2" font-size="17" fill="#0b3040" text-anchor="middle" font-weight="700">4.7k</text>
+<g transform="translate(1553.2 1869.2) rotate(0.0)">
+<text x="0.0" y="-1.5" font-size="21" fill="#0b3040" text-anchor="middle" font-weight="800">R6</text>
+<text x="0.0" y="19.0" font-size="17" fill="#0b3040" text-anchor="middle" font-weight="700">4.7k</text>
+</g>
 <path d="M1553.2 2109.2L1553.2 2349.2" fill="none" stroke="#0b0c10" stroke-width="11" stroke-linejoin="round"/>
 <path d="M1553.2 2109.2L1553.2 2349.2" fill="none" stroke="#d9dce6" stroke-width="7" stroke-linejoin="round"/>
 <g transform="translate(1553.2 2229.2) rotate(90.0)">
@@ -1064,8 +1074,10 @@
 </g>
 <circle cx="1553.2" cy="2109.2" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
 <circle cx="1553.2" cy="2349.2" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
-<text x="1553.2" y="2227.7" font-size="21" fill="#0b3040" text-anchor="middle" font-weight="800">R5</text>
-<text x="1553.2" y="2248.2" font-size="17" fill="#0b3040" text-anchor="middle" font-weight="700">4.7k</text>
+<g transform="translate(1553.2 2229.2) rotate(0.0)">
+<text x="0.0" y="-1.5" font-size="21" fill="#0b3040" text-anchor="middle" font-weight="800">R5</text>
+<text x="0.0" y="19.0" font-size="17" fill="#0b3040" text-anchor="middle" font-weight="700">4.7k</text>
+</g>
 <path d="M1933.2 2349.2L1713.2 2349.2" fill="none" stroke="#0b0c10" stroke-width="11" stroke-linejoin="round"/>
 <path d="M1933.2 2349.2L1713.2 2349.2" fill="none" stroke="#d9dce6" stroke-width="7" stroke-linejoin="round"/>
 <g transform="translate(1823.2 2349.2) rotate(180.0)">
@@ -1076,8 +1088,10 @@
 </g>
 <circle cx="1933.2" cy="2349.2" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
 <circle cx="1713.2" cy="2349.2" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
-<text x="1823.2" y="2347.7" font-size="21" fill="#0b3040" text-anchor="middle" font-weight="800">R2</text>
-<text x="1823.2" y="2368.2" font-size="17" fill="#0b3040" text-anchor="middle" font-weight="700">10k</text>
+<g transform="translate(1823.2 2349.2) rotate(0.0)">
+<text x="0.0" y="-1.5" font-size="21" fill="#0b3040" text-anchor="middle" font-weight="800">R2</text>
+<text x="0.0" y="19.0" font-size="17" fill="#0b3040" text-anchor="middle" font-weight="700">10k</text>
+</g>
 <path d="M1633.2 2349.2L1633.2 2589.2" fill="none" stroke="#0b0c10" stroke-width="11" stroke-linejoin="round"/>
 <path d="M1633.2 2349.2L1633.2 2589.2" fill="none" stroke="#d9dce6" stroke-width="7" stroke-linejoin="round"/>
 <g transform="translate(1633.2 2469.2) rotate(90.0)">
@@ -1088,8 +1102,10 @@
 </g>
 <circle cx="1633.2" cy="2349.2" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
 <circle cx="1633.2" cy="2589.2" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
-<text x="1633.2" y="2467.7" font-size="21" fill="#0b3040" text-anchor="middle" font-weight="800">R3</text>
-<text x="1633.2" y="2488.2" font-size="17" fill="#0b3040" text-anchor="middle" font-weight="700">10k</text>
+<g transform="translate(1633.2 2469.2) rotate(0.0)">
+<text x="0.0" y="-1.5" font-size="21" fill="#0b3040" text-anchor="middle" font-weight="800">R3</text>
+<text x="0.0" y="19.0" font-size="17" fill="#0b3040" text-anchor="middle" font-weight="700">10k</text>
+</g>
 <path d="M1633.2 1949.2L1633.2 1629.2" fill="none" stroke="#0b0c10" stroke-width="11" stroke-linejoin="round"/>
 <path d="M1633.2 1949.2L1633.2 1629.2" fill="none" stroke="#d9dce6" stroke-width="7" stroke-linejoin="round"/>
 <path d="M1633.2 1644.2L1633.2 1789.2" fill="none" stroke="#0b0c10" stroke-width="18" stroke-linejoin="round"/>
@@ -1104,8 +1120,10 @@
 </g>
 <circle cx="1633.2" cy="1949.2" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
 <circle cx="1633.2" cy="1629.2" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
-<text x="1633.2" y="1787.7" font-size="21" fill="#0b3040" text-anchor="middle" font-weight="800">R26</text>
-<text x="1633.2" y="1808.2" font-size="17" fill="#0b3040" text-anchor="middle" font-weight="700">10k</text>
+<g transform="translate(1633.2 1789.2) rotate(0.0)">
+<text x="0.0" y="-1.5" font-size="21" fill="#0b3040" text-anchor="middle" font-weight="800">R26</text>
+<text x="0.0" y="19.0" font-size="17" fill="#0b3040" text-anchor="middle" font-weight="700">10k</text>
+</g>
 <path d="M1473.2 1629.2L1473.2 1789.2" fill="none" stroke="#0b0c10" stroke-width="11" stroke-linejoin="round"/>
 <path d="M1473.2 1629.2L1473.2 1789.2" fill="none" stroke="#d9dce6" stroke-width="7" stroke-linejoin="round"/>
 <g transform="translate(1479.6 1709.2) rotate(90.0)">
@@ -1116,8 +1134,10 @@
 </g>
 <circle cx="1473.2" cy="1629.2" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
 <circle cx="1473.2" cy="1789.2" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
-<text x="1479.6" y="1707.7" font-size="21" fill="#0b3040" text-anchor="middle" font-weight="800">R27</text>
-<text x="1479.6" y="1728.2" font-size="17" fill="#0b3040" text-anchor="middle" font-weight="700">15k</text>
+<g transform="translate(1479.6 1709.2) rotate(0.0)">
+<text x="0.0" y="-1.5" font-size="21" fill="#0b3040" text-anchor="middle" font-weight="800">R27</text>
+<text x="0.0" y="19.0" font-size="17" fill="#0b3040" text-anchor="middle" font-weight="700">15k</text>
+</g>
 <path d="M987.6 829.2L1073.2 909.2" fill="none" stroke="#0b0c10" stroke-width="11" stroke-linejoin="round"/>
 <path d="M987.6 829.2L1073.2 909.2" fill="none" stroke="#d9dce6" stroke-width="7" stroke-linejoin="round"/>
 <circle cx="1073.2" cy="909.2" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
@@ -1138,8 +1158,10 @@
 </g>
 <circle cx="1073.2" cy="829.2" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
 <circle cx="1073.2" cy="509.2" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
-<text x="1073.2" y="667.7" font-size="21" fill="#0b3040" text-anchor="middle" font-weight="800">R15</text>
-<text x="1073.2" y="688.2" font-size="17" fill="#0b3040" text-anchor="middle" font-weight="700">10k</text>
+<g transform="translate(1073.2 669.2) rotate(0.0)">
+<text x="0.0" y="-1.5" font-size="21" fill="#0b3040" text-anchor="middle" font-weight="800">R15</text>
+<text x="0.0" y="19.0" font-size="17" fill="#0b3040" text-anchor="middle" font-weight="700">10k</text>
+</g>
 <path d="M993.2 589.2L993.2 749.2" fill="none" stroke="#0b0c10" stroke-width="11" stroke-linejoin="round"/>
 <path d="M993.2 589.2L993.2 749.2" fill="none" stroke="#d9dce6" stroke-width="7" stroke-linejoin="round"/>
 <g transform="translate(993.2 669.2) rotate(90.0)">
@@ -1150,8 +1172,10 @@
 </g>
 <circle cx="993.2" cy="589.2" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
 <circle cx="993.2" cy="749.2" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
-<text x="993.2" y="667.7" font-size="21" fill="#0b3040" text-anchor="middle" font-weight="800">R14</text>
-<text x="993.2" y="688.2" font-size="17" fill="#0b3040" text-anchor="middle" font-weight="700">100k</text>
+<g transform="translate(993.2 669.2) rotate(0.0)">
+<text x="0.0" y="-1.5" font-size="21" fill="#0b3040" text-anchor="middle" font-weight="800">R14</text>
+<text x="0.0" y="19.0" font-size="17" fill="#0b3040" text-anchor="middle" font-weight="700">100k</text>
+</g>
 <path d="M1633.2 589.2L1633.2 909.2" fill="none" stroke="#0b0c10" stroke-width="11" stroke-linejoin="round"/>
 <path d="M1633.2 589.2L1633.2 909.2" fill="none" stroke="#d9dce6" stroke-width="7" stroke-linejoin="round"/>
 <g transform="translate(1633.2 749.2) rotate(90.0)">
@@ -1162,8 +1186,10 @@
 </g>
 <circle cx="1633.2" cy="589.2" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
 <circle cx="1633.2" cy="909.2" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
-<text x="1633.2" y="747.7" font-size="21" fill="#0b3040" text-anchor="middle" font-weight="800">R21</text>
-<text x="1633.2" y="768.2" font-size="17" fill="#0b3040" text-anchor="middle" font-weight="700">10 Ω</text>
+<g transform="translate(1633.2 749.2) rotate(0.0)">
+<text x="0.0" y="-1.5" font-size="21" fill="#0b3040" text-anchor="middle" font-weight="800">R21</text>
+<text x="0.0" y="19.0" font-size="17" fill="#0b3040" text-anchor="middle" font-weight="700">10 Ω</text>
+</g>
 <path d="M1153.2 669.2L1393.2 589.2" fill="none" stroke="#0b0c10" stroke-width="11" stroke-linejoin="round"/>
 <path d="M1153.2 669.2L1393.2 589.2" fill="none" stroke="#d9dce6" stroke-width="7" stroke-linejoin="round"/>
 <g transform="translate(1273.2 629.2) rotate(-18.4)">
@@ -1171,8 +1197,10 @@
 </g>
 <circle cx="1153.2" cy="669.2" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
 <circle cx="1393.2" cy="589.2" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
-<text x="1273.2" y="627.5" font-size="24" fill="#fff" text-anchor="middle" font-weight="800">FB1</text>
-<text x="1273.2" y="650.0" font-size="17" fill="#fff" text-anchor="middle" font-weight="700">ferrite</text>
+<g transform="translate(1273.2 629.2) rotate(0.0)">
+<text x="0.0" y="-1.7" font-size="24" fill="#fff" text-anchor="middle" font-weight="800">FB1</text>
+<text x="0.0" y="20.8" font-size="17" fill="#fff" text-anchor="middle" font-weight="700">ferrite</text>
+</g>
 <path d="M953.2 913.2V1065.2H1005.2A76.0 76.0 0 0 0 1005.2 913.2Z" fill="#4b4f66" stroke="#fff" stroke-width="2.8" stroke-linejoin="round"/>
 <circle cx="993.2" cy="909.2" r="17.0" fill="#fff" stroke="#15172b" stroke-width="2.0"/>
 <text x="993.2" y="913.9" font-size="13.5" fill="#15172b" text-anchor="middle" font-weight="800">GND</text>

@@ -31,14 +31,16 @@ With arduino-cli:
 | `acquisition.*` | core 1 (interrupt) | ADC + DMA, decimation into the 50 kS/s history, battery and level averages |
 | `dsp_task.*` | core 1 | frame loop, tracker, fit; hands shots to core 0 |
 | `dsp.*`, `fir_coeffs.h` | core 1 | the signal processing (plain C++, also built by the host tests) |
-| `squidchrony.ino` | core 0 | setup, buttons, menu, screen model, LEDs, battery, saving, switching off |
+| `squidchrony.ino` | core 0 | setup, buttons, menu, screen model, battery, saving, switching off |
 | `power.*` | core 0 | when the radar is powered and when the chrono switches itself off (host-tested) |
 | `settings.*`, `shotlog.*` | core 0 | settings, strings of shots, statistics, journal (host-tested) |
 | `storage.*` | core 0 | LittleFS files |
 | `screens.*`, `gfx.*` | core 0 | what the screen shows, and painting any part of it (host-tested) |
 | `pet.*` | core 0 | the squid: its moods and growing up (host-tested) |
 | `art.*` | core 0 | the squid's pictures, splats, icons, letters and ink colors; made by `tools/make_art.py` |
-| `display.*`, `controls.*` | core 0 | ST7789 screen driver, buttons and LEDs |
+| `lights.*` | core 0 | what the colors in the two buttons mean (host-tested) |
+| `controls.*` | core 0 | the buttons, and the pins of the lights in them (host-tested) |
+| `display.*` | core 0 | ST7789 screen driver |
 | `web.*`, `web_page.h` | core 0 | Wi-Fi access point, HTTP API, the packed phone page |
 
 ### Sampling
@@ -91,10 +93,10 @@ Meanwhile the history keeps filling, and the frame loop catches up afterwards.
 ### Power
 
 There's no power switch (docs/hardware.md). MODE switches the soft power switch on through a
-diode; the firmware then holds it on with GP18 and lets go of it to switch off. `PowerPolicy`
+diode; the firmware then holds it on with GP15 and lets go of it to switch off. `PowerPolicy`
 (`power.cpp`) makes the decisions and `squidchrony.ino` drives the pins:
 
-- **Switching on.** If MODE is down at power-up, GP18 goes high at once and the splash says
+- **Switching on.** If MODE is down at power-up, GP15 goes high at once and the splash says
   "Keep holding MODE". `setup()` waits until MODE has stayed down another 0.4 s before
   starting Wi-Fi; let go sooner and it switches off again without writing anything. Booted
   any other way (USB), it waits a second before switching the battery in and touching flash.
@@ -103,7 +105,7 @@ diode; the firmware then holds it on with GP18 and lets go of it to switch off. 
 - **Switching off:** MODE held 3 s, `c=off` from the phone, `auto_off_min` without use (a
   15 s countdown first), the battery below 6.4 V for 10 s, or MODE never let go after
   switching on (stuck, 10 s). It stops measuring, saves settings and the log, stops Wi-Fi and
-  drops GP18. If the Pico is still running a moment later, MODE is still held or it's on USB
+  drops GP15. If the Pico is still running a moment later, MODE is still held or it's on USB
   power, and the screen says which.
 - **The radar** (GP9) is on while measuring is wanted (READ held, Auto read, the phone's
   Measure) and for `radar_hold_s` after. Measuring starts 0.5 s after it powers up; the
@@ -124,13 +126,14 @@ A squid frame is a 34 × 36 grid of color numbers, so every ink works with the s
 ### Keeping it quiet
 
 - The Pico's 3.3 V converter is held in PWM mode (no pulse skipping in the audio band).
-- The screen is redrawn, LEDs switched, the backlight changed and flash written only while
+- The screen is redrawn, lights switched, the backlight changed and flash written only while
   no track is in progress. Each loop pass sends at most 6,400 pixels (about 2.6 ms) so the
   screen can stop in between.
 - During a burst only the speed is redrawn; the statistics and the squid follow a quarter of a
   second after the last shot. While measuring, the squid sits still apart from one face per
   shot and a blink every six seconds.
-- LEDs and the backlight are only fully on or off.
+- The lights and the backlight are only fully on or off, and MODE's light doesn't blink while
+  measuring.
 - The Wi-Fi client count is read once a second (asking the radio chip is a bus transaction).
 
 ## Settings

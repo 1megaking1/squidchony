@@ -6,7 +6,7 @@
 // Libraries: "Adafruit ST7735 and ST7789 Library" and "Adafruit GFX Library".
 //
 // Core 1 measures (acquisition.cpp, dsp_task.cpp). Core 0, below, runs the buttons, the
-// screen, the LEDs, the battery check, the Wi-Fi page and saving to flash. Anything that
+// screen, the lights, the battery check, the Wi-Fi page and saving to flash. Anything that
 // switches current or talks on SPI waits until no shot is being measured.
 //
 // Buttons:
@@ -14,6 +14,7 @@
 //         menu MODE = next item, READ = change, hold and let go = done). Hold 3 s: switch off.
 //   READ  hold while shooting to measure (or turn on "Auto read" and just shoot). A click
 //         tickles the squid.
+// What the colors of the lights in the buttons mean is in lights.h.
 // It also switches itself off after a while unused (Auto off) and before the battery runs flat,
 // and powers the radar only while measuring and for a minute after.
 #include <Arduino.h>
@@ -77,8 +78,8 @@ bool settings_dirty = false;
 uint32_t settings_dirty_ms = 0;
 bool log_rewrite = false;
 uint32_t lost_seen = 0;
-uint32_t blink_until = 0;
 
+lights::Lights button_lights;
 pet::Pet squid;
 screens::Model model;
 screens::View view;
@@ -153,7 +154,7 @@ void handleShot(const dsptask::ShotMsg& m, uint32_t now) {
   if (!shots.addShot(s)) say(4000, "Log full: start a new string");
   last_shot_ms = now;
   last_activity_ms = now;
-  blink_until = now + 150;
+  button_lights.heard(now, !weak);
   if (m.r.flags & dsp::SHOT_CLIPPED) say(2500, "Echo clipped: move back");
 }
 
@@ -385,11 +386,15 @@ void updateScreen(uint32_t now) {
 
 // ---------------------------------------------------------------- quiet-time work
 
-void updateLeds(uint32_t now) {
-  bool read_led = measuring_now && (int32_t)(now - blink_until) >= 0;
-  bool mode_led = false;
-  if (web::running()) mode_led = web::clients() > 0 || (now / 500) % 2;
-  controls::setLeds(read_led, mode_led);
+void updateLights(uint32_t now) {
+  lights::Input in;
+  in.now_ms = now;
+  in.want_measure = want_measure_now;
+  in.measuring = measuring_now;
+  in.wifi = web::running();
+  in.phone = web::clients() > 0;
+  in.batt_low = batt_low;
+  controls::setLights(button_lights.update(in));
 }
 
 void saveWhenIdle(uint32_t now) {
@@ -462,7 +467,7 @@ void matchStringToSettings() {
   dsptask::setArmed(false);
   dsptask::setRadarPowered(false);
   digitalWrite(PIN_RADAR_EN, LOW);
-  controls::setLeds(false, false);
+  controls::setLights({});
   if (reason != OffReason::BootTap) {
     // Save first: flash writes pause core 1, which no longer matters.
     display::setBacklight(true);
@@ -669,6 +674,7 @@ void setup() {
   if (!fs) say(5000, "No flash storage set up");
   else if (settings.wifi) say(4000, "Wi-Fi %s", ssid_buf);
   last_activity_ms = millis();
+  button_lights.hello(last_activity_ms);
 }
 
 void loop() {
@@ -716,6 +722,7 @@ void loop() {
     if (measuring_now && now - last_shot_ms > 300) {
       say(2500, "No reading: weak echo");
       squid.missed(now);
+      button_lights.heard(now, false);
     }
     lost_seen = st.lost;
   }
@@ -725,7 +732,7 @@ void loop() {
 
   if (dsptask::busy()) return;  // a shot is in the air: nothing noisy now
 
-  updateLeds(now);
+  updateLights(now);
   bool screen_on = settings.backlight_s == 0 || now - last_activity_ms < settings.backlight_s * 1000u ||
                    web::clients() > 0;
   if (screen_on != display::backlight()) display::setBacklight(screen_on);

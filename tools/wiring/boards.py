@@ -229,9 +229,14 @@ class Wire:
 class Lead:
     """A wire that leaves the board, straight to the edge unless it says otherwise."""
 
-    def __init__(self, ref, hole, net, to, group, side=None, lane=0, via=()):
+    def __init__(self, ref, hole, net, to, group, side=None, lane=0, via=(), instead=None, dye=None):
         self.ref, self.hole, self.net, self.to, self.group = ref, hole, net, to, group
         self.side, self.lane, self.via = side, lane, via  # lane: how far below its own row it runs
+        self.instead = instead  # (hole, net) for buttons whose lights are wired the other way round
+        self.dye = dye          # the color of the wire itself, if it comes with one
+
+    def holes(self):
+        return [self.hole, self.instead[0]] if self.instead else [self.hole]
 
     def path(self, b):
         x, y = b.pos[self.hole]
@@ -259,58 +264,58 @@ def pico_pins():
     return [(str(n), f"{n}C" if n <= 20 else f"{41 - n}H") for n in range(1, 41)]
 
 
+PLUG = ("green", "green", "blue", "green", "red", "black")  # a button's six wires, in the order they sit in its plug
+
+
+def button_leads(name, net, switch, colors, pins, shared):
+    """Wires 1 and 2 are the switch, 3 to 5 the blue, green and red lights, and 6 is shared by the lights."""
+    ends = [(f"{name} switch", switch[0], net), (f"{name} switch GND", switch[1], "GND"),
+            *((f"{name} {dye}", hole, f"GP{pin}") for dye, hole, pin in zip(PLUG[2:5], colors, pins)),
+            (f"{name} shared", shared[0], "5V")]
+    return [Lead(ref, hole, net, f"{name} button, wire {i} ({PLUG[i - 1]})", f"{name} button", dye=PLUG[i - 1],
+                 instead=(shared[1], "GND") if i == 6 else None) for i, (ref, hole, net) in enumerate(ends, 1)]
+
+
 def main_board():
     P, W, L = Part, Wire, Lead
     parts = [
-        P("R12", "10k", "res", [("1", "27F"), ("2", "26E")], "GP18 to Q3's base: holds the power on"),
+        P("R12", "10k", "hair", [("1", "20B"), ("2", "21B")], "GP15 to Q3's base: holds the power on", lean=(-7, 0)),
         P("R11", "100k", "res", [("1", "27C"), ("2", "29C")], "turns Q1 off when nothing holds it on"),
-        P("R13", "100k", "hair", [("1", "26D"), ("2", "25D")], "keeps Q3 off until the Pico says so"),
-        P("R17", "4.7k", "res", [("1", "19J"), ("2", "22J")], "GP17 to Q5's base"),
-        P("R18", "4.7k", "res", [("1", "20I"), ("2", "25I")], "GP16 to Q6's base"),
+        P("R13", "100k", "res", [("1", "21E"), ("2", "23D")], "keeps Q3 off until the Pico says so"),
         P("R19", "470k", "res", [("1", "28E"), ("2", "30F")], "battery reading, top half"),
         P("R20", "100k", "res", [("1", "30J"), ("2", "R-30")], "battery reading, bottom half", lean=(0, -20), slide=42),
         P("D1", "1N4148", "do35", [("A", "27E"), ("K", "28F")], "lets the MODE button switch Q1 on"),
-        P("D2", "1N4148", "up35", [("A", "29H"), ("K", "28H")], "lets GP19 read the MODE button"),
+        P("D2", "1N4148", "up35", [("A", "29H"), ("K", "28H")], "lets GP28 read the MODE button"),
         P("D3", "1N5817", "up41", [("A", "30D"), ("K", "29D")], "protects against a battery put in backwards"),
         P("D4", "1N5817", "do41", [("A", "R+2"), ("K", "2I")], "stops USB feeding back into the battery"),
         P("Q3", "2N3904", "to92", [("E", "25B"), ("B", "26B"), ("C", "27B")], "holds Q1 on", face="left", lean=(20, 0)),
-        P("Q5", "2N3904", "to92", [("E", "21G"), ("B", "22G"), ("C", "23G")], "switches the READ LED", face="left"),
-        P("Q6", "2N3904", "to92", [("C", "24G"), ("B", "25G"), ("E", "26G")], "switches the MODE LED", face="right"),
         P("C13", "100 nF", "k15", [("1", "10I"), ("2", "13I")], "smooths the battery reading", lean=(22, 0)),
         P("C14", "1 nF", "k15", [("1", "9J"), ("2", "8J")], "last filter before the Pico's analog input"),
-        P("C12", "100 \u00b5F", "f5", [("+", "R+20"), ("-", "R-20")], "steadies the 5 V", face="up"),
+        P("C12", "100 \u00b5F", "f5", [("+", "24E"), ("-", "23E")], "steadies the 5 V, right at U2", face="right"),
         P("C11", "470 \u00b5F", "f8", [("+", "L+18"), ("-", "L-18")], "steadies the battery power", face="up", lean=(20, 0)),
         P("PICO", "Pico 2 WH", "pico", pico_pins(), "the controller",
           inside=("3", "8", "13", "18", "23", "28", "33", "38")),
         P("Q1", "FQP27P06", "to220", [("G", "27A"), ("D", "28A"), ("S", "29A")], "main power switch", face="left"),
-        P("U2", "MIC2940A-5.0", "to220", [("IN", "22A"), ("GND", "23A"), ("OUT", "24A")], "makes 5 V for the Pico and the button LEDs", face="left"),
+        P("U2", "MIC2940A-5.0", "to220", [("IN", "22A"), ("GND", "23A"), ("OUT", "24A")], "makes 5 V for the Pico and the button lights", face="left"),
     ]
     wires = [
         W("W1", "B1", "B2", "GND", "joins the two ground rails"),
         W("W2", "8A", "L-8", "GND", "Pico ground to the left rail"),
         W("W3", "13J", "R-13", "GND", "Pico ground to the right rail"),
-        W("W4", "23E", "21F", "GND", "ground for Q5"),
+        W("W4", "21D", "26D", "BASE3", "power hold, down to Q3", via=[(729, 2349), (729, 2749)]),
         W("W5", "23C", "25C", "GND", "ground for U2"),
-        W("W6", "25E", "26F", "GND", "ground for Q3 and Q6"),
-        W("W7", "26J", "R-26", "GND", "all of them to the right rail"),
-        W("W8", "28B", "22B", "VSW", "switched battery to U2", via=[(521, 2949), (521, 2449)]),
-        W("W9", "22C", "L+20", "VSW", "switched battery to the left + rail", via=[(529, 2249), (150, 2249)]),
-        W("W10", "24E", "R+27", "5V", "5 V to the right + rail", via=[(935, 2655), (1000, 2740), (1179, 2849), (1804, 2849)]),
-        W("W11", "17J", "27J", "GP18", "power hold, down to R12", via=[(1645, 1949), (1645, 2849)]),
-        W("W12", "16J", "29J", "GP19", "MODE button, down to D2", via=[(1695, 1849), (1695, 3049)]),
-        W("W13", "10J", "30I", "VBAT", "battery reading to GP26", via=[(1745, 1249), (1745, 3050), (1660, 3149), (1529, 3149)]),
+        W("W6", "25E", "R-26", "GND", "U2 and Q3 to the right rail", via=[(960, 2800), (1000, 2849), (1880, 2849)]),
+        W("W7", "28B", "22B", "VSW", "switched battery to U2", via=[(521, 2949), (521, 2449)]),
+        W("W8", "22C", "L+20", "VSW", "switched battery to the left + rail", via=[(629, 2349), (529, 2349), (529, 2249), (150, 2249)]),
+        W("W9", "24D", "R+25", "5V", "5 V to the right + rail", via=[(829, 2649), (920, 2649), (985, 2749), (1804, 2749)]),
+        W("W10", "7J", "29J", "GP28", "MODE button, down to D2", via=[(1670, 949), (1670, 3049)]),
+        W("W11", "10J", "30I", "VBAT", "battery reading to GP26", via=[(1745, 1249), (1745, 3050), (1660, 3149), (1529, 3149)]),
     ]
     leads = [
         L("BATTERY +", "30B", "BAT+", "BMS board, P+", "Battery", "bottom", via=((579, 3500),)),
         L("BATTERY \u2212", "R-29", "GND", "BMS board, P\u2212", "Battery"),
-        L("MODE switch", "28J", "MODE", "MODE button, NO contact", "MODE button"),
-        L("MODE switch GND", "R-27", "GND", "MODE button, C contact", "MODE button"),
-        L("MODE LED \u2212", "24J", "LED_M-", "MODE button, LED \u2212", "MODE button"),
-        L("MODE LED +", "R+25", "5V", "MODE button, LED +", "MODE button"),
-        L("READ switch", "12J", "GP22", "READ button, NO contact", "READ button"),
-        L("READ switch GND", "R-11", "GND", "READ button, C contact", "READ button"),
-        L("READ LED \u2212", "23J", "LED_R-", "READ button, LED \u2212", "READ button"),
-        L("READ LED +", "R+22", "5V", "READ button, LED +", "READ button"),
+        *button_leads("READ", "GP22", ("12J", "R-11"), ("14J", "15J", "16J"), (21, 20, 19), ("R+10", "R-10")),
+        *button_leads("MODE", "MODE", ("28J", "R-27"), ("17J", "19J", "20J"), (18, 17, 16), ("R+18", "R-18")),
         L("Screen MISO", "1A", "GP0", "screen MISO", "Screen"),
         L("Screen TCS", "2A", "GP1", "screen TCS", "Screen"),
         L("Screen GND", "3A", "GND", "screen GND", "Screen"),
@@ -328,16 +333,14 @@ def main_board():
         L("Signal GND", "8I", "GND", "radar board, R\u221215", "Radar board", lane=-50),
     ]
     nets = {
-        "GND": "Q3.E Q5.E Q6.E R13.2 R20.2 U2.GND C11.- C12.- C13.2 C14.2 "
+        "GND": "Q3.E R13.2 R20.2 U2.GND C11.- C12.- C13.2 C14.2 "
                "PICO.3 PICO.8 PICO.13 PICO.18 PICO.23 PICO.28 PICO.33 PICO.38",
         "BAT+": "D3.A", "VIN": "D3.K Q1.S R11.2", "GATE1": "Q1.G R11.1 Q3.C D1.A",
-        "GP18": f"{GP(18)} R12.1", "BASE3": "R12.2 Q3.B R13.1", "MODE": "D1.K D2.K", "GP19": f"{GP(19)} D2.A",
+        "GP15": f"{GP(15)} R12.1", "BASE3": "R12.2 Q3.B R13.1", "MODE": "D1.K D2.K", "GP28": f"{GP(28)} D2.A",
         "VSW": "Q1.D C11.+ U2.IN R19.1", "GP9": GP(9),
-        "GP16": f"{GP(16)} R18.1", "BASE6": "R18.2 Q6.B", "LED_M-": "Q6.C",
-        "GP17": f"{GP(17)} R17.1", "BASE5": "R17.2 Q5.B", "LED_R-": "Q5.C",
         "5V": "U2.OUT C12.+ D4.A", "VSYS": "D4.K PICO.39", "3V3": "PICO.36",
         "VBAT": f"R19.2 R20.1 C13.1 {GP(26)}", "SIG": f"{GP(27)} C14.1",
-        "GP22": GP(22), **{f"GP{n}": GP(n) for n in range(8)},
+        **{f"GP{n}": GP(n) for n in (*range(8), *range(16, 23))},
     }
     b = half_size("main")
     b.low = [(0, 1420, 6.5), (0, b.h, 10)]  # the screen lies over the first 12 rows

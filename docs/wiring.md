@@ -3,8 +3,8 @@
 Every part, leg and wire for the solderable half-size breadboards (ElectroCookie, the 5-pack
 with a mini board: Amazon B07ZYNWJ1S). It takes **two** of the five half-size boards:
 
-- **Main board:** the Pico, the main power switch, the 5 V regulator, both button LED drivers
-  and the battery reading. The battery, the buttons and the screen wire to it.
+- **Main board:** the Pico, the main power switch, the 5 V regulator and the battery reading.
+  The battery, the screen and both buttons with their lights wire to it.
 - **Radar board:** the radar plugs into this one. It also holds the amplifier, its own quiet 5 V
   supply and the switch that turns them on. It's a separate board so that it can sit in the
   copper-shielded front half of the case.
@@ -20,9 +20,10 @@ Nothing here has been built yet, so go through the
 [meter checks](#check-it-before-the-pico-and-the-radar-go-in) as you go: they catch a wrong
 wire before it can hurt the Pico or the radar.
 
-> **Started from an earlier map?** Both boards are laid out again to make the case half as thick.
-> Nearly every hole has changed, and so have four of the Pico's pins (both buttons, the power
-> hold and the radar switch). Follow this version on both boards and flash the newest firmware.
+> **Started from an earlier map?** The main board has changed again, for the RGB lights in the
+> buttons: four parts fewer, other holes and wire numbers, and new Pico pins for the lights, the
+> MODE button and the power hold. The radar board is the same as in the last map (the one with the
+> big capacitors lying down). Follow this version and flash the newest firmware.
 
 ## Reading the maps
 
@@ -39,11 +40,11 @@ wire before it can hurt the Pico or the radar.
 - Q1, Q2 and U2 are drawn lying flat with their metal side up, and C11, C12, C15 and C18 lying
   on their sides. Bend their legs to fit.
 - A small circle with a single leg is a part standing on end over one of its holes, with its
-  other leg bent over to the second hole: R7, R8, R13, R16, D2 and D3.
+  other leg bent over to the second hole: R7, R8, R12, R16, D2 and D3.
 - No part covers another part, a leg or a wire. The one exception is C20, which lies on top of
   U1 on purpose.
-- Yellow legs cross other strips. Slip a bit of insulation (stripped from hookup wire) over
-  those before you fit them.
+- Yellow legs (radar board only) cross other strips. Slip a bit of insulation (stripped from
+  hookup wire) over those before you fit them.
 
 Your boards may differ slightly from the published drawing this map is based on. Before
 soldering, check with a meter that 1A beeps to 1E, that 1E doesn't beep to 1F, and that L+1
@@ -64,30 +65,26 @@ beeps to L+30.
 |---|---|---|---|
 | **Resistors** | *either way round* |  |  |
 | **R11** | 100 kΩ resistor<br>bands: brown black black orange brown | turns Q1 off when nothing holds it on | 27C and 29C |
-| **R12** | 10 kΩ resistor<br>bands: brown black black red brown | GP18 to Q3's base: holds the power on | 27F and 26E |
-| **R13** | 100 kΩ resistor<br>bands: brown black black orange brown | keeps Q3 off until the Pico says so | 26D and 25D<br>stands up over 26D |
-| **R17** | 4.7 kΩ resistor<br>bands: yellow violet black brown brown | GP17 to Q5's base | 19J and 22J |
-| **R18** | 4.7 kΩ resistor<br>bands: yellow violet black brown brown | GP16 to Q6's base | 20I and 25I<br>insulate the leg in 20I<br>insulate the leg in 25I |
+| **R12** | 10 kΩ resistor<br>bands: brown black black red brown | GP15 to Q3's base: holds the power on | 20B and 21B<br>stands up over 20B |
+| **R13** | 100 kΩ resistor<br>bands: brown black black orange brown | keeps Q3 off until the Pico says so | 21E and 23D |
 | **R19** | 470 kΩ resistor<br>bands: yellow violet black orange brown | battery reading, top half | 28E and 30F |
 | **R20** | 100 kΩ resistor<br>bands: brown black black orange brown | battery reading, bottom half | 30J and R−30 |
 | **Diodes** | *the band must be at the marked end* |  |  |
 | **D1** | 1N4148 diode<br>small glass tube with a black band | lets the MODE button switch Q1 on | band end in 28F<br>other end in 27E |
-| **D2** | 1N4148 diode<br>small glass tube with a black band | lets GP19 read the MODE button | band end in 28H<br>other end in 29H<br>stands up over 29H, band on top |
+| **D2** | 1N4148 diode<br>small glass tube with a black band | lets GP28 read the MODE button | band end in 28H<br>other end in 29H<br>stands up over 29H, band on top |
 | **D3** | 1N5817 diode<br>black tube with a pale band | protects against a battery put in backwards | band end in 29D<br>other end in 30D<br>stands up over 30D, band on top |
 | **D4** | 1N5817 diode<br>black tube with a pale band | stops USB feeding back into the battery | band end in 2I<br>other end in R+2 |
 | **Small transistors and chips** | *the flat side, or the dot, matters* |  |  |
 | **Q3** | 2N3904 transistor<br>printed 2N3904 | holds Q1 on | E in 25B, B in 26B, C in 27B<br>flat side to the left |
-| **Q5** | 2N3904 transistor<br>printed 2N3904 | switches the READ LED | E in 21G, B in 22G, C in 23G<br>flat side to the left |
-| **Q6** | 2N3904 transistor<br>printed 2N3904 | switches the MODE LED | C in 24G, B in 25G, E in 26G<br>flat side to the right |
 | **Small capacitors** | *either way round* |  |  |
 | **C13** | 100 nF capacitor<br>printed 104 | smooths the battery reading | 10I and 13I |
 | **C14** | 1 nF capacitor<br>printed 102 | last filter before the Pico's analog input | 9J and 8J |
 | **Big capacitors** | *+ and − matter* |  |  |
 | **C11** | 470 µF capacitor, 16 V<br>round can with its value printed on it | steadies the battery power | + in L+18 (long leg)<br>− in L−18 (stripe side)<br>lies on its side, toward the top |
-| **C12** | 100 µF capacitor, 25 V<br>round can with its value printed on it | steadies the 5 V | + in R+20 (long leg)<br>− in R−20 (stripe side)<br>lies on its side, toward the top |
+| **C12** | 100 µF capacitor, 25 V<br>round can with its value printed on it | steadies the 5 V, right at U2 | + in 24E (long leg)<br>− in 23E (stripe side)<br>lies on its side, toward the right |
 | **Power parts** | *lay them flat, metal side up, with tape over the metal* |  |  |
 | **Q1** | FQP27P06 MOSFET<br>printed FQP27P06 | main power switch | G in 27A, D in 28A, S in 29A<br>lies flat, past the left edge |
-| **U2** | MIC2940A regulator, 5 V<br>printed MIC2940A-5.0 | makes 5 V for the Pico and the button LEDs | IN in 22A, GND in 23A,<br>OUT in 24A<br>lies flat, past the left edge |
+| **U2** | MIC2940A regulator, 5 V<br>printed MIC2940A-5.0 | makes 5 V for the Pico and the button lights | IN in 22A, GND in 23A,<br>OUT in 24A<br>lies flat, past the left edge |
 | **Last** | *after the meter checks* |  |  |
 | **PICO** | Raspberry Pi Pico 2 WH<br>USB socket at the top edge | the controller | left pins: 1C–20C<br>right pins: 1H–20H |
 
@@ -96,16 +93,14 @@ beeps to L+30.
 | W1 | bottom edge, left | bottom edge, right | joins the two ground rails |
 | W2 | 8A | L−8 | Pico ground to the left rail |
 | W3 | 13J | R−13 | Pico ground to the right rail |
-| W4 | 23E | 21F | ground for Q5 |
+| W4 | 21D | 26D | power hold, down to Q3 |
 | W5 | 23C | 25C | ground for U2 |
-| W6 | 25E | 26F | ground for Q3 and Q6 |
-| W7 | 26J | R−26 | all of them to the right rail |
-| W8 | 28B | 22B | switched battery to U2 |
-| W9 | 22C | L+20 | switched battery to the left + rail |
-| W10 | 24E | R+27 | 5 V to the right + rail |
-| W11 | 17J | 27J | power hold, down to R12 |
-| W12 | 16J | 29J | MODE button, down to D2 |
-| W13 | 10J | 30I | battery reading to GP26 |
+| W6 | 25E | R−26 | U2 and Q3 to the right rail |
+| W7 | 28B | 22B | switched battery to U2 |
+| W8 | 22C | L+20 | switched battery to the left + rail |
+| W9 | 24D | R+25 | 5 V to the right + rail |
+| W10 | 7J | 29J | MODE button, down to D2 |
+| W11 | 10J | 30I | battery reading to GP26 |
 
 </details>
 
@@ -115,14 +110,18 @@ beeps to L+30.
 |---|---|---|---|
 | BATTERY + | 30B | BMS board, P+ | battery + |
 | BATTERY − | R−29 | BMS board, P− | ground |
-| MODE switch | 28J | MODE button, NO contact | MODE button |
-| MODE switch GND | R−27 | MODE button, C contact | ground |
-| MODE LED − | 24J | MODE button, LED − | MODE LED − |
-| MODE LED + | R+25 | MODE button, LED + | 5 V |
-| READ switch | 12J | READ button, NO contact | GP22, READ button |
-| READ switch GND | R−11 | READ button, C contact | ground |
-| READ LED − | 23J | READ button, LED − | READ LED − |
-| READ LED + | R+22 | READ button, LED + | 5 V |
+| READ switch | 12J | READ button, wire 1 (green) | GP22, READ button |
+| READ switch GND | R−11 | READ button, wire 2 (green) | ground |
+| READ blue | 14J | READ button, wire 3 (blue) | GP21, READ blue |
+| READ green | 15J | READ button, wire 4 (green) | GP20, READ green |
+| READ red | 16J | READ button, wire 5 (red) | GP19, READ red |
+| READ shared | R+10 or R−10 | READ button, wire 6 (black) | 5 V or ground ([which?](#the-black-wire)) |
+| MODE switch | 28J | MODE button, wire 1 (green) | MODE button |
+| MODE switch GND | R−27 | MODE button, wire 2 (green) | ground |
+| MODE blue | 17J | MODE button, wire 3 (blue) | GP18, MODE blue |
+| MODE green | 19J | MODE button, wire 4 (green) | GP17, MODE green |
+| MODE red | 20J | MODE button, wire 5 (red) | GP16, MODE red |
+| MODE shared | R+18 or R−18 | MODE button, wire 6 (black) | 5 V or ground ([which?](#the-black-wire)) |
 | Screen MISO | 1A | screen MISO | GP0, screen MISO |
 | Screen TCS | 2A | screen TCS | GP1, screen TCS |
 | Screen GND | 3A | screen GND | ground |
@@ -151,33 +150,61 @@ Rails: L+ switched battery, L− ground, R+ 5 V, R− ground.
 | 4 | GP2, screen SCK | – |
 | 5 | GP3, screen MOSI | 3.3 V |
 | 6 | GP4, screen DC | – |
-| 7 | GP5, screen RST | – |
+| 7 | GP5, screen RST | GP28, reads MODE |
 | 8 | ground | ground |
 | 9 | GP6, screen Lite | signal to the Pico |
 | 10 | GP7, screen SDCS | battery reading |
 | 11 | – | – |
 | 12 | GP9, radar on | GP22, READ button |
 | 13 | ground | ground |
-| 14 | – | – |
-| 15 | – | – |
-| 16 | – | GP19, reads MODE |
-| 17 | – | GP18, power hold |
+| 14 | – | GP21, READ blue |
+| 15 | – | GP20, READ green |
+| 16 | – | GP19, READ red |
+| 17 | – | GP18, MODE blue |
 | 18 | ground | ground |
-| 19 | – | GP17, READ LED |
-| 20 | – | GP16, MODE LED |
-| 21 | – | ground |
-| 22 | switched battery | Q5's base |
-| 23 | ground | READ LED − |
-| 24 | 5 V | MODE LED − |
-| 25 | ground | Q6's base |
-| 26 | Q3's base | ground |
-| 27 | Q1's gate | GP18, power hold |
+| 19 | – | GP17, MODE green |
+| 20 | GP15, power hold | GP16, MODE red |
+| 21 | Q3's base | – |
+| 22 | switched battery | – |
+| 23 | ground | – |
+| 24 | 5 V | – |
+| 25 | ground | – |
+| 26 | Q3's base | – |
+| 27 | Q1's gate | – |
 | 28 | switched battery | MODE button |
-| 29 | battery, after D3 | GP19, reads MODE |
+| 29 | battery, after D3 | GP28, reads MODE |
 | 30 | battery + | battery reading |
 
 </details>
 <!-- main-board:end -->
+
+## The buttons
+
+![The back of a button with its six numbered wires, the hole each one goes in for READ and for MODE, and the test for the black wire](wiring/buttons.svg)
+
+This is for RGB buttons with six wires, the 3–6 V kind with the resistors built in. The lights
+run straight from the Pico's pins, so there's nothing else to add. What the colors mean is in
+[Using the chrono](using.md#the-lights).
+
+### The black wire
+
+The three colors share the black wire. On some buttons that wire is +, on others it's −, and
+sellers rarely say which. The chrono works with both, but the wire has to go in the matching rail:
+
+| Black is | READ | MODE | |
+|---|---|---|---|
+| + | R+10 | R+18 | the more common kind |
+| − | R−10 | R−18 | green and blue are a little dimmer |
+
+**Test it first:** set the meter to diode and touch wire 5 (red) with the red probe and wire 6
+(black) with the black one.
+
+- The red light glows, or the meter shows a number: **black is −**.
+- Nothing? Swap the probes. If it lights up now, **black is +**.
+- Nothing either way? Try a 3 V coin cell instead: its + side counts as the red probe.
+
+Put it in the wrong rail and nothing breaks; that button just stays dark. Move the wire to the
+other hole.
 
 ## Radar board
 
@@ -317,7 +344,7 @@ Rails: L+ U3's input, L− ground, R+ quiet 5 V, R− ground.
      check + and − on a capacitor, and that the metal side is up on Q1, Q2 and U2.
    - Solder the amplifier chip to its adapter before the adapter goes on the board.
 2. The wires that leave the board. Twist these together in pairs: Radar + with Radar GND, and
-   Signal with Signal GND.
+   Signal with Signal GND. [Test each button's black wire](#the-black-wire) before you solder it.
 3. The meter checks below.
 4. **The Pico last**, with its USB socket at the top edge, then the radar.
 5. Cut every leg on the back of both boards to under 2 mm. The Pico's pins stick out about 4 mm,
@@ -333,7 +360,8 @@ Things to watch:
   would connect the battery to 5 V. The pair at the bottom edge is W1.
 - Keep metal away from the Wi-Fi antenna, the end of the Pico at row 20.
 - Unplug the battery and USB whenever you solder.
-- If your buttons' LEDs are bare ones (no built-in resistor), put 150 Ω in the LED + wire.
+- If your buttons' lights have no resistors built in, put 150 Ω in each of the three color wires
+  (3, 4 and 5).
 
 ## Check it before the Pico and the radar go in
 
@@ -379,6 +407,17 @@ Take the 12C wire away: 4B should fall back to 0 V.
 All good? Take the battery off, wait a minute, fit the Pico, and plug the radar in. First check
 the names printed beside its pins against **V, S and G** on the map: clones don't all agree, and
 the wrong way round would damage it.
+
+**Now the lights.** With the battery connected and the firmware on the Pico, hold MODE until it
+switches on. Both buttons should go red, green, blue:
+
+| You see | Do this |
+|---|---|
+| Red, green, blue on both | all good |
+| The colors in another order | two color wires are swapped |
+| One color missing | check that color's wire and hole |
+| One button stays dark | move its [black wire](#the-black-wire) to the other rail |
+| Dark on USB power, fine on the battery | normal when black is + |
 
 ## How it fits together
 

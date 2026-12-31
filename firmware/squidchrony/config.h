@@ -22,12 +22,19 @@ constexpr int PIN_TFT_BL = 6;      // backlight: on/off only, never PWM (PWM is 
 constexpr int PIN_SD_CS = 7;       // display board microSD, unused for now (held high)
 
 constexpr int PIN_BTN_READ = 22;   // to GND when pressed, internal pull-up
-constexpr int PIN_BTN_MODE = 19;
-constexpr int PIN_LED_READ = 17;   // high = LED on (2N3904 low-side switch from the 5 V rail)
-constexpr int PIN_LED_MODE = 16;
+constexpr int PIN_BTN_MODE = 28;
+// The lights in the buttons, straight to the pins: each color has its own wire, and the three
+// share one that goes to 5 V or to ground, whichever way the button is made (controls.cpp
+// finds out). On 5 V they need pins that can take it, so not GP26-GP28.
+constexpr int PIN_READ_BLUE = 21;
+constexpr int PIN_READ_GREEN = 20;
+constexpr int PIN_READ_RED = 19;
+constexpr int PIN_MODE_BLUE = 18;
+constexpr int PIN_MODE_GREEN = 17;
+constexpr int PIN_MODE_RED = 16;
 // Soft power switch: high holds the chrono on (2N3904 pulling the P-MOSFET's gate low).
 // MODE turns it on by itself through a diode; the firmware takes over within a moment.
-constexpr int PIN_POWER_HOLD = 18;
+constexpr int PIN_POWER_HOLD = 15;
 // Radar and amplifier power (second P-MOSFET switch): high = powered.
 constexpr int PIN_RADAR_EN = 9;
 

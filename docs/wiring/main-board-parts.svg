@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 4153" width="1320" height="4153" role="img" font-family="-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 3372" width="1320" height="3372" role="img" font-family="-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif">
 <title>Main board: every part and jumper wire by number</title>
-<rect width="1320" height="4153" fill="#fff"/>
+<rect width="1320" height="3372" fill="#fff"/>
 <text x="40.0" y="79.4" font-size="44" fill="#15172b" text-anchor="start" font-weight="800">Main board: parts</text>
 <text x="40.0" y="120.0" font-size="23" fill="#4a4f68" text-anchor="start" font-weight="500">Each part is turned the way it sits on the map. Shapes are right; colors may differ on yours.</text>
 <rect x="0.0" y="156.0" width="1320.0" height="50.0" rx="0" fill="#15172b"/>
@@ -27,10 +27,22 @@
 <text x="430.0" y="262.4" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">turns Q1 off when nothing holds it on</text>
 <text x="430.0" y="291.0" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">bands: brown black black orange brown</text>
 <text x="930.0" y="263.1" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">27C and 29C</text>
-<rect x="0.0" y="304.0" width="1320.0" height="98.0" rx="0" fill="#f2f4fa"/>
-<path d="M69.0 353.0L261.0 353.0" fill="none" stroke="#0b0c10" stroke-width="11" stroke-linejoin="round"/>
-<path d="M69.0 353.0L261.0 353.0" fill="none" stroke="#d9dce6" stroke-width="7" stroke-linejoin="round"/>
-<g transform="translate(165.0 353.0) rotate(0.0)">
+<rect x="0.0" y="304.0" width="1320.0" height="132.0" rx="0" fill="#f2f4fa"/>
+<path d="M165.0 344.0L170.6 424.0" fill="none" stroke="#0b0c10" stroke-width="11" stroke-linejoin="round"/>
+<path d="M165.0 344.0L170.6 424.0" fill="none" stroke="#d9dce6" stroke-width="7" stroke-linejoin="round"/>
+<circle cx="170.6" cy="424.0" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
+<circle cx="165.0" cy="344.0" r="28.0" fill="#8fd3ea" stroke="#0b0c10" stroke-width="2.4"/>
+<text x="165.0" y="342.6" font-size="20" fill="#0b3040" text-anchor="middle" font-weight="800">R12</text>
+<text x="165.0" y="361.3" font-size="14" fill="#0b3040" text-anchor="middle" font-weight="700">10k</text>
+<text x="300.0" y="383.3" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">R12</text>
+<text x="430.0" y="349.8" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">10 kΩ resistor</text>
+<text x="430.0" y="377.4" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">GP15 to Q3's base: holds the power on</text>
+<text x="430.0" y="406.0" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">bands: brown black black red brown</text>
+<text x="930.0" y="363.1" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">20B and 21B</text>
+<text x="930.0" y="392.4" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">stands up over 20B</text>
+<path d="M69.0 485.0L261.0 485.0" fill="none" stroke="#0b0c10" stroke-width="11" stroke-linejoin="round"/>
+<path d="M69.0 485.0L261.0 485.0" fill="none" stroke="#d9dce6" stroke-width="7" stroke-linejoin="round"/>
+<g transform="translate(165.0 485.0) rotate(0.0)">
 <rect x="-46.0" y="-23.5" width="92.0" height="47.0" rx="4" fill="#8fd3ea" stroke="#0b0c10" stroke-width="2.4"/>
 <rect x="-52.0" y="-28.0" width="26.0" height="56.0" rx="10" fill="#8fd3ea" stroke="#0b0c10" stroke-width="2.4"/>
 <rect x="26.0" y="-28.0" width="26.0" height="56.0" rx="10" fill="#8fd3ea" stroke="#0b0c10" stroke-width="2.4"/>
@@ -38,28 +50,16 @@
 <rect x="-41.9" y="-26.9" width="9.0" height="53.8" rx="0" fill="#7a4a21"/>
 <rect x="-22.2" y="-22.4" width="9.0" height="44.8" rx="0" fill="#15172b"/>
 <rect x="-4.5" y="-22.4" width="9.0" height="44.8" rx="0" fill="#15172b"/>
-<rect x="13.2" y="-22.4" width="9.0" height="44.8" rx="0" fill="#e02b2b"/>
+<rect x="13.2" y="-22.4" width="9.0" height="44.8" rx="0" fill="#ff8a1f"/>
 <rect x="32.9" y="-26.9" width="9.0" height="53.8" rx="0" fill="#7a4a21"/>
 </g>
-<circle cx="69.0" cy="353.0" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
-<circle cx="261.0" cy="353.0" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
-<text x="300.0" y="366.3" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">R12</text>
-<text x="430.0" y="332.8" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">10 kΩ resistor</text>
-<text x="430.0" y="360.4" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">GP18 to Q3's base: holds the power on</text>
-<text x="430.0" y="389.0" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">bands: brown black black red brown</text>
-<text x="930.0" y="361.1" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">27F and 26E</text>
-<path d="M165.0 494.0L165.0 414.0" fill="none" stroke="#0b0c10" stroke-width="11" stroke-linejoin="round"/>
-<path d="M165.0 494.0L165.0 414.0" fill="none" stroke="#d9dce6" stroke-width="7" stroke-linejoin="round"/>
-<circle cx="165.0" cy="414.0" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
-<circle cx="165.0" cy="494.0" r="28.0" fill="#8fd3ea" stroke="#0b0c10" stroke-width="2.4"/>
-<text x="165.0" y="492.6" font-size="20" fill="#0b3040" text-anchor="middle" font-weight="800">R13</text>
-<text x="165.0" y="511.3" font-size="14" fill="#0b3040" text-anchor="middle" font-weight="700">100k</text>
-<text x="300.0" y="481.3" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">R13</text>
-<text x="430.0" y="447.8" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">100 kΩ resistor</text>
-<text x="430.0" y="475.4" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">keeps Q3 off until the Pico says so</text>
-<text x="430.0" y="504.0" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">bands: brown black black orange brown</text>
-<text x="930.0" y="461.1" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">26D and 25D</text>
-<text x="930.0" y="490.4" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">stands up over 26D</text>
+<circle cx="69.0" cy="485.0" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
+<circle cx="261.0" cy="485.0" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
+<text x="300.0" y="498.3" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">R13</text>
+<text x="430.0" y="464.8" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">100 kΩ resistor</text>
+<text x="430.0" y="492.4" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">keeps Q3 off until the Pico says so</text>
+<text x="430.0" y="521.0" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">bands: brown black black orange brown</text>
+<text x="930.0" y="493.1" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">21E and 23D</text>
 <rect x="0.0" y="534.0" width="1320.0" height="98.0" rx="0" fill="#f2f4fa"/>
 <path d="M69.0 583.0L261.0 583.0" fill="none" stroke="#0b0c10" stroke-width="11" stroke-linejoin="round"/>
 <path d="M69.0 583.0L261.0 583.0" fill="none" stroke="#d9dce6" stroke-width="7" stroke-linejoin="round"/>
@@ -71,62 +71,19 @@
 <rect x="-41.9" y="-26.9" width="9.0" height="53.8" rx="0" fill="#ffd91a"/>
 <rect x="-22.2" y="-22.4" width="9.0" height="44.8" rx="0" fill="#8b45c9"/>
 <rect x="-4.5" y="-22.4" width="9.0" height="44.8" rx="0" fill="#15172b"/>
-<rect x="13.2" y="-22.4" width="9.0" height="44.8" rx="0" fill="#7a4a21"/>
+<rect x="13.2" y="-22.4" width="9.0" height="44.8" rx="0" fill="#ff8a1f"/>
 <rect x="32.9" y="-26.9" width="9.0" height="53.8" rx="0" fill="#7a4a21"/>
 </g>
 <circle cx="69.0" cy="583.0" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
 <circle cx="261.0" cy="583.0" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
-<text x="300.0" y="596.3" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">R17</text>
-<text x="430.0" y="562.8" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">4.7 kΩ resistor</text>
-<text x="430.0" y="590.4" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">GP17 to Q5's base</text>
-<text x="430.0" y="619.0" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">bands: yellow violet black brown brown</text>
-<text x="930.0" y="591.0" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">19J and 22J</text>
-<path d="M69.0 694.0L261.0 694.0" fill="none" stroke="#0b0c10" stroke-width="11" stroke-linejoin="round"/>
-<path d="M69.0 694.0L261.0 694.0" fill="none" stroke="#d9dce6" stroke-width="7" stroke-linejoin="round"/>
-<g transform="translate(165.0 694.0) rotate(0.0)">
-<rect x="-46.0" y="-23.5" width="92.0" height="47.0" rx="4" fill="#8fd3ea" stroke="#0b0c10" stroke-width="2.4"/>
-<rect x="-52.0" y="-28.0" width="26.0" height="56.0" rx="10" fill="#8fd3ea" stroke="#0b0c10" stroke-width="2.4"/>
-<rect x="26.0" y="-28.0" width="26.0" height="56.0" rx="10" fill="#8fd3ea" stroke="#0b0c10" stroke-width="2.4"/>
-<rect x="-42.0" y="-22.2" width="84.0" height="44.4" rx="0" fill="#8fd3ea"/>
-<rect x="-41.9" y="-26.9" width="9.0" height="53.8" rx="0" fill="#ffd91a"/>
-<rect x="-22.2" y="-22.4" width="9.0" height="44.8" rx="0" fill="#8b45c9"/>
-<rect x="-4.5" y="-22.4" width="9.0" height="44.8" rx="0" fill="#15172b"/>
-<rect x="13.2" y="-22.4" width="9.0" height="44.8" rx="0" fill="#7a4a21"/>
-<rect x="32.9" y="-26.9" width="9.0" height="53.8" rx="0" fill="#7a4a21"/>
-</g>
-<circle cx="69.0" cy="694.0" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
-<circle cx="261.0" cy="694.0" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
-<text x="300.0" y="707.3" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">R18</text>
-<text x="430.0" y="673.8" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">4.7 kΩ resistor</text>
-<text x="430.0" y="701.4" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">GP16 to Q6's base</text>
-<text x="430.0" y="730.0" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">bands: yellow violet black brown brown</text>
-<text x="930.0" y="672.0" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">20I and 25I</text>
-<text x="930.0" y="701.4" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">insulate the leg in 20I</text>
-<text x="930.0" y="731.4" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">insulate the leg in 25I</text>
-<rect x="0.0" y="756.0" width="1320.0" height="98.0" rx="0" fill="#f2f4fa"/>
-<path d="M69.0 805.0L261.0 805.0" fill="none" stroke="#0b0c10" stroke-width="11" stroke-linejoin="round"/>
-<path d="M69.0 805.0L261.0 805.0" fill="none" stroke="#d9dce6" stroke-width="7" stroke-linejoin="round"/>
-<g transform="translate(165.0 805.0) rotate(0.0)">
-<rect x="-46.0" y="-23.5" width="92.0" height="47.0" rx="4" fill="#8fd3ea" stroke="#0b0c10" stroke-width="2.4"/>
-<rect x="-52.0" y="-28.0" width="26.0" height="56.0" rx="10" fill="#8fd3ea" stroke="#0b0c10" stroke-width="2.4"/>
-<rect x="26.0" y="-28.0" width="26.0" height="56.0" rx="10" fill="#8fd3ea" stroke="#0b0c10" stroke-width="2.4"/>
-<rect x="-42.0" y="-22.2" width="84.0" height="44.4" rx="0" fill="#8fd3ea"/>
-<rect x="-41.9" y="-26.9" width="9.0" height="53.8" rx="0" fill="#ffd91a"/>
-<rect x="-22.2" y="-22.4" width="9.0" height="44.8" rx="0" fill="#8b45c9"/>
-<rect x="-4.5" y="-22.4" width="9.0" height="44.8" rx="0" fill="#15172b"/>
-<rect x="13.2" y="-22.4" width="9.0" height="44.8" rx="0" fill="#ff8a1f"/>
-<rect x="32.9" y="-26.9" width="9.0" height="53.8" rx="0" fill="#7a4a21"/>
-</g>
-<circle cx="69.0" cy="805.0" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
-<circle cx="261.0" cy="805.0" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
-<text x="300.0" y="818.3" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">R19</text>
-<text x="430.0" y="784.8" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">470 kΩ resistor</text>
-<text x="430.0" y="812.4" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">battery reading, top half</text>
-<text x="430.0" y="841.0" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">bands: yellow violet black orange brown</text>
-<text x="930.0" y="813.0" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">28E and 30F</text>
-<path d="M69.0 903.0L261.0 903.0" fill="none" stroke="#0b0c10" stroke-width="11" stroke-linejoin="round"/>
-<path d="M69.0 903.0L261.0 903.0" fill="none" stroke="#d9dce6" stroke-width="7" stroke-linejoin="round"/>
-<g transform="translate(165.0 903.0) rotate(0.0)">
+<text x="300.0" y="596.3" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">R19</text>
+<text x="430.0" y="562.8" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">470 kΩ resistor</text>
+<text x="430.0" y="590.4" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">battery reading, top half</text>
+<text x="430.0" y="619.0" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">bands: yellow violet black orange brown</text>
+<text x="930.0" y="591.0" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">28E and 30F</text>
+<path d="M69.0 681.0L261.0 681.0" fill="none" stroke="#0b0c10" stroke-width="11" stroke-linejoin="round"/>
+<path d="M69.0 681.0L261.0 681.0" fill="none" stroke="#d9dce6" stroke-width="7" stroke-linejoin="round"/>
+<g transform="translate(165.0 681.0) rotate(0.0)">
 <rect x="-46.0" y="-23.5" width="92.0" height="47.0" rx="4" fill="#8fd3ea" stroke="#0b0c10" stroke-width="2.4"/>
 <rect x="-52.0" y="-28.0" width="26.0" height="56.0" rx="10" fill="#8fd3ea" stroke="#0b0c10" stroke-width="2.4"/>
 <rect x="26.0" y="-28.0" width="26.0" height="56.0" rx="10" fill="#8fd3ea" stroke="#0b0c10" stroke-width="2.4"/>
@@ -137,348 +94,312 @@
 <rect x="13.2" y="-22.4" width="9.0" height="44.8" rx="0" fill="#ff8a1f"/>
 <rect x="32.9" y="-26.9" width="9.0" height="53.8" rx="0" fill="#7a4a21"/>
 </g>
-<circle cx="69.0" cy="903.0" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
-<circle cx="261.0" cy="903.0" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
-<text x="300.0" y="916.3" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">R20</text>
-<text x="430.0" y="882.8" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">100 kΩ resistor</text>
-<text x="430.0" y="910.4" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">battery reading, bottom half</text>
-<text x="430.0" y="939.0" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">bands: brown black black orange brown</text>
-<text x="930.0" y="911.0" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">30J and R−30</text>
-<rect x="0.0" y="952.0" width="1320.0" height="50.0" rx="0" fill="#15172b"/>
-<text x="40.0" y="987.1" font-size="26" fill="#fff" text-anchor="start" font-weight="800">Diodes</text>
-<text x="145.6" y="985.7" font-size="22" fill="#ffe14d" text-anchor="start" font-weight="600">the band must be at the marked end</text>
-<text x="1280.0" y="985.0" font-size="20" fill="#aab0c6" text-anchor="end" font-weight="600">Main board</text>
-<path d="M88.8 1025.6L241.2 1076.5" fill="none" stroke="#0b0c10" stroke-width="7.975" stroke-linejoin="round"/>
-<path d="M88.8 1025.6L241.2 1076.5" fill="none" stroke="#d9dce6" stroke-width="5.075" stroke-linejoin="round"/>
-<g transform="translate(165.0 1051.0) rotate(18.4)">
+<circle cx="69.0" cy="681.0" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
+<circle cx="261.0" cy="681.0" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
+<text x="300.0" y="694.3" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">R20</text>
+<text x="430.0" y="660.8" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">100 kΩ resistor</text>
+<text x="430.0" y="688.4" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">battery reading, bottom half</text>
+<text x="430.0" y="717.0" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">bands: brown black black orange brown</text>
+<text x="930.0" y="689.0" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">30J and R−30</text>
+<rect x="0.0" y="730.0" width="1320.0" height="50.0" rx="0" fill="#15172b"/>
+<text x="40.0" y="765.1" font-size="26" fill="#fff" text-anchor="start" font-weight="800">Diodes</text>
+<text x="145.6" y="763.7" font-size="22" fill="#ffe14d" text-anchor="start" font-weight="600">the band must be at the marked end</text>
+<text x="1280.0" y="763.0" font-size="20" fill="#aab0c6" text-anchor="end" font-weight="600">Main board</text>
+<path d="M88.8 803.6L241.2 854.5" fill="none" stroke="#0b0c10" stroke-width="7.975" stroke-linejoin="round"/>
+<path d="M88.8 803.6L241.2 854.5" fill="none" stroke="#d9dce6" stroke-width="5.075" stroke-linejoin="round"/>
+<g transform="translate(165.0 829.0) rotate(18.4)">
 <rect x="-48.4" y="-22.9" width="96.9" height="45.8" rx="14.5" fill="#ff9d5c" stroke="#0b0c10" stroke-width="1.7"/>
 <rect x="28.1" y="-22.0" width="9.4" height="44.1" rx="0" fill="#15172b"/>
 </g>
-<circle cx="88.8" cy="1025.6" r="6.2" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.3"/>
-<circle cx="241.2" cy="1076.5" r="6.2" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.3"/>
-<text x="154.7" y="1046.4" font-size="17.4" fill="#4a1c00" text-anchor="middle" font-weight="800">D1</text>
-<text x="154.7" y="1062.0" font-size="10.15" fill="#4a1c00" text-anchor="middle" font-weight="700">1N4148</text>
-<text x="300.0" y="1064.3" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">D1</text>
-<text x="430.0" y="1030.8" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">1N4148 diode</text>
-<text x="430.0" y="1058.4" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">lets the MODE button switch Q1 on</text>
-<text x="430.0" y="1087.0" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">small glass tube with a black band</text>
-<text x="930.0" y="1044.1" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">band end in 28F</text>
-<text x="930.0" y="1073.4" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">other end in 27E</text>
-<rect x="0.0" y="1100.1" width="1320.0" height="136.0" rx="0" fill="#f2f4fa"/>
-<path d="M165.0 1192.1L165.0 1112.1" fill="none" stroke="#0b0c10" stroke-width="11" stroke-linejoin="round"/>
-<path d="M165.0 1192.1L165.0 1112.1" fill="none" stroke="#d9dce6" stroke-width="7" stroke-linejoin="round"/>
-<circle cx="165.0" cy="1112.1" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
-<circle cx="165.0" cy="1192.1" r="32.0" fill="#15172b" stroke="#0b0c10" stroke-width="2.4"/>
-<circle cx="165.0" cy="1192.1" r="27.0" fill="#ff9d5c"/>
-<text x="165.0" y="1190.7" font-size="20" fill="#4a1c00" text-anchor="middle" font-weight="800">D2</text>
-<text x="165.0" y="1209.0" font-size="13" fill="#4a1c00" text-anchor="middle" font-weight="700">4148</text>
-<text x="300.0" y="1181.4" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">D2</text>
-<text x="430.0" y="1147.8" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">1N4148 diode</text>
-<text x="430.0" y="1175.4" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">lets GP19 read the MODE button</text>
-<text x="430.0" y="1204.1" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">small glass tube with a black band</text>
-<text x="930.0" y="1146.1" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">band end in 28H</text>
-<text x="930.0" y="1175.4" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">other end in 29H</text>
-<text x="930.0" y="1205.4" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">stands up over 29H, band on top</text>
-<path d="M165.0 1318.1L165.0 1248.1" fill="none" stroke="#0b0c10" stroke-width="12.25" stroke-linejoin="round"/>
-<path d="M165.0 1318.1L165.0 1248.1" fill="none" stroke="#d9dce6" stroke-width="8.75" stroke-linejoin="round"/>
-<circle cx="165.0" cy="1248.1" r="7.4" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.6"/>
-<circle cx="165.0" cy="1318.1" r="37.8" fill="#f2f4fa" stroke="#0b0c10" stroke-width="2.1"/>
-<circle cx="165.0" cy="1318.1" r="33.4" fill="#33364a"/>
-<text x="165.0" y="1316.4" font-size="23.625" fill="#fff" text-anchor="middle" font-weight="800">D3</text>
-<text x="165.0" y="1338.0" font-size="14.875" fill="#fff" text-anchor="middle" font-weight="700">5817</text>
-<text x="300.0" y="1315.3" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">D3</text>
-<text x="430.0" y="1281.7" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">1N5817 diode</text>
-<text x="430.0" y="1309.3" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">protects against a battery put in backwards</text>
-<text x="430.0" y="1338.0" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">black tube with a pale band</text>
-<text x="930.0" y="1280.0" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">band end in 29D</text>
-<text x="930.0" y="1309.3" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">other end in 30D</text>
-<text x="930.0" y="1339.3" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">stands up over 30D, band on top</text>
-<rect x="0.0" y="1367.9" width="1320.0" height="98.0" rx="0" fill="#f2f4fa"/>
-<path d="M256.4 1416.9L73.7 1416.9" fill="none" stroke="#0b0c10" stroke-width="7.975" stroke-linejoin="round"/>
-<path d="M256.4 1416.9L73.7 1416.9" fill="none" stroke="#d9dce6" stroke-width="5.075" stroke-linejoin="round"/>
-<g transform="translate(165.0 1416.9) rotate(180.0)">
+<circle cx="88.8" cy="803.6" r="6.2" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.3"/>
+<circle cx="241.2" cy="854.5" r="6.2" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.3"/>
+<g transform="translate(154.7 825.6) rotate(0.0)">
+<text x="0.0" y="-1.2" font-size="17.4" fill="#4a1c00" text-anchor="middle" font-weight="800">D1</text>
+<text x="0.0" y="14.3" font-size="10.15" fill="#4a1c00" text-anchor="middle" font-weight="700">1N4148</text>
+</g>
+<text x="300.0" y="842.3" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">D1</text>
+<text x="430.0" y="808.8" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">1N4148 diode</text>
+<text x="430.0" y="836.4" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">lets the MODE button switch Q1 on</text>
+<text x="430.0" y="865.0" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">small glass tube with a black band</text>
+<text x="930.0" y="822.1" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">band end in 28F</text>
+<text x="930.0" y="851.4" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">other end in 27E</text>
+<rect x="0.0" y="878.1" width="1320.0" height="136.0" rx="0" fill="#f2f4fa"/>
+<path d="M165.0 970.1L165.0 890.1" fill="none" stroke="#0b0c10" stroke-width="11" stroke-linejoin="round"/>
+<path d="M165.0 970.1L165.0 890.1" fill="none" stroke="#d9dce6" stroke-width="7" stroke-linejoin="round"/>
+<circle cx="165.0" cy="890.1" r="8.5" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.8"/>
+<circle cx="165.0" cy="970.1" r="32.0" fill="#15172b" stroke="#0b0c10" stroke-width="2.4"/>
+<circle cx="165.0" cy="970.1" r="27.0" fill="#ff9d5c"/>
+<text x="165.0" y="968.7" font-size="20" fill="#4a1c00" text-anchor="middle" font-weight="800">D2</text>
+<text x="165.0" y="987.0" font-size="13" fill="#4a1c00" text-anchor="middle" font-weight="700">4148</text>
+<text x="300.0" y="959.4" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">D2</text>
+<text x="430.0" y="925.8" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">1N4148 diode</text>
+<text x="430.0" y="953.4" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">lets GP28 read the MODE button</text>
+<text x="430.0" y="982.1" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">small glass tube with a black band</text>
+<text x="930.0" y="924.1" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">band end in 28H</text>
+<text x="930.0" y="953.4" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">other end in 29H</text>
+<text x="930.0" y="983.4" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">stands up over 29H, band on top</text>
+<path d="M165.0 1096.1L165.0 1026.1" fill="none" stroke="#0b0c10" stroke-width="12.25" stroke-linejoin="round"/>
+<path d="M165.0 1096.1L165.0 1026.1" fill="none" stroke="#d9dce6" stroke-width="8.75" stroke-linejoin="round"/>
+<circle cx="165.0" cy="1026.1" r="7.4" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.6"/>
+<circle cx="165.0" cy="1096.1" r="37.8" fill="#f2f4fa" stroke="#0b0c10" stroke-width="2.1"/>
+<circle cx="165.0" cy="1096.1" r="33.4" fill="#33364a"/>
+<text x="165.0" y="1094.4" font-size="23.625" fill="#fff" text-anchor="middle" font-weight="800">D3</text>
+<text x="165.0" y="1116.0" font-size="14.875" fill="#fff" text-anchor="middle" font-weight="700">5817</text>
+<text x="300.0" y="1093.3" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">D3</text>
+<text x="430.0" y="1059.7" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">1N5817 diode</text>
+<text x="430.0" y="1087.3" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">protects against a battery put in backwards</text>
+<text x="430.0" y="1116.0" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">black tube with a pale band</text>
+<text x="930.0" y="1058.0" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">band end in 29D</text>
+<text x="930.0" y="1087.3" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">other end in 30D</text>
+<text x="930.0" y="1117.3" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">stands up over 30D, band on top</text>
+<rect x="0.0" y="1145.9" width="1320.0" height="98.0" rx="0" fill="#f2f4fa"/>
+<path d="M256.4 1194.9L73.7 1194.9" fill="none" stroke="#0b0c10" stroke-width="7.975" stroke-linejoin="round"/>
+<path d="M256.4 1194.9L73.7 1194.9" fill="none" stroke="#d9dce6" stroke-width="5.075" stroke-linejoin="round"/>
+<g transform="translate(165.0 1194.9) rotate(180.0)">
 <rect x="-59.4" y="-31.0" width="118.9" height="62.1" rx="6.525" fill="#33364a" stroke="#0b0c10" stroke-width="1.7"/>
 <rect x="36.2" y="-30.2" width="12.3" height="60.3" rx="0" fill="#f2f4fa"/>
 </g>
-<circle cx="256.4" cy="1416.9" r="6.2" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.3"/>
-<circle cx="73.7" cy="1416.9" r="6.2" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.3"/>
-<text x="175.9" y="1415.5" font-size="20.3" fill="#fff" text-anchor="middle" font-weight="800">D4</text>
-<text x="175.9" y="1433.8" font-size="12.325" fill="#fff" text-anchor="middle" font-weight="700">1N5817</text>
-<text x="300.0" y="1430.2" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">D4</text>
-<text x="430.0" y="1396.6" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">1N5817 diode</text>
-<text x="430.0" y="1424.2" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">stops USB feeding back into the battery</text>
-<text x="430.0" y="1452.9" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">black tube with a pale band</text>
-<text x="930.0" y="1409.9" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">band end in 2I</text>
-<text x="930.0" y="1439.2" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">other end in R+2</text>
-<rect x="0.0" y="1465.9" width="1320.0" height="50.0" rx="0" fill="#15172b"/>
-<text x="40.0" y="1501.0" font-size="26" fill="#fff" text-anchor="start" font-weight="800">Small transistors and chips</text>
-<text x="431.2" y="1499.6" font-size="22" fill="#ffe14d" text-anchor="start" font-weight="600">the flat side, or the dot, matters</text>
-<text x="1280.0" y="1498.9" font-size="20" fill="#aab0c6" text-anchor="end" font-weight="600">Main board</text>
-<path d="M115.4 1541.0V1658.8H155.7A58.9 58.9 0 0 0 155.7 1541.0Z" fill="#4b4f66" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/>
-<circle cx="134.0" cy="1537.9" r="11.6" fill="#fff" stroke="#15172b" stroke-width="1.5"/>
-<text x="134.0" y="1543.1" font-size="14.725" fill="#15172b" text-anchor="middle" font-weight="800">E</text>
-<circle cx="134.0" cy="1599.9" r="11.6" fill="#fff" stroke="#15172b" stroke-width="1.5"/>
-<text x="134.0" y="1605.1" font-size="14.725" fill="#15172b" text-anchor="middle" font-weight="800">B</text>
-<circle cx="134.0" cy="1661.9" r="11.6" fill="#fff" stroke="#15172b" stroke-width="1.5"/>
-<text x="134.0" y="1667.1" font-size="14.725" fill="#15172b" text-anchor="middle" font-weight="800">C</text>
-<text x="185.2" y="1598.4" font-size="21.7" fill="#fff" text-anchor="middle" font-weight="800">Q3</text>
-<text x="185.2" y="1616.9" font-size="10.075" fill="#fff" text-anchor="middle" font-weight="700">2N3904</text>
-<text x="300.0" y="1613.2" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">Q3</text>
-<text x="430.0" y="1579.6" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">2N3904 transistor</text>
-<text x="430.0" y="1607.2" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">holds Q1 on</text>
-<text x="430.0" y="1635.9" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">printed 2N3904</text>
-<text x="930.0" y="1592.9" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">E in 25B, B in 26B, C in 27B</text>
-<text x="930.0" y="1622.2" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">flat side to the left</text>
-<rect x="0.0" y="1683.9" width="1320.0" height="168.0" rx="0" fill="#f2f4fa"/>
-<path d="M115.4 1709.0V1826.8H155.7A58.9 58.9 0 0 0 155.7 1709.0Z" fill="#4b4f66" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/>
-<circle cx="146.4" cy="1705.9" r="11.6" fill="#fff" stroke="#15172b" stroke-width="1.5"/>
-<text x="146.4" y="1711.1" font-size="14.725" fill="#15172b" text-anchor="middle" font-weight="800">E</text>
-<circle cx="146.4" cy="1767.9" r="11.6" fill="#fff" stroke="#15172b" stroke-width="1.5"/>
-<text x="146.4" y="1773.1" font-size="14.725" fill="#15172b" text-anchor="middle" font-weight="800">B</text>
-<circle cx="146.4" cy="1829.9" r="11.6" fill="#fff" stroke="#15172b" stroke-width="1.5"/>
-<text x="146.4" y="1835.1" font-size="14.725" fill="#15172b" text-anchor="middle" font-weight="800">C</text>
-<text x="185.2" y="1766.4" font-size="21.7" fill="#fff" text-anchor="middle" font-weight="800">Q5</text>
-<text x="185.2" y="1784.9" font-size="10.075" fill="#fff" text-anchor="middle" font-weight="700">2N3904</text>
-<text x="300.0" y="1781.2" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">Q5</text>
-<text x="430.0" y="1747.6" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">2N3904 transistor</text>
-<text x="430.0" y="1775.2" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">switches the READ LED</text>
-<text x="430.0" y="1803.9" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">printed 2N3904</text>
-<text x="930.0" y="1760.9" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">E in 21G, B in 22G, C in 23G</text>
-<text x="930.0" y="1790.2" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">flat side to the left</text>
-<path d="M214.6 1877.0V1994.8H174.3A58.9 58.9 0 0 1 174.3 1877.0Z" fill="#4b4f66" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/>
-<circle cx="183.6" cy="1873.9" r="11.6" fill="#fff" stroke="#15172b" stroke-width="1.5"/>
-<text x="183.6" y="1879.1" font-size="14.725" fill="#15172b" text-anchor="middle" font-weight="800">C</text>
-<circle cx="183.6" cy="1935.9" r="11.6" fill="#fff" stroke="#15172b" stroke-width="1.5"/>
-<text x="183.6" y="1941.1" font-size="14.725" fill="#15172b" text-anchor="middle" font-weight="800">B</text>
-<circle cx="183.6" cy="1997.9" r="11.6" fill="#fff" stroke="#15172b" stroke-width="1.5"/>
-<text x="183.6" y="2003.1" font-size="14.725" fill="#15172b" text-anchor="middle" font-weight="800">E</text>
-<text x="144.8" y="1934.4" font-size="21.7" fill="#fff" text-anchor="middle" font-weight="800">Q6</text>
-<text x="144.8" y="1952.9" font-size="10.075" fill="#fff" text-anchor="middle" font-weight="700">2N3904</text>
-<text x="300.0" y="1949.2" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">Q6</text>
-<text x="430.0" y="1915.6" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">2N3904 transistor</text>
-<text x="430.0" y="1943.2" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">switches the MODE LED</text>
-<text x="430.0" y="1971.9" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">printed 2N3904</text>
-<text x="930.0" y="1928.9" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">C in 24G, B in 25G, E in 26G</text>
-<text x="930.0" y="1958.2" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">flat side to the right</text>
-<rect x="0.0" y="2019.9" width="1320.0" height="50.0" rx="0" fill="#15172b"/>
-<text x="40.0" y="2055.0" font-size="26" fill="#fff" text-anchor="start" font-weight="800">Small capacitors</text>
-<text x="281.6" y="2053.6" font-size="22" fill="#ffe14d" text-anchor="start" font-weight="600">either way round</text>
-<text x="1280.0" y="2052.9" font-size="20" fill="#aab0c6" text-anchor="end" font-weight="600">Main board</text>
-<path d="M152.2 2081.9L152.2 2255.9" fill="none" stroke="#0b0c10" stroke-width="7.25" stroke-linejoin="round"/>
-<path d="M152.2 2081.9L152.2 2255.9" fill="none" stroke="#d9dce6" stroke-width="4.35" stroke-linejoin="round"/>
-<g transform="translate(165.0 2168.9) rotate(90.0)">
+<circle cx="256.4" cy="1194.9" r="6.2" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.3"/>
+<circle cx="73.7" cy="1194.9" r="6.2" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.3"/>
+<g transform="translate(175.9 1194.9) rotate(0.0)">
+<text x="0.0" y="-1.4" font-size="20.3" fill="#fff" text-anchor="middle" font-weight="800">D4</text>
+<text x="0.0" y="16.9" font-size="12.325" fill="#fff" text-anchor="middle" font-weight="700">1N5817</text>
+</g>
+<text x="300.0" y="1208.2" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">D4</text>
+<text x="430.0" y="1174.6" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">1N5817 diode</text>
+<text x="430.0" y="1202.2" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">stops USB feeding back into the battery</text>
+<text x="430.0" y="1230.9" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">black tube with a pale band</text>
+<text x="930.0" y="1187.9" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">band end in 2I</text>
+<text x="930.0" y="1217.2" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">other end in R+2</text>
+<rect x="0.0" y="1243.9" width="1320.0" height="50.0" rx="0" fill="#15172b"/>
+<text x="40.0" y="1279.0" font-size="26" fill="#fff" text-anchor="start" font-weight="800">Small transistors and chips</text>
+<text x="431.2" y="1277.6" font-size="22" fill="#ffe14d" text-anchor="start" font-weight="600">the flat side, or the dot, matters</text>
+<text x="1280.0" y="1276.9" font-size="20" fill="#aab0c6" text-anchor="end" font-weight="600">Main board</text>
+<path d="M115.4 1319.0V1436.8H155.7A58.9 58.9 0 0 0 155.7 1319.0Z" fill="#4b4f66" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="134.0" cy="1315.9" r="11.6" fill="#fff" stroke="#15172b" stroke-width="1.5"/>
+<text x="134.0" y="1321.1" font-size="14.725" fill="#15172b" text-anchor="middle" font-weight="800">E</text>
+<circle cx="134.0" cy="1377.9" r="11.6" fill="#fff" stroke="#15172b" stroke-width="1.5"/>
+<text x="134.0" y="1383.1" font-size="14.725" fill="#15172b" text-anchor="middle" font-weight="800">B</text>
+<circle cx="134.0" cy="1439.9" r="11.6" fill="#fff" stroke="#15172b" stroke-width="1.5"/>
+<text x="134.0" y="1445.1" font-size="14.725" fill="#15172b" text-anchor="middle" font-weight="800">C</text>
+<text x="185.2" y="1376.4" font-size="21.7" fill="#fff" text-anchor="middle" font-weight="800">Q3</text>
+<text x="185.2" y="1394.9" font-size="10.075" fill="#fff" text-anchor="middle" font-weight="700">2N3904</text>
+<text x="300.0" y="1391.2" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">Q3</text>
+<text x="430.0" y="1357.6" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">2N3904 transistor</text>
+<text x="430.0" y="1385.2" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">holds Q1 on</text>
+<text x="430.0" y="1413.9" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">printed 2N3904</text>
+<text x="930.0" y="1370.9" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">E in 25B, B in 26B, C in 27B</text>
+<text x="930.0" y="1400.2" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">flat side to the left</text>
+<rect x="0.0" y="1461.9" width="1320.0" height="50.0" rx="0" fill="#15172b"/>
+<text x="40.0" y="1497.0" font-size="26" fill="#fff" text-anchor="start" font-weight="800">Small capacitors</text>
+<text x="281.6" y="1495.6" font-size="22" fill="#ffe14d" text-anchor="start" font-weight="600">either way round</text>
+<text x="1280.0" y="1494.9" font-size="20" fill="#aab0c6" text-anchor="end" font-weight="600">Main board</text>
+<path d="M152.2 1523.9L152.2 1697.9" fill="none" stroke="#0b0c10" stroke-width="7.25" stroke-linejoin="round"/>
+<path d="M152.2 1523.9L152.2 1697.9" fill="none" stroke="#d9dce6" stroke-width="4.35" stroke-linejoin="round"/>
+<g transform="translate(165.0 1610.9) rotate(90.0)">
 <rect x="-43.5" y="-29.0" width="87.0" height="58.0" rx="18.85" fill="#f0b43a" stroke="#0b0c10" stroke-width="1.7"/>
 </g>
-<circle cx="152.2" cy="2081.9" r="5.1" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.3"/>
-<circle cx="152.2" cy="2255.9" r="5.1" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.3"/>
-<text x="165.0" y="2167.7" font-size="17.4" fill="#3d2600" text-anchor="middle" font-weight="800">C13</text>
-<text x="165.0" y="2183.5" font-size="10.875" fill="#3d2600" text-anchor="middle" font-weight="700">100 nF</text>
-<text x="300.0" y="2182.2" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">C13</text>
-<text x="430.0" y="2148.6" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">100 nF capacitor</text>
-<text x="430.0" y="2176.2" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">smooths the battery reading</text>
-<text x="430.0" y="2204.9" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">printed 104</text>
-<text x="930.0" y="2176.9" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">10I and 13I</text>
-<rect x="0.0" y="2267.9" width="1320.0" height="111.0" rx="0" fill="#f2f4fa"/>
-<path d="M165.0 2352.4L165.0 2294.4" fill="none" stroke="#0b0c10" stroke-width="7.25" stroke-linejoin="round"/>
-<path d="M165.0 2352.4L165.0 2294.4" fill="none" stroke="#d9dce6" stroke-width="4.35" stroke-linejoin="round"/>
-<g transform="translate(165.0 2323.4) rotate(-90.0)">
+<circle cx="152.2" cy="1523.9" r="5.1" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.3"/>
+<circle cx="152.2" cy="1697.9" r="5.1" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.3"/>
+<text x="165.0" y="1609.7" font-size="17.4" fill="#3d2600" text-anchor="middle" font-weight="800">C13</text>
+<text x="165.0" y="1625.5" font-size="10.875" fill="#3d2600" text-anchor="middle" font-weight="700">100 nF</text>
+<text x="300.0" y="1624.2" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">C13</text>
+<text x="430.0" y="1590.6" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">100 nF capacitor</text>
+<text x="430.0" y="1618.2" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">smooths the battery reading</text>
+<text x="430.0" y="1646.9" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">printed 104</text>
+<text x="930.0" y="1618.9" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">10I and 13I</text>
+<rect x="0.0" y="1709.9" width="1320.0" height="111.0" rx="0" fill="#f2f4fa"/>
+<path d="M165.0 1794.4L165.0 1736.4" fill="none" stroke="#0b0c10" stroke-width="7.25" stroke-linejoin="round"/>
+<path d="M165.0 1794.4L165.0 1736.4" fill="none" stroke="#d9dce6" stroke-width="4.35" stroke-linejoin="round"/>
+<g transform="translate(165.0 1765.4) rotate(-90.0)">
 <rect x="-43.5" y="-29.0" width="87.0" height="58.0" rx="18.85" fill="#f0b43a" stroke="#0b0c10" stroke-width="1.7"/>
 </g>
-<circle cx="165.0" cy="2352.4" r="5.1" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.3"/>
-<circle cx="165.0" cy="2294.4" r="5.1" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.3"/>
-<text x="165.0" y="2322.2" font-size="17.4" fill="#3d2600" text-anchor="middle" font-weight="800">C14</text>
-<text x="165.0" y="2338.0" font-size="10.875" fill="#3d2600" text-anchor="middle" font-weight="700">1 nF</text>
-<text x="300.0" y="2336.7" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">C14</text>
-<text x="430.0" y="2303.1" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">1 nF capacitor</text>
-<text x="430.0" y="2330.7" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">last filter before the Pico's analog input</text>
-<text x="430.0" y="2359.4" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">printed 102</text>
-<text x="930.0" y="2331.4" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">9J and 8J</text>
-<rect x="0.0" y="2378.9" width="1320.0" height="50.0" rx="0" fill="#15172b"/>
-<text x="40.0" y="2414.0" font-size="26" fill="#fff" text-anchor="start" font-weight="800">Big capacitors</text>
-<text x="254.4" y="2412.6" font-size="22" fill="#ffe14d" text-anchor="start" font-weight="600">+ and − matter</text>
-<text x="1280.0" y="2411.9" font-size="20" fill="#aab0c6" text-anchor="end" font-weight="600">Main board</text>
-<path d="M141.0 2637.1L141.6 2608.2" fill="none" stroke="#0b0c10" stroke-width="4.25" stroke-linejoin="round"/>
-<path d="M141.0 2637.1L141.6 2608.2" fill="none" stroke="#d9dce6" stroke-width="2.55" stroke-linejoin="round"/>
-<path d="M175.4 2637.1L188.4 2608.2" fill="none" stroke="#0b0c10" stroke-width="4.25" stroke-linejoin="round"/>
-<path d="M175.4 2637.1L188.4 2608.2" fill="none" stroke="#d9dce6" stroke-width="2.55" stroke-linejoin="round"/>
-<rect x="108.1" y="2440.9" width="113.8" height="167.3" rx="6.8" fill="#3a4aa8" stroke="#0b0c10" stroke-width="1.0"/>
-<rect x="197.0" y="2444.7" width="22.8" height="159.7" rx="2.125" fill="#e8eaf2"/>
-<text x="208.4" y="2480.5" font-size="11.05" fill="#15172b" text-anchor="middle" font-weight="800">−</text>
-<text x="208.4" y="2528.4" font-size="11.05" fill="#15172b" text-anchor="middle" font-weight="800">−</text>
-<text x="208.4" y="2576.3" font-size="11.05" fill="#15172b" text-anchor="middle" font-weight="800">−</text>
-<path d="M108.1 2593.8L221.9 2593.8" fill="none" stroke="#0b0c10" stroke-width="1.02" stroke-linejoin="round"/>
-<text x="153.6" y="2511.5" font-size="16.15" fill="#fff" text-anchor="middle" font-weight="800">C11</text>
-<text x="153.6" y="2525.9" font-size="10.982" fill="#fff" text-anchor="middle" font-weight="800">470 µF</text>
-<circle cx="141.0" cy="2637.1" r="5.5" fill="#fff" stroke="#15172b" stroke-width="0.8"/>
-<circle cx="175.4" cy="2637.1" r="5.5" fill="#fff" stroke="#15172b" stroke-width="0.8"/>
-<text x="300.0" y="2552.3" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">C11</text>
-<text x="430.0" y="2518.8" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">470 µF capacitor, 16 V</text>
-<text x="430.0" y="2546.4" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">steadies the battery power</text>
-<text x="430.0" y="2575.0" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">round can with its value printed on it</text>
-<text x="930.0" y="2517.1" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">+ in L+18 (long leg)</text>
-<text x="930.0" y="2547.1" font-size="23" fill="#15172b" text-anchor="start" font-weight="600">− in L−18 (stripe side)</text>
-<text x="930.0" y="2576.4" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">lies on its side, toward the top</text>
-<rect x="0.0" y="2649.1" width="1320.0" height="254.9" rx="0" fill="#f2f4fa"/>
-<path d="M145.0 2892.0L149.3 2858.0" fill="none" stroke="#0b0c10" stroke-width="5" stroke-linejoin="round"/>
-<path d="M145.0 2892.0L149.3 2858.0" fill="none" stroke="#d9dce6" stroke-width="3" stroke-linejoin="round"/>
-<path d="M185.0 2892.0L180.7 2858.0" fill="none" stroke="#0b0c10" stroke-width="5" stroke-linejoin="round"/>
-<path d="M185.0 2892.0L180.7 2858.0" fill="none" stroke="#d9dce6" stroke-width="3" stroke-linejoin="round"/>
-<rect x="121.7" y="2661.1" width="86.6" height="196.9" rx="8" fill="#3a4aa8" stroke="#0b0c10" stroke-width="1.2"/>
-<rect x="188.5" y="2665.6" width="17.3" height="187.9" rx="2.5" fill="#e8eaf2"/>
-<text x="197.1" y="2707.7" font-size="13" fill="#15172b" text-anchor="middle" font-weight="800">−</text>
-<text x="197.1" y="2764.1" font-size="13" fill="#15172b" text-anchor="middle" font-weight="800">−</text>
-<text x="197.1" y="2820.5" font-size="13" fill="#15172b" text-anchor="middle" font-weight="800">−</text>
-<path d="M121.7 2841.0L208.3 2841.0" fill="none" stroke="#0b0c10" stroke-width="1.2" stroke-linejoin="round"/>
-<text x="156.3" y="2742.8" font-size="15" fill="#fff" text-anchor="middle" font-weight="800">C12</text>
-<text x="156.3" y="2760.1" font-size="10.2" fill="#fff" text-anchor="middle" font-weight="800">100 µF</text>
-<circle cx="145.0" cy="2892.0" r="6.5" fill="#fff" stroke="#15172b" stroke-width="1.0"/>
-<circle cx="185.0" cy="2892.0" r="6.5" fill="#fff" stroke="#15172b" stroke-width="1.0"/>
-<text x="300.0" y="2789.8" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">C12</text>
-<text x="430.0" y="2756.3" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">100 µF capacitor, 25 V</text>
-<text x="430.0" y="2783.9" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">steadies the 5 V</text>
-<text x="430.0" y="2812.5" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">round can with its value printed on it</text>
-<text x="930.0" y="2754.6" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">+ in R+20 (long leg)</text>
-<text x="930.0" y="2784.6" font-size="23" fill="#15172b" text-anchor="start" font-weight="600">− in R−20 (stripe side)</text>
-<text x="930.0" y="2813.9" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">lies on its side, toward the top</text>
-<rect x="0.0" y="2904.0" width="1320.0" height="50.0" rx="0" fill="#15172b"/>
-<text x="40.0" y="2939.1" font-size="26" fill="#fff" text-anchor="start" font-weight="800">Power parts</text>
-<text x="213.6" y="2937.7" font-size="22" fill="#ffe14d" text-anchor="start" font-weight="600">lay them flat, metal side up, with tape over the metal</text>
-<text x="1280.0" y="2937.0" font-size="20" fill="#aab0c6" text-anchor="end" font-weight="600">Main board</text>
-<path d="M277.1 2994.9L228.5 2994.9" fill="none" stroke="#0b0c10" stroke-width="8.775" stroke-linejoin="round"/>
-<path d="M277.1 2994.9L228.5 2994.9" fill="none" stroke="#d9dce6" stroke-width="7.425" stroke-linejoin="round"/>
-<path d="M277.1 3021.9L228.5 3021.9" fill="none" stroke="#0b0c10" stroke-width="8.775" stroke-linejoin="round"/>
-<path d="M277.1 3021.9L228.5 3021.9" fill="none" stroke="#d9dce6" stroke-width="7.425" stroke-linejoin="round"/>
-<path d="M277.1 3048.9L228.5 3048.9" fill="none" stroke="#0b0c10" stroke-width="8.775" stroke-linejoin="round"/>
-<path d="M277.1 3048.9L228.5 3048.9" fill="none" stroke="#d9dce6" stroke-width="7.425" stroke-linejoin="round"/>
-<rect x="128.4" y="2966.0" width="100.0" height="111.8" rx="1.6875" fill="#4b4f66" stroke="#0b0c10" stroke-width="0.8"/>
-<rect x="52.9" y="2974.7" width="164.0" height="94.2" rx="1.0125" fill="#d9dce6"/>
-<rect x="52.9" y="2966.0" width="75.5" height="111.8" rx="1.6875" fill="#d9dce6" stroke="#0b0c10" stroke-width="0.8"/>
-<circle cx="86.2" cy="3021.9" r="19.2" fill="#fff" stroke="#0b0c10" stroke-width="0.8"/>
-<text x="175.7" y="3006.4" font-size="15.525" fill="#15172b" text-anchor="middle" font-weight="800">Q1</text>
-<circle cx="277.1" cy="2994.9" r="5.1" fill="#fff" stroke="#15172b" stroke-width="0.7"/>
-<circle cx="277.1" cy="3021.9" r="5.1" fill="#fff" stroke="#15172b" stroke-width="0.7"/>
-<circle cx="277.1" cy="3048.9" r="5.1" fill="#fff" stroke="#15172b" stroke-width="0.7"/>
-<text x="300.0" y="3035.2" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">Q1</text>
-<text x="430.0" y="3001.6" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">FQP27P06 MOSFET</text>
-<text x="430.0" y="3029.2" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">main power switch</text>
-<text x="430.0" y="3057.9" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">printed FQP27P06</text>
-<text x="930.0" y="3014.9" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">G in 27A, D in 28A, S in 29A</text>
-<text x="930.0" y="3044.2" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">lies flat, past the left edge</text>
-<rect x="0.0" y="3089.8" width="1320.0" height="135.8" rx="0" fill="#f2f4fa"/>
-<path d="M277.1 3130.6L228.5 3130.6" fill="none" stroke="#0b0c10" stroke-width="8.775" stroke-linejoin="round"/>
-<path d="M277.1 3130.6L228.5 3130.6" fill="none" stroke="#d9dce6" stroke-width="7.425" stroke-linejoin="round"/>
-<path d="M277.1 3157.6L228.5 3157.6" fill="none" stroke="#0b0c10" stroke-width="8.775" stroke-linejoin="round"/>
-<path d="M277.1 3157.6L228.5 3157.6" fill="none" stroke="#d9dce6" stroke-width="7.425" stroke-linejoin="round"/>
-<path d="M277.1 3184.6L228.5 3184.6" fill="none" stroke="#0b0c10" stroke-width="8.775" stroke-linejoin="round"/>
-<path d="M277.1 3184.6L228.5 3184.6" fill="none" stroke="#d9dce6" stroke-width="7.425" stroke-linejoin="round"/>
-<rect x="128.4" y="3101.8" width="100.0" height="111.8" rx="1.6875" fill="#4b4f66" stroke="#0b0c10" stroke-width="0.8"/>
-<rect x="52.9" y="3110.5" width="164.0" height="94.2" rx="1.0125" fill="#d9dce6"/>
-<rect x="52.9" y="3101.8" width="75.5" height="111.8" rx="1.6875" fill="#d9dce6" stroke="#0b0c10" stroke-width="0.8"/>
-<circle cx="86.2" cy="3157.6" r="19.2" fill="#fff" stroke="#0b0c10" stroke-width="0.8"/>
-<text x="175.7" y="3142.2" font-size="15.525" fill="#15172b" text-anchor="middle" font-weight="800">U2</text>
-<circle cx="277.1" cy="3130.6" r="3.7" fill="#fff" stroke="#15172b" stroke-width="0.7"/>
-<circle cx="277.1" cy="3157.6" r="3.7" fill="#fff" stroke="#15172b" stroke-width="0.7"/>
-<circle cx="277.1" cy="3184.6" r="3.7" fill="#fff" stroke="#15172b" stroke-width="0.7"/>
-<text x="300.0" y="3170.9" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">U2</text>
-<text x="430.0" y="3137.4" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">MIC2940A regulator, 5 V</text>
-<text x="430.0" y="3165.0" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">makes 5 V for the Pico and the button LEDs</text>
-<text x="430.0" y="3193.6" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">printed MIC2940A-5.0</text>
-<text x="930.0" y="3135.7" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">IN in 22A, GND in 23A,</text>
-<text x="930.0" y="3165.7" font-size="23" fill="#15172b" text-anchor="start" font-weight="600">OUT in 24A</text>
-<text x="930.0" y="3195.0" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">lies flat, past the left edge</text>
-<rect x="0.0" y="3225.5" width="1320.0" height="50.0" rx="0" fill="#15172b"/>
-<text x="40.0" y="3260.6" font-size="26" fill="#fff" text-anchor="start" font-weight="800">Last</text>
-<text x="118.4" y="3259.2" font-size="22" fill="#ffe14d" text-anchor="start" font-weight="600">after the meter checks</text>
-<text x="1280.0" y="3258.5" font-size="20" fill="#aab0c6" text-anchor="end" font-weight="600">Main board</text>
-<rect x="127.0" y="3296.5" width="76.0" height="176.0" rx="6" fill="#0f7a4a" stroke="#0b0c10" stroke-width="2"/>
-<rect x="149.0" y="3286.5" width="32.0" height="26.0" rx="4" fill="#c9ccd6" stroke="#0b0c10" stroke-width="2"/>
-<circle cx="134.0" cy="3310.5" r="3.4" fill="#e3c97a"/>
-<circle cx="196.0" cy="3310.5" r="3.4" fill="#e3c97a"/>
-<circle cx="134.0" cy="3327.0" r="3.4" fill="#e3c97a"/>
-<circle cx="196.0" cy="3327.0" r="3.4" fill="#e3c97a"/>
-<circle cx="134.0" cy="3343.5" r="3.4" fill="#e3c97a"/>
-<circle cx="196.0" cy="3343.5" r="3.4" fill="#e3c97a"/>
-<circle cx="134.0" cy="3360.0" r="3.4" fill="#e3c97a"/>
-<circle cx="196.0" cy="3360.0" r="3.4" fill="#e3c97a"/>
-<circle cx="134.0" cy="3376.5" r="3.4" fill="#e3c97a"/>
-<circle cx="196.0" cy="3376.5" r="3.4" fill="#e3c97a"/>
-<circle cx="134.0" cy="3393.0" r="3.4" fill="#e3c97a"/>
-<circle cx="196.0" cy="3393.0" r="3.4" fill="#e3c97a"/>
-<circle cx="134.0" cy="3409.5" r="3.4" fill="#e3c97a"/>
-<circle cx="196.0" cy="3409.5" r="3.4" fill="#e3c97a"/>
-<circle cx="134.0" cy="3426.0" r="3.4" fill="#e3c97a"/>
-<circle cx="196.0" cy="3426.0" r="3.4" fill="#e3c97a"/>
-<circle cx="134.0" cy="3442.5" r="3.4" fill="#e3c97a"/>
-<circle cx="196.0" cy="3442.5" r="3.4" fill="#e3c97a"/>
-<circle cx="134.0" cy="3459.0" r="3.4" fill="#e3c97a"/>
-<circle cx="196.0" cy="3459.0" r="3.4" fill="#e3c97a"/>
-<text x="165.0" y="3391.5" font-size="20" fill="#fff" text-anchor="middle" font-weight="800">PICO</text>
-<text x="300.0" y="3389.0" font-size="30" fill="#15172b" text-anchor="start" font-weight="800">PICO</text>
-<text x="430.0" y="3358.3" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">Raspberry Pi Pico 2 WH</text>
-<text x="430.0" y="3385.9" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">the controller</text>
-<text x="430.0" y="3414.5" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">USB socket at the top edge</text>
-<text x="930.0" y="3371.6" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">left pins: 1C–20C</text>
-<text x="930.0" y="3400.9" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">right pins: 1H–20H</text>
-<rect x="0.0" y="3481.5" width="1320.0" height="50.0" rx="0" fill="#15172b"/>
-<text x="40.0" y="3516.6" font-size="26" fill="#fff" text-anchor="start" font-weight="800">Jumper wires</text>
-<text x="240.0" y="3515.2" font-size="22" fill="#ffe14d" text-anchor="start" font-weight="600">both ends on this board</text>
-<text x="1280.0" y="3514.5" font-size="20" fill="#aab0c6" text-anchor="end" font-weight="600">Main board</text>
-<rect x="40.0" y="3545.5" width="200.0" height="18.0" rx="9" fill="#8b93a7" stroke="#15172b" stroke-width="1.5"/>
-<text x="300.0" y="3564.3" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W1</text>
-<text x="430.0" y="3562.9" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">bottom edge pair</text>
-<text x="660.0" y="3562.2" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">joins the two ground rails</text>
-<rect x="0.0" y="3577.5" width="1320.0" height="46.0" rx="0" fill="#f2f4fa"/>
-<rect x="40.0" y="3591.5" width="200.0" height="18.0" rx="9" fill="#8b93a7" stroke="#15172b" stroke-width="1.5"/>
-<text x="300.0" y="3610.3" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W2</text>
-<text x="430.0" y="3608.9" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">8A to L−8</text>
-<text x="660.0" y="3608.2" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">Pico ground to the left rail</text>
-<rect x="40.0" y="3637.5" width="200.0" height="18.0" rx="9" fill="#8b93a7" stroke="#15172b" stroke-width="1.5"/>
-<text x="300.0" y="3656.3" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W3</text>
-<text x="430.0" y="3654.9" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">13J to R−13</text>
-<text x="660.0" y="3654.2" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">Pico ground to the right rail</text>
-<rect x="0.0" y="3669.5" width="1320.0" height="46.0" rx="0" fill="#f2f4fa"/>
-<rect x="40.0" y="3683.5" width="200.0" height="18.0" rx="9" fill="#8b93a7" stroke="#15172b" stroke-width="1.5"/>
-<text x="300.0" y="3702.3" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W4</text>
-<text x="430.0" y="3700.9" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">23E to 21F</text>
-<text x="660.0" y="3700.2" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">ground for Q5</text>
-<rect x="40.0" y="3729.5" width="200.0" height="18.0" rx="9" fill="#8b93a7" stroke="#15172b" stroke-width="1.5"/>
-<text x="300.0" y="3748.3" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W5</text>
-<text x="430.0" y="3746.9" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">23C to 25C</text>
-<text x="660.0" y="3746.2" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">ground for U2</text>
-<rect x="0.0" y="3761.5" width="1320.0" height="46.0" rx="0" fill="#f2f4fa"/>
-<rect x="40.0" y="3775.5" width="200.0" height="18.0" rx="9" fill="#8b93a7" stroke="#15172b" stroke-width="1.5"/>
-<text x="300.0" y="3794.3" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W6</text>
-<text x="430.0" y="3792.9" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">25E to 26F</text>
-<text x="660.0" y="3792.2" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">ground for Q3 and Q6</text>
-<rect x="40.0" y="3821.5" width="200.0" height="18.0" rx="9" fill="#8b93a7" stroke="#15172b" stroke-width="1.5"/>
-<text x="300.0" y="3840.3" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W7</text>
-<text x="430.0" y="3838.9" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">26J to R−26</text>
-<text x="660.0" y="3838.2" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">all of them to the right rail</text>
-<rect x="0.0" y="3853.5" width="1320.0" height="46.0" rx="0" fill="#f2f4fa"/>
-<rect x="40.0" y="3867.5" width="200.0" height="18.0" rx="9" fill="#ff3b30" stroke="#15172b" stroke-width="1.5"/>
-<text x="300.0" y="3886.3" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W8</text>
-<text x="430.0" y="3884.9" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">28B to 22B</text>
-<text x="660.0" y="3884.2" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">switched battery to U2</text>
-<rect x="40.0" y="3913.5" width="200.0" height="18.0" rx="9" fill="#ff3b30" stroke="#15172b" stroke-width="1.5"/>
-<text x="300.0" y="3932.3" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W9</text>
-<text x="430.0" y="3930.9" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">22C to L+20</text>
-<text x="660.0" y="3930.2" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">switched battery to the left + rail</text>
-<rect x="0.0" y="3945.5" width="1320.0" height="46.0" rx="0" fill="#f2f4fa"/>
-<rect x="40.0" y="3959.5" width="200.0" height="18.0" rx="9" fill="#ff9500" stroke="#15172b" stroke-width="1.5"/>
-<text x="300.0" y="3978.3" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W10</text>
-<text x="430.0" y="3976.9" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">24E to R+27</text>
-<text x="660.0" y="3976.2" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">5 V to the right + rail</text>
-<rect x="40.0" y="4005.5" width="200.0" height="18.0" rx="9" fill="#64d2ff" stroke="#15172b" stroke-width="1.5"/>
-<text x="300.0" y="4024.3" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W11</text>
-<text x="430.0" y="4022.9" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">17J to 27J</text>
-<text x="660.0" y="4022.2" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">power hold, down to R12</text>
-<rect x="0.0" y="4037.5" width="1320.0" height="46.0" rx="0" fill="#f2f4fa"/>
-<rect x="40.0" y="4051.5" width="200.0" height="18.0" rx="9" fill="#64d2ff" stroke="#15172b" stroke-width="1.5"/>
-<text x="300.0" y="4070.3" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W12</text>
-<text x="430.0" y="4068.9" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">16J to 29J</text>
-<text x="660.0" y="4068.2" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">MODE button, down to D2</text>
-<rect x="40.0" y="4097.5" width="200.0" height="18.0" rx="9" fill="#32d74b" stroke="#15172b" stroke-width="1.5"/>
-<text x="300.0" y="4116.3" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W13</text>
-<text x="430.0" y="4114.9" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">10J to 30I</text>
-<text x="660.0" y="4114.2" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">battery reading to GP26</text>
+<circle cx="165.0" cy="1794.4" r="5.1" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.3"/>
+<circle cx="165.0" cy="1736.4" r="5.1" fill="#d9dce6" stroke="#0b0c10" stroke-width="1.3"/>
+<text x="165.0" y="1764.2" font-size="17.4" fill="#3d2600" text-anchor="middle" font-weight="800">C14</text>
+<text x="165.0" y="1780.0" font-size="10.875" fill="#3d2600" text-anchor="middle" font-weight="700">1 nF</text>
+<text x="300.0" y="1778.7" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">C14</text>
+<text x="430.0" y="1745.1" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">1 nF capacitor</text>
+<text x="430.0" y="1772.7" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">last filter before the Pico's analog input</text>
+<text x="430.0" y="1801.4" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">printed 102</text>
+<text x="930.0" y="1773.4" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">9J and 8J</text>
+<rect x="0.0" y="1820.9" width="1320.0" height="50.0" rx="0" fill="#15172b"/>
+<text x="40.0" y="1856.0" font-size="26" fill="#fff" text-anchor="start" font-weight="800">Big capacitors</text>
+<text x="254.4" y="1854.6" font-size="22" fill="#ffe14d" text-anchor="start" font-weight="600">+ and − matter</text>
+<text x="1280.0" y="1853.9" font-size="20" fill="#aab0c6" text-anchor="end" font-weight="600">Main board</text>
+<path d="M141.0 2079.1L141.6 2050.2" fill="none" stroke="#0b0c10" stroke-width="4.25" stroke-linejoin="round"/>
+<path d="M141.0 2079.1L141.6 2050.2" fill="none" stroke="#d9dce6" stroke-width="2.55" stroke-linejoin="round"/>
+<path d="M175.4 2079.1L188.4 2050.2" fill="none" stroke="#0b0c10" stroke-width="4.25" stroke-linejoin="round"/>
+<path d="M175.4 2079.1L188.4 2050.2" fill="none" stroke="#d9dce6" stroke-width="2.55" stroke-linejoin="round"/>
+<rect x="108.1" y="1882.9" width="113.8" height="167.3" rx="6.8" fill="#3a4aa8" stroke="#0b0c10" stroke-width="1.0"/>
+<rect x="197.0" y="1886.7" width="22.8" height="159.7" rx="2.125" fill="#e8eaf2"/>
+<text x="208.4" y="1922.5" font-size="11.05" fill="#15172b" text-anchor="middle" font-weight="800">−</text>
+<text x="208.4" y="1970.4" font-size="11.05" fill="#15172b" text-anchor="middle" font-weight="800">−</text>
+<text x="208.4" y="2018.3" font-size="11.05" fill="#15172b" text-anchor="middle" font-weight="800">−</text>
+<path d="M108.1 2035.8L221.9 2035.8" fill="none" stroke="#0b0c10" stroke-width="1.02" stroke-linejoin="round"/>
+<text x="153.6" y="1953.5" font-size="16.15" fill="#fff" text-anchor="middle" font-weight="800">C11</text>
+<text x="153.6" y="1967.9" font-size="10.982" fill="#fff" text-anchor="middle" font-weight="800">470 µF</text>
+<circle cx="141.0" cy="2079.1" r="5.5" fill="#fff" stroke="#15172b" stroke-width="0.8"/>
+<circle cx="175.4" cy="2079.1" r="5.5" fill="#fff" stroke="#15172b" stroke-width="0.8"/>
+<text x="300.0" y="1994.3" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">C11</text>
+<text x="430.0" y="1960.8" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">470 µF capacitor, 16 V</text>
+<text x="430.0" y="1988.4" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">steadies the battery power</text>
+<text x="430.0" y="2017.0" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">round can with its value printed on it</text>
+<text x="930.0" y="1959.1" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">+ in L+18 (long leg)</text>
+<text x="930.0" y="1989.1" font-size="23" fill="#15172b" text-anchor="start" font-weight="600">− in L−18 (stripe side)</text>
+<text x="930.0" y="2018.4" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">lies on its side, toward the top</text>
+<rect x="0.0" y="2091.1" width="1320.0" height="124.0" rx="0" fill="#f2f4fa"/>
+<path d="M49.6 2173.1L83.6 2168.9" fill="none" stroke="#0b0c10" stroke-width="5" stroke-linejoin="round"/>
+<path d="M49.6 2173.1L83.6 2168.9" fill="none" stroke="#d9dce6" stroke-width="3" stroke-linejoin="round"/>
+<path d="M49.6 2133.1L83.6 2137.4" fill="none" stroke="#0b0c10" stroke-width="5" stroke-linejoin="round"/>
+<path d="M49.6 2133.1L83.6 2137.4" fill="none" stroke="#d9dce6" stroke-width="3" stroke-linejoin="round"/>
+<rect x="83.6" y="2109.8" width="196.9" height="86.6" rx="8" fill="#3a4aa8" stroke="#0b0c10" stroke-width="1.2"/>
+<rect x="88.1" y="2112.3" width="187.9" height="17.3" rx="2.5" fill="#e8eaf2"/>
+<text x="125.6" y="2125.5" font-size="13" fill="#15172b" text-anchor="middle" font-weight="800">−</text>
+<text x="182.0" y="2125.5" font-size="13" fill="#15172b" text-anchor="middle" font-weight="800">−</text>
+<text x="238.4" y="2125.5" font-size="13" fill="#15172b" text-anchor="middle" font-weight="800">−</text>
+<path d="M100.6 2109.8L100.6 2196.4" fill="none" stroke="#0b0c10" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="182.0" y="2145.0" font-size="15" fill="#fff" text-anchor="middle" font-weight="800">C12</text>
+<text x="182.0" y="2162.4" font-size="10.2" fill="#fff" text-anchor="middle" font-weight="800">100 µF</text>
+<circle cx="49.6" cy="2173.1" r="6.5" fill="#fff" stroke="#15172b" stroke-width="1.0"/>
+<circle cx="49.6" cy="2133.1" r="6.5" fill="#fff" stroke="#15172b" stroke-width="1.0"/>
+<text x="300.0" y="2166.4" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">C12</text>
+<text x="430.0" y="2132.9" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">100 µF capacitor, 25 V</text>
+<text x="430.0" y="2160.5" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">steadies the 5 V, right at U2</text>
+<text x="430.0" y="2189.1" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">round can with its value printed on it</text>
+<text x="930.0" y="2131.2" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">+ in 24E (long leg)</text>
+<text x="930.0" y="2161.2" font-size="23" fill="#15172b" text-anchor="start" font-weight="600">− in 23E (stripe side)</text>
+<text x="930.0" y="2190.5" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">lies on its side, toward the right</text>
+<rect x="0.0" y="2215.1" width="1320.0" height="50.0" rx="0" fill="#15172b"/>
+<text x="40.0" y="2250.2" font-size="26" fill="#fff" text-anchor="start" font-weight="800">Power parts</text>
+<text x="213.6" y="2248.8" font-size="22" fill="#ffe14d" text-anchor="start" font-weight="600">lay them flat, metal side up, with tape over the metal</text>
+<text x="1280.0" y="2248.1" font-size="20" fill="#aab0c6" text-anchor="end" font-weight="600">Main board</text>
+<path d="M277.1 2306.0L228.5 2306.0" fill="none" stroke="#0b0c10" stroke-width="8.775" stroke-linejoin="round"/>
+<path d="M277.1 2306.0L228.5 2306.0" fill="none" stroke="#d9dce6" stroke-width="7.425" stroke-linejoin="round"/>
+<path d="M277.1 2333.0L228.5 2333.0" fill="none" stroke="#0b0c10" stroke-width="8.775" stroke-linejoin="round"/>
+<path d="M277.1 2333.0L228.5 2333.0" fill="none" stroke="#d9dce6" stroke-width="7.425" stroke-linejoin="round"/>
+<path d="M277.1 2360.0L228.5 2360.0" fill="none" stroke="#0b0c10" stroke-width="8.775" stroke-linejoin="round"/>
+<path d="M277.1 2360.0L228.5 2360.0" fill="none" stroke="#d9dce6" stroke-width="7.425" stroke-linejoin="round"/>
+<rect x="128.4" y="2277.1" width="100.0" height="111.8" rx="1.6875" fill="#4b4f66" stroke="#0b0c10" stroke-width="0.8"/>
+<rect x="52.9" y="2285.9" width="164.0" height="94.2" rx="1.0125" fill="#d9dce6"/>
+<rect x="52.9" y="2277.1" width="75.5" height="111.8" rx="1.6875" fill="#d9dce6" stroke="#0b0c10" stroke-width="0.8"/>
+<circle cx="86.2" cy="2333.0" r="19.2" fill="#fff" stroke="#0b0c10" stroke-width="0.8"/>
+<text x="175.7" y="2317.5" font-size="15.525" fill="#15172b" text-anchor="middle" font-weight="800">Q1</text>
+<circle cx="277.1" cy="2306.0" r="5.1" fill="#fff" stroke="#15172b" stroke-width="0.7"/>
+<circle cx="277.1" cy="2333.0" r="5.1" fill="#fff" stroke="#15172b" stroke-width="0.7"/>
+<circle cx="277.1" cy="2360.0" r="5.1" fill="#fff" stroke="#15172b" stroke-width="0.7"/>
+<text x="300.0" y="2346.3" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">Q1</text>
+<text x="430.0" y="2312.8" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">FQP27P06 MOSFET</text>
+<text x="430.0" y="2340.4" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">main power switch</text>
+<text x="430.0" y="2369.0" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">printed FQP27P06</text>
+<text x="930.0" y="2326.1" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">G in 27A, D in 28A, S in 29A</text>
+<text x="930.0" y="2355.4" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">lies flat, past the left edge</text>
+<rect x="0.0" y="2400.9" width="1320.0" height="135.8" rx="0" fill="#f2f4fa"/>
+<path d="M277.1 2441.8L228.5 2441.8" fill="none" stroke="#0b0c10" stroke-width="8.775" stroke-linejoin="round"/>
+<path d="M277.1 2441.8L228.5 2441.8" fill="none" stroke="#d9dce6" stroke-width="7.425" stroke-linejoin="round"/>
+<path d="M277.1 2468.8L228.5 2468.8" fill="none" stroke="#0b0c10" stroke-width="8.775" stroke-linejoin="round"/>
+<path d="M277.1 2468.8L228.5 2468.8" fill="none" stroke="#d9dce6" stroke-width="7.425" stroke-linejoin="round"/>
+<path d="M277.1 2495.8L228.5 2495.8" fill="none" stroke="#0b0c10" stroke-width="8.775" stroke-linejoin="round"/>
+<path d="M277.1 2495.8L228.5 2495.8" fill="none" stroke="#d9dce6" stroke-width="7.425" stroke-linejoin="round"/>
+<rect x="128.4" y="2412.9" width="100.0" height="111.8" rx="1.6875" fill="#4b4f66" stroke="#0b0c10" stroke-width="0.8"/>
+<rect x="52.9" y="2421.7" width="164.0" height="94.2" rx="1.0125" fill="#d9dce6"/>
+<rect x="52.9" y="2412.9" width="75.5" height="111.8" rx="1.6875" fill="#d9dce6" stroke="#0b0c10" stroke-width="0.8"/>
+<circle cx="86.2" cy="2468.8" r="19.2" fill="#fff" stroke="#0b0c10" stroke-width="0.8"/>
+<text x="175.7" y="2453.3" font-size="15.525" fill="#15172b" text-anchor="middle" font-weight="800">U2</text>
+<circle cx="277.1" cy="2441.8" r="3.7" fill="#fff" stroke="#15172b" stroke-width="0.7"/>
+<circle cx="277.1" cy="2468.8" r="3.7" fill="#fff" stroke="#15172b" stroke-width="0.7"/>
+<circle cx="277.1" cy="2495.8" r="3.7" fill="#fff" stroke="#15172b" stroke-width="0.7"/>
+<text x="300.0" y="2482.1" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">U2</text>
+<text x="430.0" y="2448.5" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">MIC2940A regulator, 5 V</text>
+<text x="430.0" y="2476.1" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">makes 5 V for the Pico and the button lights</text>
+<text x="430.0" y="2504.8" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">printed MIC2940A-5.0</text>
+<text x="930.0" y="2446.8" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">IN in 22A, GND in 23A,</text>
+<text x="930.0" y="2476.8" font-size="23" fill="#15172b" text-anchor="start" font-weight="600">OUT in 24A</text>
+<text x="930.0" y="2506.1" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">lies flat, past the left edge</text>
+<rect x="0.0" y="2536.7" width="1320.0" height="50.0" rx="0" fill="#15172b"/>
+<text x="40.0" y="2571.8" font-size="26" fill="#fff" text-anchor="start" font-weight="800">Last</text>
+<text x="118.4" y="2570.4" font-size="22" fill="#ffe14d" text-anchor="start" font-weight="600">after the meter checks</text>
+<text x="1280.0" y="2569.7" font-size="20" fill="#aab0c6" text-anchor="end" font-weight="600">Main board</text>
+<rect x="127.0" y="2607.7" width="76.0" height="176.0" rx="6" fill="#0f7a4a" stroke="#0b0c10" stroke-width="2"/>
+<rect x="149.0" y="2597.7" width="32.0" height="26.0" rx="4" fill="#c9ccd6" stroke="#0b0c10" stroke-width="2"/>
+<circle cx="134.0" cy="2621.7" r="3.4" fill="#e3c97a"/>
+<circle cx="196.0" cy="2621.7" r="3.4" fill="#e3c97a"/>
+<circle cx="134.0" cy="2638.2" r="3.4" fill="#e3c97a"/>
+<circle cx="196.0" cy="2638.2" r="3.4" fill="#e3c97a"/>
+<circle cx="134.0" cy="2654.7" r="3.4" fill="#e3c97a"/>
+<circle cx="196.0" cy="2654.7" r="3.4" fill="#e3c97a"/>
+<circle cx="134.0" cy="2671.2" r="3.4" fill="#e3c97a"/>
+<circle cx="196.0" cy="2671.2" r="3.4" fill="#e3c97a"/>
+<circle cx="134.0" cy="2687.7" r="3.4" fill="#e3c97a"/>
+<circle cx="196.0" cy="2687.7" r="3.4" fill="#e3c97a"/>
+<circle cx="134.0" cy="2704.2" r="3.4" fill="#e3c97a"/>
+<circle cx="196.0" cy="2704.2" r="3.4" fill="#e3c97a"/>
+<circle cx="134.0" cy="2720.7" r="3.4" fill="#e3c97a"/>
+<circle cx="196.0" cy="2720.7" r="3.4" fill="#e3c97a"/>
+<circle cx="134.0" cy="2737.2" r="3.4" fill="#e3c97a"/>
+<circle cx="196.0" cy="2737.2" r="3.4" fill="#e3c97a"/>
+<circle cx="134.0" cy="2753.7" r="3.4" fill="#e3c97a"/>
+<circle cx="196.0" cy="2753.7" r="3.4" fill="#e3c97a"/>
+<circle cx="134.0" cy="2770.2" r="3.4" fill="#e3c97a"/>
+<circle cx="196.0" cy="2770.2" r="3.4" fill="#e3c97a"/>
+<text x="165.0" y="2702.7" font-size="20" fill="#fff" text-anchor="middle" font-weight="800">PICO</text>
+<text x="300.0" y="2700.2" font-size="30" fill="#15172b" text-anchor="start" font-weight="800">PICO</text>
+<text x="430.0" y="2669.4" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">Raspberry Pi Pico 2 WH</text>
+<text x="430.0" y="2697.0" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">the controller</text>
+<text x="430.0" y="2725.7" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">USB socket at the top edge</text>
+<text x="930.0" y="2682.7" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">left pins: 1C–20C</text>
+<text x="930.0" y="2712.0" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">right pins: 1H–20H</text>
+<rect x="0.0" y="2792.7" width="1320.0" height="50.0" rx="0" fill="#15172b"/>
+<text x="40.0" y="2827.8" font-size="26" fill="#fff" text-anchor="start" font-weight="800">Jumper wires</text>
+<text x="240.0" y="2826.4" font-size="22" fill="#ffe14d" text-anchor="start" font-weight="600">both ends on this board</text>
+<text x="1280.0" y="2825.7" font-size="20" fill="#aab0c6" text-anchor="end" font-weight="600">Main board</text>
+<rect x="40.0" y="2856.7" width="200.0" height="18.0" rx="9" fill="#8b93a7" stroke="#15172b" stroke-width="1.5"/>
+<text x="300.0" y="2875.5" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W1</text>
+<text x="430.0" y="2874.1" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">bottom edge pair</text>
+<text x="660.0" y="2873.4" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">joins the two ground rails</text>
+<rect x="0.0" y="2888.7" width="1320.0" height="46.0" rx="0" fill="#f2f4fa"/>
+<rect x="40.0" y="2902.7" width="200.0" height="18.0" rx="9" fill="#8b93a7" stroke="#15172b" stroke-width="1.5"/>
+<text x="300.0" y="2921.5" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W2</text>
+<text x="430.0" y="2920.1" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">8A to L−8</text>
+<text x="660.0" y="2919.4" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">Pico ground to the left rail</text>
+<rect x="40.0" y="2948.7" width="200.0" height="18.0" rx="9" fill="#8b93a7" stroke="#15172b" stroke-width="1.5"/>
+<text x="300.0" y="2967.5" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W3</text>
+<text x="430.0" y="2966.1" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">13J to R−13</text>
+<text x="660.0" y="2965.4" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">Pico ground to the right rail</text>
+<rect x="0.0" y="2980.7" width="1320.0" height="46.0" rx="0" fill="#f2f4fa"/>
+<rect x="40.0" y="2994.7" width="200.0" height="18.0" rx="9" fill="#64d2ff" stroke="#15172b" stroke-width="1.5"/>
+<text x="300.0" y="3013.5" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W4</text>
+<text x="430.0" y="3012.1" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">21D to 26D</text>
+<text x="660.0" y="3011.4" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">power hold, down to Q3</text>
+<rect x="40.0" y="3040.7" width="200.0" height="18.0" rx="9" fill="#8b93a7" stroke="#15172b" stroke-width="1.5"/>
+<text x="300.0" y="3059.5" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W5</text>
+<text x="430.0" y="3058.1" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">23C to 25C</text>
+<text x="660.0" y="3057.4" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">ground for U2</text>
+<rect x="0.0" y="3072.7" width="1320.0" height="46.0" rx="0" fill="#f2f4fa"/>
+<rect x="40.0" y="3086.7" width="200.0" height="18.0" rx="9" fill="#8b93a7" stroke="#15172b" stroke-width="1.5"/>
+<text x="300.0" y="3105.5" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W6</text>
+<text x="430.0" y="3104.1" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">25E to R−26</text>
+<text x="660.0" y="3103.4" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">U2 and Q3 to the right rail</text>
+<rect x="40.0" y="3132.7" width="200.0" height="18.0" rx="9" fill="#ff3b30" stroke="#15172b" stroke-width="1.5"/>
+<text x="300.0" y="3151.5" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W7</text>
+<text x="430.0" y="3150.1" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">28B to 22B</text>
+<text x="660.0" y="3149.4" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">switched battery to U2</text>
+<rect x="0.0" y="3164.7" width="1320.0" height="46.0" rx="0" fill="#f2f4fa"/>
+<rect x="40.0" y="3178.7" width="200.0" height="18.0" rx="9" fill="#ff3b30" stroke="#15172b" stroke-width="1.5"/>
+<text x="300.0" y="3197.5" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W8</text>
+<text x="430.0" y="3196.1" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">22C to L+20</text>
+<text x="660.0" y="3195.4" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">switched battery to the left + rail</text>
+<rect x="40.0" y="3224.7" width="200.0" height="18.0" rx="9" fill="#ff9500" stroke="#15172b" stroke-width="1.5"/>
+<text x="300.0" y="3243.5" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W9</text>
+<text x="430.0" y="3242.1" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">24D to R+25</text>
+<text x="660.0" y="3241.4" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">5 V to the right + rail</text>
+<rect x="0.0" y="3256.7" width="1320.0" height="46.0" rx="0" fill="#f2f4fa"/>
+<rect x="40.0" y="3270.7" width="200.0" height="18.0" rx="9" fill="#64d2ff" stroke="#15172b" stroke-width="1.5"/>
+<text x="300.0" y="3289.5" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W10</text>
+<text x="430.0" y="3288.1" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">7J to 29J</text>
+<text x="660.0" y="3287.4" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">MODE button, down to D2</text>
+<rect x="40.0" y="3316.7" width="200.0" height="18.0" rx="9" fill="#32d74b" stroke="#15172b" stroke-width="1.5"/>
+<text x="300.0" y="3335.5" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W11</text>
+<text x="430.0" y="3334.1" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">10J to 30I</text>
+<text x="660.0" y="3333.4" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">battery reading to GP26</text>
 </svg>

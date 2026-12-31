@@ -3,7 +3,7 @@
 // Core 1 analyzes a frame every 1.28 ms, follows tracks and fits finished ones; each shot goes
 // into a queue for core 0. Core 0 hands over the configuration and whether to measure
 // ("armed"), and asks whether a track is in progress before doing anything noisy (redrawing
-// the screen, switching LEDs, writing flash).
+// the screen, switching lights, writing flash).
 #pragma once
 #include <stdint.h>
 
