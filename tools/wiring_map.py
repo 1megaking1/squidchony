@@ -42,7 +42,9 @@ NOTES_MAIN = (
     ("The Pico goes in last,", "after the meter checks. Nothing sits underneath it."),
 )
 NOTES_RADAR = (
-    ("V, S and G are the radar's 3-pin socket.", "V = VCC (24A), S = IF, the signal (25A), G = GND (26A). Check these against the names printed on your radar",
+    ("The radar plugs in last, in the dashed square.", "That's the middle of the case, right over the barrel. Only four wires run under it: W1, W10, W14 and W16.",
+     "Put a bit of foam between its metal can and the board to hold it level."),
+    ("V, S and G are the radar's 3-pin socket.", "V = VCC (27G), S = IF, the signal (28G), G = GND (29G). Check these against the names printed on your radar",
      "before you plug it in: the wrong way round would damage it. Its gold squares face out, away from the board."),
     ("Q2 lies flat, past the left edge, metal side up.", "Its metal carries battery power too. Cover it with tape and keep the copper foil away from it."),
     ("C15 and C18 lie on their sides; C4 and C19 stand up.", "R7, R8 and R16 stand on one end, with the other leg bent over."),

@@ -20,10 +20,11 @@ Nothing here has been built yet, so go through the
 [meter checks](#check-it-before-the-pico-and-the-radar-go-in) as you go: they catch a wrong
 wire before it can hurt the Pico or the radar.
 
-> **Started from an earlier map?** The main board has changed again, for the RGB lights in the
-> buttons: four parts fewer, other holes and wire numbers, and new Pico pins for the lights, the
-> MODE button and the power hold. The radar board is the same as in the last map (the one with the
-> big capacitors lying down). Follow this version and flash the newest firmware.
+> **Started from an earlier map?** On the radar board, the radar has moved to the middle of the
+> case. Its socket, R2, R3, C3, C4 and the jumpers W9, W10 and W14 to W17 have new holes; everything
+> else on that board stays where it was. The main board last changed for the RGB lights in the
+> buttons. Follow this version and flash the newest firmware. If older firmware has already run on
+> your Pico, also set the bore line to 31 mm on the phone (Settings, Radar position).
 
 ## Reading the maps
 
@@ -41,8 +42,8 @@ wire before it can hurt the Pico or the radar.
   on their sides. Bend their legs to fit.
 - A small circle with a single leg is a part standing on end over one of its holes, with its
   other leg bent over to the second hole: R7, R8, R12, R16, D2 and D3.
-- No part covers another part, a leg or a wire. The one exception is C20, which lies on top of
-  U1 on purpose.
+- No part covers another part, a leg or a wire, with two exceptions. C20 lies on top of U1 on
+  purpose. The radar plugs in last, above four of the wires, so the map only shows its outline.
 - Yellow legs (radar board only) cross other strips. Slip a bit of insulation (stripped from
   hookup wire) over those before you fit them.
 
@@ -208,7 +209,7 @@ other hole.
 
 ## Radar board
 
-![Map of the radar board: the amplifier in the middle, its supply at the top, and the radar plugged in on the back](wiring/radar-board.svg)
+![Map of the radar board: its supply at the top, the amplifier in the middle, and a dashed square at the bottom where the radar plugs in. A small picture shows the board with the radar in place](wiring/radar-board.svg)
 
 ### Parts by number
 
@@ -220,8 +221,8 @@ other hole.
 | Number | What it is | Job | Holes |
 |---|---|---|---|
 | **Resistors** | *either way round* |  |  |
-| **R2** | 10 kΩ resistor<br>bands: brown black black red brown | makes the 2.5 V reference, top half | R+25 and 25J |
-| **R3** | 10 kΩ resistor<br>bands: brown black black red brown | makes the 2.5 V reference, bottom half | 25I and 28I |
+| **R2** | 10 kΩ resistor<br>bands: brown black black red brown | makes the 2.5 V reference, top half | R+30 and 30J |
+| **R3** | 10 kΩ resistor<br>bands: brown black black red brown | makes the 2.5 V reference, bottom half | 25I and 23I |
 | **R4** | 4.7 kΩ resistor<br>bands: yellow violet black brown brown | with R7, sets how much stage 1 amplifies | 23B and 20B |
 | **R5** | 4.7 kΩ resistor<br>bands: yellow violet black brown brown | takes the 2.5 V reference to U1 | 22H and 25H |
 | **R6** | 4.7 kΩ resistor<br>bands: yellow violet black brown brown | with R8, sets how much stage 2 amplifies | 17H and 21H<br>insulate the leg in 17H<br>insulate the leg in 21H |
@@ -243,7 +244,7 @@ other hole.
 | **U1** | OPA2365 amplifier<br>chip soldered to its blue adapter first | amplifies the radar's tiny signal, twice | pins 1–4: 19E–22E<br>pins 5–8: 22F–19F<br>dot at the top left |
 | **U3** | MCP1702 regulator, 5 V<br>printed 1702; looks like a 2N3904, so read it | makes quiet 5 V for the radar and U1 | GND in 7C, IN in 8C,<br>OUT in 9C<br>flat side to the left |
 | **Small capacitors** | *either way round* |  |  |
-| **C3** | 22 nF film capacitor<br>red box, printed .022 or 22n | blocks slow things like hands, stage 1 | 25C and 23C<br>use a socket: you may swap it |
+| **C3** | 22 nF film capacitor<br>red box, printed .022 or 22n | blocks slow things like hands, stage 1 | 28I and 26I<br>use a socket: you may swap it |
 | **C6** | 27 pF capacitor<br>printed 270 (or 27) | cuts noise above the signal, stage 1 | 20C and 19C<br>use a socket: you may swap it |
 | **C7** | 27 pF capacitor<br>printed 270 (or 27) | cuts noise above the signal, stage 2 | 21J and 20J<br>use a socket: you may swap it |
 | **C8** | 22 nF film capacitor<br>red box, printed .022 or 22n | blocks slow things like hands, stage 2 | 19A and 17A<br>use a socket: you may swap it |
@@ -252,14 +253,14 @@ other hole.
 | **C20** | 100 nF capacitor<br>printed 104 | steadies U1's power | on top of U1,<br>from its pin 8 to its pin 4 |
 | **C21** | 100 nF capacitor<br>printed 104 | steadies the 2.5 V reference | 21C and 22C |
 | **Big capacitors** | *+ and − matter* |  |  |
-| **C4** | 10 µF capacitor, 50 V<br>round can with its value printed on it | steadies the 2.5 V reference | + in 25F (long leg)<br>− in 26F (stripe side)<br>stands up |
+| **C4** | 10 µF capacitor, 50 V<br>round can with its value printed on it | steadies the 2.5 V reference | + in 30I (long leg)<br>− in 29I (stripe side)<br>stands up |
 | **C15** | 470 µF capacitor, 16 V<br>round can with its value printed on it | smooths the battery power into U3 | + in L+9 (long leg)<br>− in L−9 (stripe side)<br>lies on its side, toward the bottom |
 | **C18** | 1000 µF capacitor, 16 V<br>round can with its value printed on it | smooths the radar's 5 V | + in 14F (long leg)<br>− in 12F (stripe side)<br>lies on its side, toward the left |
 | **C19** | 10 µF capacitor, 50 V<br>round can with its value printed on it | steadies U1's power | + in R+21 (long leg)<br>− in R−21 (stripe side)<br>stands up |
 | **Power parts** | *lay them flat, metal side up, with tape over the metal* |  |  |
 | **Q2** | FQP27P06 MOSFET<br>printed FQP27P06 | switches the radar board on and off | G in 3A, D in 4A, S in 5A<br>lies flat, past the left edge |
 | **Radar socket** | *the radar itself plugs in after the meter checks* |  |  |
-| **V S G** | 3-pin socket for the radar<br>check your radar's printing against V S G | the radar plugs into it | V = VCC, in 24A<br>S = IF, the signal, in 25A<br>G = GND, in 26A<br>gold squares face out |
+| **V S G** | 3-pin socket for the radar<br>check your radar's printing against V S G | the radar plugs into it | V = VCC, in 27G<br>S = IF, the signal, in 28G<br>G = GND, in 29G<br>gold squares face out |
 
 | Wire | From | To | Job |
 |---|---|---|---|
@@ -271,15 +272,15 @@ other hole.
 | W6 | 9E | 9F | quiet 5 V to the right half |
 | W7 | 9J | R+9 | quiet 5 V to the right + rail |
 | W8 | 12J | R−12 | ground for C18 |
-| W9 | 14J | 24J | 5 V for the radar, down to its row |
-| W10 | 24F | 24E | 5 V to the radar's socket |
+| W9 | 14J | 27J | 5 V for the radar, down to its socket |
+| W10 | 26F | 23C | radar signal, from C3 to R4 |
 | W11 | 17E | 17F | stage 1 to stage 2 |
 | W12 | 18J | R−18 | output ground |
 | W13 | 19J | R+19 | 5 V for U1 |
-| W14 | 22D | 26D | ground for U1 and the radar |
-| W15 | 26E | 28F | both of them to the right half |
-| W16 | 26J | R−26 | ground for C4 |
-| W17 | 28J | R−28 | ground for the reference, U1 and the radar |
+| W14 | 22D | 23G | ground for U1, to the right half |
+| W15 | 23J | R−23 | ground for U1 and R3, to the rail |
+| W16 | 25F | 30F | 2.5 V reference, down to R2 and C4 |
+| W17 | 29J | R−29 | ground for the radar and C4 |
 | W18 | 21D | 22G | reference to U1 pin 5 (**on the back**) |
 
 </details>
@@ -323,14 +324,14 @@ Rails: L+ U3's input, L− ground, R+ quiet 5 V, R− ground.
 | 20 | stage 1 input | stage 2 output |
 | 21 | 2.5 V reference | stage 2 input |
 | 22 | ground | 2.5 V reference |
-| 23 | C3 to R4 | – |
-| 24 | radar supply | radar supply |
-| 25 | radar signal | 2.5 V divider |
-| 26 | ground | ground |
-| 27 | – | – |
-| 28 | – | ground |
-| 29 | – | – |
-| 30 | – | – |
+| 23 | C3 to R4 | ground |
+| 24 | – | – |
+| 25 | – | 2.5 V divider |
+| 26 | – | C3 to R4 |
+| 27 | – | radar supply |
+| 28 | – | radar signal |
+| 29 | – | ground |
+| 30 | – | 2.5 V divider |
 
 </details>
 <!-- radar-board:end -->
@@ -346,7 +347,8 @@ Rails: L+ U3's input, L− ground, R+ quiet 5 V, R− ground.
 2. The wires that leave the board. Twist these together in pairs: Radar + with Radar GND, and
    Signal with Signal GND. [Test each button's black wire](#the-black-wire) before you solder it.
 3. The meter checks below.
-4. **The Pico last**, with its USB socket at the top edge, then the radar.
+4. **The Pico last**, with its USB socket at the top edge, then the radar. Once the radar is in,
+   it covers W1, W10, W14 and W16, so finish the checks before that.
 5. Cut every leg on the back of both boards to under 2 mm. The Pico's pins stick out about 4 mm,
    so they need it too: the copper plate goes right behind them.
 6. Cover the metal of Q1, Q2 and U2 with tape, and put a dab of hot glue under each part that
@@ -374,7 +376,7 @@ With the Pico out, the holes for its pins make handy test points.
 | Main | R− | under 1 Ω |
 | Main | L+, R+, 2H | not a short; it may start low and climb while a capacitor charges |
 | Radar | R− | under 1 Ω |
-| Radar | L+, R+, 24B, 4B | not a short |
+| Radar | L+, R+, 27F, 4B | not a short |
 
 **Battery on, no Pico, no radar, radar board not connected yet**, the meter on volts, the black
 probe on L−:
@@ -396,17 +398,17 @@ on L−:
 |---|---|
 | 4B (after the switch, Q2) | the same as L+ on the main board |
 | R+ | 4.9 to 5.1 V |
-| 24B (radar VCC) | the same as R+ |
-| 26B (radar GND) | 0 V |
+| 27F (radar VCC) | the same as R+ |
+| 29F (radar GND) | 0 V |
 | 22J (reference) | 2.4 to 2.6 V |
 | 19B and 20H (both amplifier outputs) | 2.4 to 2.6 V |
 | 16H (signal to the Pico) | 1.4 to 1.6 V |
 
 Take the 12C wire away: 4B should fall back to 0 V.
 
-All good? Take the battery off, wait a minute, fit the Pico, and plug the radar in. First check
-the names printed beside its pins against **V, S and G** on the map: clones don't all agree, and
-the wrong way round would damage it.
+All good? Take the battery off, wait a minute, fit the Pico, and plug the radar in with a bit of
+foam under its metal can. First check the names printed beside its pins against **V, S and G** on
+the map: clones don't all agree, and the wrong way round would damage it.
 
 **Now the lights.** With the battery connected and the firmware on the Pico, hold MODE until it
 switches on. Both buttons should go red, green, blue:
@@ -425,17 +427,21 @@ switches on. Both buttons should go red, green, blue:
 
 - **Back to back.** The radar board's parts face the front of the case, toward the shot. The main
   board's face the back, toward you. Turn the main board upside down, so that its USB end is
-  beside the radar: then the radar, Q1, Q2 and U2 all reach past the boards on the same side.
+  behind the radar: then Q1, Q2 and U2 all reach past the boards on the same side.
+- **One center line.** The radar, the screen and the barrel are all in the middle of the case. The
+  boards themselves sit a little to one side, because Q1, Q2 and U2 need the room: 12.7 mm (½ in)
+  from the outside of the case to the boards' edge on that side puts the radar in the middle.
 - **The corners.** One M2 × 12 nylon screw goes through each corner: board, 2 mm spacer, plate,
-  2 mm spacer, board, nut. Don't use the two big holes in the middle.
+  2 mm spacer, board, nut. Do this before the radar goes in, because its edge covers one of them.
+  Don't use the two big holes in the middle.
 - **The plate** is copper foil on a 1 mm sheet of plastic, with tape over both sides so that no
   leg can touch it. Foil goes up the sides of the radar's half too. **Ground it at one point
   only:** 7B on the radar board, beside U3.
 - **The radar** plugs into the radar board with its gold squares facing out through the window and
-  its metal can facing in. It hangs on three pins, so rest its outer edge on a bit of foam or a
-  ledge in the case.
+  its metal can facing in, about 5 mm above the board. It hangs on three pins, so put a bit of foam
+  under the can to hold it level.
 - **The five wires** between the boards go round the edges of the plate, not through it: Radar on,
-  Radar + and Radar GND on the radar's side, Signal and Signal GND on the other.
+  Radar + and Radar GND on Q2's side, Signal and Signal GND on the other.
 - **The screen** goes on the back, behind the Pico and right above the barrel. The buttons and the
   battery sit above the boards.
 - **USB:** the Pico's socket faces the bottom end of the case. Leave an opening there and you can
@@ -447,7 +453,7 @@ switches on. Both buttons should go red, green, blue:
 | | Size |
 |---|---|
 | Thick | about 37 mm (1½ in) |
-| Wide | about 69 mm (2¾ in) |
+| Wide | about 68 mm (2.7 in) |
 | Tall, with a flat pack up to about 50 × 34 × 20 mm | about 150 mm (6 in) |
 | Tall, with two 18650s in a holder | about 175 mm (7 in) |
 
@@ -459,5 +465,5 @@ Sizes come from the parts' datasheets. Measure yours before you print a case.
 follows the board's copper and the jumpers to check that every connection in the circuit is
 there, that nothing else touches, that no hole is used twice and that the firmware uses the same
 pins. Then it looks down on the board and checks that no part covers another part, a leg or a
-wire. To move a part, change its holes in `tools/wiring/boards.py` and run it again. CI runs it
-with `--check`.
+wire, and that whatever is under the radar is low enough. To move a part, change its holes in
+`tools/wiring/boards.py` and run it again. CI runs it with `--check`.

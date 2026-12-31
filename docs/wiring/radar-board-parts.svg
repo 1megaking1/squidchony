@@ -26,7 +26,7 @@
 <text x="430.0" y="234.8" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">10 kΩ resistor</text>
 <text x="430.0" y="262.4" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">makes the 2.5 V reference, top half</text>
 <text x="430.0" y="291.0" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">bands: brown black black red brown</text>
-<text x="930.0" y="263.1" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">R+25 and 25J</text>
+<text x="930.0" y="263.1" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">R+30 and 30J</text>
 <rect x="0.0" y="304.0" width="1320.0" height="98.0" rx="0" fill="#f2f4fa"/>
 <path d="M69.0 353.0L261.0 353.0" fill="none" stroke="#0b0c10" stroke-width="11" stroke-linejoin="round"/>
 <path d="M69.0 353.0L261.0 353.0" fill="none" stroke="#d9dce6" stroke-width="7" stroke-linejoin="round"/>
@@ -47,7 +47,7 @@
 <text x="430.0" y="332.8" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">10 kΩ resistor</text>
 <text x="430.0" y="360.4" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">makes the 2.5 V reference, bottom half</text>
 <text x="430.0" y="389.0" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">bands: brown black black red brown</text>
-<text x="930.0" y="361.1" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">25I and 28I</text>
+<text x="930.0" y="361.1" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">25I and 23I</text>
 <path d="M69.0 451.0L261.0 451.0" fill="none" stroke="#0b0c10" stroke-width="11" stroke-linejoin="round"/>
 <path d="M69.0 451.0L261.0 451.0" fill="none" stroke="#d9dce6" stroke-width="7" stroke-linejoin="round"/>
 <g transform="translate(165.0 451.0) rotate(0.0)">
@@ -420,7 +420,7 @@
 <text x="430.0" y="2883.9" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">22 nF film capacitor</text>
 <text x="430.0" y="2911.5" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">blocks slow things like hands, stage 1</text>
 <text x="430.0" y="2940.1" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">red box, printed .022 or 22n</text>
-<text x="930.0" y="2897.2" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">25C and 23C</text>
+<text x="930.0" y="2897.2" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">28I and 26I</text>
 <text x="930.0" y="2926.5" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">use a socket: you may swap it</text>
 <rect x="0.0" y="2998.2" width="1320.0" height="111.0" rx="0" fill="#f2f4fa"/>
 <path d="M165.0 3082.7L165.0 3024.7" fill="none" stroke="#0b0c10" stroke-width="7.25" stroke-linejoin="round"/>
@@ -533,20 +533,20 @@
 <text x="254.4" y="3927.4" font-size="22" fill="#ffe14d" text-anchor="start" font-weight="600">+ and − matter</text>
 <text x="1280.0" y="3926.7" font-size="20" fill="#aab0c6" text-anchor="end" font-weight="600">Radar board</text>
 <circle cx="165.0" cy="4020.7" r="65.0" fill="#3a4aa8" stroke="#0b0c10" stroke-width="1.8"/>
-<path d="M201.7 4074.3A65.0 65.0 0 0 1 128.3 4074.3Z" fill="#e8eaf2" stroke="#0b0c10" stroke-width="1.1"/>
-<text x="165.0" y="4086.5" font-size="18.3425" fill="#15172b" text-anchor="middle" font-weight="800">−</text>
-<circle cx="165.0" cy="3990.7" r="9.7" fill="#fff" stroke="#15172b" stroke-width="1.5"/>
-<text x="165.0" y="3995.0" font-size="12.35" fill="#15172b" text-anchor="middle" font-weight="800">+</text>
-<circle cx="165.0" cy="4050.7" r="9.7" fill="#fff" stroke="#15172b" stroke-width="1.5"/>
-<text x="165.0" y="4055.0" font-size="12.35" fill="#15172b" text-anchor="middle" font-weight="800">−</text>
+<path d="M128.3 3967.1A65.0 65.0 0 0 1 201.7 3967.1Z" fill="#e8eaf2" stroke="#0b0c10" stroke-width="1.1"/>
+<text x="165.0" y="3967.7" font-size="18.3425" fill="#15172b" text-anchor="middle" font-weight="800">−</text>
+<circle cx="180.0" cy="4044.7" r="9.7" fill="#fff" stroke="#15172b" stroke-width="1.5"/>
+<text x="180.0" y="4049.0" font-size="12.35" fill="#15172b" text-anchor="middle" font-weight="800">+</text>
+<circle cx="180.0" cy="3984.7" r="9.7" fill="#fff" stroke="#15172b" stroke-width="1.5"/>
+<text x="180.0" y="3989.0" font-size="12.35" fill="#15172b" text-anchor="middle" font-weight="800">−</text>
 <text x="131.2" y="4027.3" font-size="18.75" fill="#fff" text-anchor="middle" font-weight="800">C4</text>
 <text x="200.2" y="4024.9" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">10 µF</text>
 <text x="300.0" y="4034.0" font-size="38" fill="#15172b" text-anchor="start" font-weight="800">C4</text>
 <text x="430.0" y="4000.4" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">10 µF capacitor, 50 V</text>
 <text x="430.0" y="4028.0" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">steadies the 2.5 V reference</text>
 <text x="430.0" y="4056.7" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">round can with its value printed on it</text>
-<text x="930.0" y="3998.7" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">+ in 25F (long leg)</text>
-<text x="930.0" y="4028.7" font-size="23" fill="#15172b" text-anchor="start" font-weight="600">− in 26F (stripe side)</text>
+<text x="930.0" y="3998.7" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">+ in 30I (long leg)</text>
+<text x="930.0" y="4028.7" font-size="23" fill="#15172b" text-anchor="start" font-weight="600">− in 29I (stripe side)</text>
 <text x="930.0" y="4058.0" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">stands up</text>
 <rect x="0.0" y="4097.6" width="1320.0" height="220.2" rx="0" fill="#f2f4fa"/>
 <path d="M141.0 4109.6L141.6 4138.5" fill="none" stroke="#0b0c10" stroke-width="4.25" stroke-linejoin="round"/>
@@ -655,9 +655,9 @@
 <text x="430.0" y="4937.5" font-size="25" fill="#15172b" text-anchor="start" font-weight="700">3-pin socket for the radar</text>
 <text x="430.0" y="4965.1" font-size="21" fill="#4a4f68" text-anchor="start" font-weight="500">the radar plugs into it</text>
 <text x="430.0" y="4993.7" font-size="20" fill="#7a5a00" text-anchor="start" font-weight="600">check your radar's printing against V S G</text>
-<text x="930.0" y="4920.8" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">V = VCC, in 24A</text>
-<text x="930.0" y="4950.8" font-size="23" fill="#15172b" text-anchor="start" font-weight="600">S = IF, the signal, in 25A</text>
-<text x="930.0" y="4980.8" font-size="23" fill="#15172b" text-anchor="start" font-weight="600">G = GND, in 26A</text>
+<text x="930.0" y="4920.8" font-size="23" fill="#15172b" text-anchor="start" font-weight="700">V = VCC, in 27G</text>
+<text x="930.0" y="4950.8" font-size="23" fill="#15172b" text-anchor="start" font-weight="600">S = IF, the signal, in 28G</text>
+<text x="930.0" y="4980.8" font-size="23" fill="#15172b" text-anchor="start" font-weight="600">G = GND, in 29G</text>
 <text x="930.0" y="5010.1" font-size="21" fill="#15172b" text-anchor="start" font-weight="600">gold squares face out</text>
 <rect x="0.0" y="5068.1" width="1320.0" height="50.0" rx="0" fill="#15172b"/>
 <text x="40.0" y="5103.2" font-size="26" fill="#fff" text-anchor="start" font-weight="800">Jumper wires</text>
@@ -701,13 +701,13 @@
 <text x="660.0" y="5470.8" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">ground for C18</text>
 <rect x="40.0" y="5500.1" width="200.0" height="18.0" rx="9" fill="#ff9500" stroke="#15172b" stroke-width="1.5"/>
 <text x="300.0" y="5518.9" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W9</text>
-<text x="430.0" y="5517.5" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">14J to 24J</text>
-<text x="660.0" y="5516.8" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">5 V for the radar, down to its row</text>
+<text x="430.0" y="5517.5" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">14J to 27J</text>
+<text x="660.0" y="5516.8" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">5 V for the radar, down to its socket</text>
 <rect x="0.0" y="5532.1" width="1320.0" height="46.0" rx="0" fill="#f2f4fa"/>
-<rect x="40.0" y="5546.1" width="200.0" height="18.0" rx="9" fill="#ff9500" stroke="#15172b" stroke-width="1.5"/>
+<rect x="40.0" y="5546.1" width="200.0" height="18.0" rx="9" fill="#32d74b" stroke="#15172b" stroke-width="1.5"/>
 <text x="300.0" y="5564.9" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W10</text>
-<text x="430.0" y="5563.5" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">24F to 24E</text>
-<text x="660.0" y="5562.8" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">5 V to the radar's socket</text>
+<text x="430.0" y="5563.5" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">26F to 23C</text>
+<text x="660.0" y="5562.8" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">radar signal, from C3 to R4</text>
 <rect x="40.0" y="5592.1" width="200.0" height="18.0" rx="9" fill="#32d74b" stroke="#15172b" stroke-width="1.5"/>
 <text x="300.0" y="5610.9" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W11</text>
 <text x="430.0" y="5609.5" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">17E to 17F</text>
@@ -724,21 +724,21 @@
 <rect x="0.0" y="5716.1" width="1320.0" height="46.0" rx="0" fill="#f2f4fa"/>
 <rect x="40.0" y="5730.1" width="200.0" height="18.0" rx="9" fill="#8b93a7" stroke="#15172b" stroke-width="1.5"/>
 <text x="300.0" y="5748.9" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W14</text>
-<text x="430.0" y="5747.5" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">22D to 26D</text>
-<text x="660.0" y="5746.8" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">ground for U1 and the radar</text>
+<text x="430.0" y="5747.5" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">22D to 23G</text>
+<text x="660.0" y="5746.8" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">ground for U1, to the right half</text>
 <rect x="40.0" y="5776.1" width="200.0" height="18.0" rx="9" fill="#8b93a7" stroke="#15172b" stroke-width="1.5"/>
 <text x="300.0" y="5794.9" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W15</text>
-<text x="430.0" y="5793.5" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">26E to 28F</text>
-<text x="660.0" y="5792.8" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">both of them to the right half</text>
+<text x="430.0" y="5793.5" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">23J to R−23</text>
+<text x="660.0" y="5792.8" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">ground for U1 and R3, to the rail</text>
 <rect x="0.0" y="5808.1" width="1320.0" height="46.0" rx="0" fill="#f2f4fa"/>
-<rect x="40.0" y="5822.1" width="200.0" height="18.0" rx="9" fill="#8b93a7" stroke="#15172b" stroke-width="1.5"/>
+<rect x="40.0" y="5822.1" width="200.0" height="18.0" rx="9" fill="#bf5af2" stroke="#15172b" stroke-width="1.5"/>
 <text x="300.0" y="5840.9" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W16</text>
-<text x="430.0" y="5839.5" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">26J to R−26</text>
-<text x="660.0" y="5838.8" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">ground for C4</text>
+<text x="430.0" y="5839.5" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">25F to 30F</text>
+<text x="660.0" y="5838.8" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">2.5 V reference, down to R2 and C4</text>
 <rect x="40.0" y="5868.1" width="200.0" height="18.0" rx="9" fill="#8b93a7" stroke="#15172b" stroke-width="1.5"/>
 <text x="300.0" y="5886.9" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W17</text>
-<text x="430.0" y="5885.5" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">28J to R−28</text>
-<text x="660.0" y="5884.8" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">ground for the reference, U1 and the radar</text>
+<text x="430.0" y="5885.5" font-size="24" fill="#15172b" text-anchor="start" font-weight="700">29J to R−29</text>
+<text x="660.0" y="5884.8" font-size="22" fill="#4a4f68" text-anchor="start" font-weight="500">ground for the radar and C4</text>
 <rect x="0.0" y="5900.1" width="1320.0" height="46.0" rx="0" fill="#f2f4fa"/>
 <rect x="40.0" y="5914.1" width="200.0" height="18.0" rx="9" fill="#bf5af2" stroke="#15172b" stroke-width="1.5" stroke-dasharray="9 6"/>
 <text x="300.0" y="5932.9" font-size="28" fill="#15172b" text-anchor="start" font-weight="800">W18</text>

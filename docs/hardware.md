@@ -272,15 +272,16 @@ speed track bends near the radar, but it does best when the angle stays small.
 
 **Downrange (default):** stand the chrono on its head, radar end up, 3 to 6 ft in front of the
 muzzle and aimed back at it. The line of fire should pass 8 to 10 cm (3 to 4 in) above the gold
-squares, which is about 5 cm over the case. Enter the distance in the settings; an error of a few
+squares, which is about 7 cm over the case. Enter the distance in the settings; an error of a few
 cm only shifts the muzzle estimate by a fraction of a fps. This keeps flywheels and motors far
 from the radar while the projectile comes close. The screen faces away from you, so read the
 shots on the phone.
 
 **On the barrel:** hold it upright on top of the barrel, like an X-Radar: radar end down, about an
-inch behind the muzzle, with the screen facing you. Put a rubber foot under the radar, so that the
-radar sits right over the barrel, and hold the chrono square to it. The firmware already knows
-this shape: the bore line is 40 mm below the middle of the antenna (`offset_mm`) and the muzzle
-30 mm in front of it (`ahead_mm`). For another mount, measure both and set them on the phone if they
-differ. On a flywheel blaster the wheels sit right next to the radar this way; the firmware
-learns a steady tone and ignores it, but a very strong one can still drown out darts.
+inch behind the muzzle, with the screen facing you. The radar is in the middle of the case, so put
+a rubber foot in the middle of the bottom end, rest it on top of the barrel and hold the chrono
+square to it. The firmware already knows this shape: the bore line is 31 mm below the middle of the
+antenna (`offset_mm`) and the muzzle 30 mm in front of it (`ahead_mm`). For another mount, measure
+both and set them on the phone if they differ. On a flywheel blaster the wheels sit right next to
+the radar this way; the firmware learns a steady tone and ignores it, but a very strong one can
+still drown out darts.

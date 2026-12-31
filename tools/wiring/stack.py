@@ -2,20 +2,22 @@
 import math
 
 from . import boards as bd
+from . import drawing
 from . import shapes as sh
 
 MM = 25.4 / 1000           # mm per mil
 COPPER, MINT, WALL = "#d9822b", "#7bdcb5", "#2b2f45"
-TALL, WIDE, SKIN = 150, 69, 2   # the case, in mm
+TALL, WIDE, SKIN = 150, 68, 2   # the case, in mm
 BOARDS = TALL - SKIN - 1 - 3500 * MM  # from the top of the case to the top of the boards
-CHANNEL = 13.8             # from the side of the case to the boards' left edge
+CHANNEL = 12.7             # from the side of the case to the boards' left edge: puts the radar in the middle
 FOOT, BARREL, AHEAD = 3, 25.4, 25  # rubber foot, barrel, how far behind the muzzle it stands
 DEPTH = {  # how far each layer is from the front, in mm
     "radar": 3.6, "socket": 7.1, "radar board": 15.6, "copper": 19.2, "main board": 22.2, "screen": 30.6, "back": 36.2,
 }
 DEEP = 37.4
 READY, PHONE = "#2ce56a", "#2f8bff"  # what the buttons light up in: ready to shoot, phone connected
-RADAR_ROW, RADAR_X = 25, 36     # the middle of the antenna on the radar board: row, mils from the left edge
+RADAR_ROW, RADAR_X = 28, 836    # the middle of the antenna on the radar board: row, mils from the left edge
+WINDOW = 29, 27                 # the thin part of the wall in front of it: wide, tall
 LINE = f'stroke="{sh.EDGE}" stroke-width="2"'
 
 
@@ -38,8 +40,8 @@ def from_side(g, main, radar, x0, y0, s):
     box(SKIN, DEPTH["copper"], BOARDS - 1, low + 0.6, "#fff4e8", 0, "")
     box(DEPTH["copper"] + 1, DEEP - SKIN, BOARDS - 1, low + 0.6, "#eef3ff", 0, "")
     mid = BOARDS + (299 + 100 * (RADAR_ROW - 1)) * MM
-    box(-0.2, SKIN + 0.2, mid - 16, mid + 16, "#fff", 0, "")
-    box(0, 0.8, mid - 16.5, mid + 16.5, MINT, 1)
+    box(-0.2, SKIN + 0.2, mid - WINDOW[1] / 2, mid + WINDOW[1] / 2, "#fff", 0, "")
+    box(0, 0.8, mid - WINDOW[1] / 2 - 0.5, mid + WINDOW[1] / 2 + 0.5, MINT, 1)
     # copper: the plate, and the foil on the walls of the front half
     for y in (BOARDS - 1.8, low + 0.2):
         box(6, DEPTH["copper"], y, y + 0.8, COPPER, 1, "")
@@ -191,7 +193,7 @@ def picture(main, radar):
     y = Y(TALL + FOOT + BARREL + 4) + 100
     g.rect(0, y - 6, 1320, 56, sh.INK)
     g.text(70, y + 23, "Front, back, and next to an X-Radar", 28, "#fff", "start", 800)
-    y += 86
+    y += 124
     q = 4.0
     foot = y + TALL * q
 
@@ -202,19 +204,23 @@ def picture(main, radar):
     x = 90
     case(x, WIDE, TALL, "#eafbf4")
     v = sh.View(g, x + CHANNEL * q, foot - (TALL - BOARDS) * q, q * MM)
-    g.rect(v.x, v.y, radar[0].w * v.s, radar[0].h * v.s, "#15161b", 6)
-    b, parts, wires = radar[:3]
-    for w in wires:
-        g.line(v.pts(w.path(b)), "#5a607a", 3)
-    for p in sorted(parts, key=lambda p: p.kind == "radar"):
-        if p.kind != "ontop":
-            sh.part(v, p, b)
+    drawing.small(g, radar, v.x, v.y, v.s)
     rx, ry = v.at((RADAR_X, 299 + 100 * (RADAR_ROW - 1)))
-    g.rect(x + 1.6 * q, ry - 15.5 * q, 29 * q, 31 * q, "none", 8, 'stroke="#5cf2a0" stroke-width="4" stroke-dasharray="10 7"')
-    g.line([(x + 30.6 * q, ry + 13 * q), (x + 37 * q, foot + 30), (x + 39 * q, foot + 30)], "#1fae74", 3)
-    g.text(x + 40.5 * q, foot + 30, "window", 24, sh.INK, "start", 800)
-    g.text(x + WIDE * q / 2, foot - TALL * q + 95, "battery, BMS,", 22, "#4a4f68", weight=600)
-    g.text(x + WIDE * q / 2, foot - TALL * q + 123, "charger, buttons", 22, "#4a4f68", weight=600)
+    wide, tall = WINDOW[0] * q, WINDOW[1] * q
+    g.rect(rx - wide / 2, ry - tall / 2, wide, tall, "none", 8, 'stroke="#5cf2a0" stroke-width="4" stroke-dasharray="10 7"')
+    g.line([(rx + wide / 2, ry + 9 * q), (rx + wide / 2 + 5 * q, foot + 30), (rx + wide / 2 + 7 * q, foot + 30)], "#1fae74", 3)
+    g.text(rx + wide / 2 + 8.5 * q, foot + 30, "window", 24, sh.INK, "start", 800)
+    top, half, edge = foot - TALL * q, WIDE * q / 2, bd.RADAR[0] / 2 * v.s
+    for dy, t in ((95, "battery, BMS,"), (123, "charger, buttons")):
+        g.text(x + half, top + dy, t, 22, "#4a4f68", weight=600)
+    for side in (0, 1):
+        size((x + side * half, top - 18), (x + (side + 1) * half, top - 18), f"{WIDE // 2} mm")
+
+    def center(*spans):
+        for a, z in spans:
+            g.line([(x + half, a), (x + half, z)], "#ff4fb0", 3, 'stroke-dasharray="9 6"')
+
+    center((top - 26, top + 74), (top + 146, ry - edge - 4))
     ends = [(x + rx - x, "front, seen through")]
     # back
     x2 = 520
@@ -230,26 +236,27 @@ def picture(main, radar):
         g.disc(cx, cy, 6.6 * q, "#15161b", f'stroke="{c}" stroke-width="5"')
         g.text(cx - 11 * q, cy, t, 22, "#fff", "end", 800)
     ends.append((x2 + (WIDE * q - (rx - 90)), "back, the side you see"))
-    # where the barrel goes, under the radar
+    # where the barrel goes, right under it
     for cx, _ in ends:
         g.disc(cx, foot + (FOOT + BARREL / 2) * q, BARREL / 2 * q, "#8d93a8", LINE)
         g.disc(cx, foot + (FOOT + BARREL / 2) * q, 8.8 * q, "#3a3f52")
         g.rect(cx - 9 * q, foot, 18 * q, FOOT * q, "#23252f", 3)
+    center((ry + edge + 2, foot + (FOOT + BARREL) * q + 12))
     x3 = 950
     case(x3, 70, 140, "#d5d8e2")
     g.rect(x3 + 20 * q, foot - 122 * q, 30 * q, 24 * q, "#aab0c0", 8, 'stroke="#7c839a" stroke-width="3"')
     g.rect(x3 + 17 * q, foot - 88 * q, 36 * q, 20 * q, "#8f96aa", 5, 'stroke="#7c839a" stroke-width="3"')
     y = foot + (FOOT + BARREL) * q + 34
-    for x_, a, c in ((90, "Front, seen through", "69 \u00d7 150 \u00d7 37 mm"), (x2, "Back, the side you see", "battery to the left of the buttons"),
+    for x_, a, c in ((90, "Front, seen through", f"{WIDE} \u00d7 {TALL} \u00d7 37 mm"), (x2, "Back, the side you see", "battery to the left of the buttons"),
                      (x3, "X-Radar", "140 \u00d7 70 \u00d7 36 mm (shop listing)")):
         g.text(x_, y, a, 26, sh.INK, "start", 800)
         g.text(x_, y + 30, c, 21, "#4a4f68", "start", 500)
     y = downrange(g, y + 74)
     for head, *text in (
-            ("The radar sits to one side,", "beside the other parts instead of on top of them. Put the foot for the barrel under it, as drawn."),
+            ("Everything is on one center line:", "the case, the radar, the screen and the barrel. The rubber foot goes in the middle of the bottom end."),
             ("The boards go back to back", "with a 2 mm spacer on each side of the 1 mm plate, held by four M2 \u00d7 12 nylon screws. Trim every leg,",
              "the Pico's pins too, to under 2 mm, and put tape over both sides of the plate."),
-            ("Five wires join the boards", "round the edges of the plate: three on the radar's side, and Signal with its ground on the other."),
+            ("Five wires join the boards", "round the edges of the plate: three on Q2's side, and Signal with its ground on the other."),
             ("The battery sets the height.", "150 mm fits a flat pack up to about 50 \u00d7 34 \u00d7 20 mm. Two 18650s in a holder need about 175 mm (7 in).")):
         g.disc(80, y, 6, COPPER)
         g.text(100, y, head, 23, sh.INK, "start", 800)

@@ -6,7 +6,8 @@ then makes sure every schematic net is one piece, no two nets touch and no hole 
 
 The space check looks straight down on the board. No part may lie over another part, its legs, a
 solder joint or a wire, whatever their heights, so that everything can be seen and reached. Only
-insulated wires may cross each other.
+insulated wires may cross each other. The radar is the exception: it plugs in last, above the board,
+so whatever is under it has to be low enough.
 """
 import math
 import re
@@ -159,7 +160,7 @@ def between(main, radar):
 # ------------------------------------------------------------------------------ the space
 
 HALF_WIRE, HALF_LEAD, HALF_LEG, PAD, SCREW = 22, 16, 12, 18, 75
-SIDE = 460  # the space beside the boards' left edge, 11.8 mm
+SIDE = 420  # the space beside the boards' left edge, 10.7 mm
 ROOM = {  # the smallest gap between two things, in mils; None: they may cross
     ("body", "body"): 8, ("body", "leg"): 6, ("body", "pad"): 2, ("body", "wire"): 4, ("body", "lead"): 4,
     ("leg", "leg"): 10, ("leg", "pad"): 8, ("leg", "wire"): 4, ("lead", "leg"): 4,
@@ -178,7 +179,7 @@ def footprint(b, parts, wires, leads):
     for p in parts:
         if p.kind == "ontop":  # C20 is meant to lie on top of U1
             continue
-        shape, pts = p.body(b), [b.pos[h] for h in p.holes()]
+        shape, pts = p.socket_body(b) if p.kind == "radar" else p.body(b), [b.pos[h] for h in p.holes()]
         out += [(p.ref, "pad", bd.circle(*q, PAD, 12)) for q in pts]
         if not shape:
             continue
@@ -194,12 +195,27 @@ def footprint(b, parts, wires, leads):
     return out
 
 
+def under(b, radar, parts):
+    """What is too tall for its place under the radar (half a millimeter has to stay free)."""
+    bad = []
+    if any(not (0 <= x <= b.w and 0 <= y <= b.h) for x, y in radar.body(b)):
+        bad.append("the radar hangs over the edge of the board")
+    for p in parts:
+        shape = p.body(b)
+        if p is radar or not shape:
+            continue
+        for roof, room, name in zip((radar.body(b), radar.can_body(b)), bd.RADAR_ROOM, ("the radar", "the radar's metal can")):
+            if bd.gap(shape, roof) < ROOM["body", "body"] and p.high() > room - 0.5:
+                bad.append(f"{p.ref} is {p.high()} mm high, but {name} is only {room} mm above the board there")
+    return bad
+
+
 def space(b, parts, wires, leads):
     """Returns (problems, pairs of insulated wires that cross)."""
     things = footprint(b, parts, wires, leads)
     boxes = [bd.box(t[2]) for t in things]
     bad, cross = [], set()
-    left = {p.ref: -SIDE for p in parts if p.kind in ("radar", "to220") and p.face == "left"}  # only these may reach out
+    left = {p.ref: -SIDE for p in parts if p.kind == "to220" and p.face == "left"}  # only these may reach out
     for i, (r1, k1, p1) in enumerate(things):
         for j in range(i + 1, len(things)):
             r2, k2, p2 = things[j]
@@ -222,4 +238,6 @@ def space(b, parts, wires, leads):
             shape = p.body(b)
             if shape and max(y for _, y in shape) > y0 and min(y for _, y in shape) < y1 and p.high() > mm:
                 bad.append(f"{p.ref} is {p.high()} mm high, but there is only room for {mm} mm")
+        if p.kind == "radar":
+            bad += under(b, p, parts)
     return bad, sorted(cross)

@@ -10,8 +10,8 @@ MX, MT = 450, 190        # margins at the sides and the top
 NUMBERS = ((45,), (415, 358), (1643, 1802), (2013,))  # where the row numbers may go: at the edges and next to columns A and J
 NET_COLOR = {
     "GND": "#8b93a7", "BAT+": "#ff3b30", "VSW": "#ff3b30", "RADAR+": "#ff3b30", "FILT2": "#ff3b30", "GATE1": "#64d2ff",
-    "5V": "#ff9500", "5VA": "#ff9500", "VRAD": "#ff9500", "3V3": "#ffd60a", "VBAT": "#32d74b", "SIG": "#32d74b", "N2": "#32d74b",
-    "VREF": "#bf5af2", **{f"GP{n}": "#ff6bcb" for n in range(16, 22)},  # the button lights
+    "5V": "#ff9500", "5VA": "#ff9500", "VRAD": "#ff9500", "3V3": "#ffd60a", "VBAT": "#32d74b", "SIG": "#32d74b", "N1": "#32d74b", "N2": "#32d74b",
+    "VREF": "#bf5af2", "BIAS": "#bf5af2", **{f"GP{n}": "#ff6bcb" for n in range(16, 22)},  # the button lights
 }
 SCREEN, CONTROL = "#a8a4ff", "#64d2ff"
 DYE = {"green": "#17a05a", "blue": "#2f6bff", "red": "#e5352b", "black": "#15161b"}  # the buttons' own wires
@@ -97,6 +97,19 @@ def spot(b, path, taken, w, h):
     return best[1:]
 
 
+def small(g, board, x, y, s):
+    """The finished board in small, everything in its place."""
+    b, parts, wires = board[:3]
+    v = sh.View(g, x, y, s)
+    g.rect(x, y, b.w * s, b.h * s, BOARD, 30 * v.k)
+    for w in wires:
+        g.line(v.pts(w.path(b)), "#5a607a", max(3, 14 * v.k))
+    for p in sorted(parts, key=lambda p: (p.kind == "radar", p.kind == "ontop")):
+        if p.kind != "ontop" or s > 0.15:
+            sh.part(v, p, b)
+    return v
+
+
 def goes(ld):
     """Where a wire that leaves the board starts and ends, in words."""
     return f"hole {' or '.join(ld.holes()).replace('-', sh.MINUS)}  \u2192  {ld.to}"
@@ -130,7 +143,7 @@ def board_map(b, parts, wires, leads, sleeve, title, sub, notes=(), key=()):
         if ld.instead:  # the other hole it may go in: a ring
             g.disc(*v.at(b.pos[ld.instead[0]]), 13, BOARD, f'stroke="{color(ld.instead[1])}" stroke-width="5"')
     for p in parts:
-        if p.kind not in ("soic8", "ontop"):
+        if p.kind not in ("soic8", "ontop", "radar"):
             sh.part(v, p, b, sleeve.get(p.ref, ()))
     for p in parts:
         if p.kind == "soic8":
@@ -144,8 +157,14 @@ def board_map(b, parts, wires, leads, sleeve, title, sub, notes=(), key=()):
     for p in parts:
         if p.kind == "ontop":
             sh.part(v, p, b)
+    label = [sh.radar_place(v, p, b) for p in parts if p.kind == "radar"]
+    if label:  # and what it looks like in the end, in the free space at the side
+        s, x, y = 0.166, MX + b.w * S + 80, MT + 2160 * S
+        g.text(x, y - 56, "With the radar", 27, sh.INK, "start", 800)
+        g.text(x, y - 24, "plugged in", 27, sh.INK, "start", 800)
+        small(g, (b, parts, wires), x, y, s)
 
-    things = checks.footprint(b, parts, wires, leads)
+    things = checks.footprint(b, parts, wires, leads) + [("the radar's label", "body", q) for q in label]
     numbers = rows_and_columns(v, b, [t[2] for t in things])
 
     # the wires' numbers, where there is room

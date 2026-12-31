@@ -351,6 +351,27 @@ def radar(v, p, b):
         pin(v, xy, {"VCC": "V", "IF": "S", "GND": "G"}[n], 14)
 
 
+def radar_place(v, p, b):
+    """On the map: the socket, and a see-through square where the radar goes, so that everything under it stays visible.
+    Returns the space its label takes, in mils."""
+    g, k = v.g, v.k
+    x0, y0, x1, y1 = bd.box(v.pts(p.body(b)))
+    g.rect(x0, y0, x1 - x0, y1 - y0, "#2ce59a", 8 * k, f'fill-opacity="0.13" stroke="#5cf2a0" stroke-width="{4 * k:.1f}" stroke-dasharray="{15 * k:.0f} {9 * k:.0f}"')
+    a0, b0, a1, b1 = bd.box(v.pts(p.socket_body(b)))
+    g.rect(a0, b0, a1 - a0, b1 - b0, BLACK, 5 * k, f'stroke="#fff" stroke-width="{2.8 * k:.1f}"')
+    for (n, _), h in zip(p.pins, p.holes()):
+        pin(v, v.at(b.pos[h]), {"VCC": "V", "IF": "S", "GND": "G"}[n], 14)
+    left, _, _, bottom = bd.box(p.body(b))
+    box = bd.rect(left + 317, bottom - 245, 570, 370)  # over holes that nothing uses
+    q0, r0, q1, r1 = bd.box(v.pts(box))
+    g.rect(q0, r0, q1 - q0, r1 - r0, "#0f5f3a", 14 * k, f'stroke="#5cf2a0" stroke-width="{2.4 * k:.1f}"')
+    cx, cy = (q0 + q1) / 2, (r0 + r1) / 2
+    g.text(cx, cy - 92 * k, "RADAR", 44 * k, "#fff", weight=800)
+    for dy, t in ((-44, "plugs in here, last of all,"), (-14, "above the wires"), (34, "gold squares face out,"), (64, "metal can faces the board"),):
+        g.text(cx, cy + dy * k, t, 25 * k, "#fff" if dy < 0 else "#bff5d8", weight=700 if dy < 0 else 600)
+    return box
+
+
 KIND = {"to92": to92, "to220": to220, "pico": pico, "soic8": soic8, "ontop": ontop, "hair": hair, "up35": upright, "up41": upright,
         "radar": radar, "f5": lying, "f8": lying, "f10": lying}
 

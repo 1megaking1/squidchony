@@ -7,7 +7,8 @@ hole 1D can't be mistaken for diode D1. Rails are L+ L- R+ R- with the row they 
 e.g. R-28. Sizes are in mils (0.001 inch) unless they say mm.
 
 Everything tall lies on its side, so that the two boards fit in a case about as thick as an X-Radar.
-The radar and the power transistors reach past the left edge of their board, into the space there.
+The power transistors reach past the left edge of their board, into the space there. The radar plugs
+in above its board, where the middle of the case is: only wires and flat parts fit underneath.
 
 To move a part, change its holes here and run tools/wiring_map.py.
 """
@@ -133,6 +134,8 @@ BOXES = {  # length along the legs, width
 TO92 = ((-50, -95), (15, -95), (63, -86), (103, -44), (110, 0), (103, 44), (63, 86), (15, 95), (-50, 95))
 TO220 = (180, 650, 414)  # lying on its printed face: length of the legs, length and width of the body
 RADAR = (984, 49)         # the module is square; its pins are this far from one edge
+RADAR_CAN = (795, 75)     # so is the metal can on its back, this far from the opposite edge
+RADAR_ROOM = (10.8, 5.4)  # mm between the breadboard and the module, and between the breadboard and that can
 HIGH = {  # how far things stand off the board, in mm
     "res": 2, "do35": 2.2, "do41": 3, "bead": 3.7, "hair": 7, "up35": 7.5, "up41": 9, "k15": 5.5, "c315": 6, "fg24": 7, "mks2": 7,
     "to92": 8, "to220": 5.5, "soic8": 6, "ontop": 9, "pico": 6.5, "e5": 12.5, "f5": 5.8, "f8": 8.8, "f10": 10.8, "radar": 12,
@@ -174,7 +177,7 @@ class Part:
         if k == "to220":
             legs, long, wide = TO220
             return rect(pts[1][0] + way[0] * (legs + long / 2), pts[1][1], long, wide)
-        if k == "radar":
+        if k == "radar":  # the module itself; its socket and its can are below
             size, rim = RADAR
             return rect(pts[1][0] + way[0] * (size / 2 - rim), pts[1][1], size, size)
         if k == "pico":
@@ -186,6 +189,15 @@ class Part:
         if k == "ontop":  # lies on another part
             return None
         raise ValueError(k)
+
+    def socket_body(self, b):
+        """The radar's 3-pin socket."""
+        return rect(*b.pos[self.holes()[1]], 100, 300)
+
+    def can_body(self, b):
+        """The metal can on the back of the radar, the lowest part of it."""
+        (size, gap_), x = RADAR_CAN, box(self.body(b))
+        return rect(x[0] + gap_ + size / 2 if self.face == "left" else x[2] - gap_ - size / 2, (x[1] + x[3]) / 2, size, size)
 
     def legs(self, b):
         """[(from, to)] for the bare legs that show beside the body."""
@@ -349,9 +361,10 @@ def main_board():
 
 # ------------------------------------------------------------------------------ radar board
 #
-# The radar module plugs into a socket on the left edge (pins in 24A 25A 26A) and lies over rows 20-30,
-# half of it past the edge. Its metal can faces the board and its gold squares face out, toward the shot.
-# Rows 1-16 hold the board's own power switch and regulator, rows 16-28 the amplifier.
+# The radar module plugs into a socket at 27G 28G 29G and covers columns A to G of rows 23-30, which puts it in the
+# middle of the case (the board itself sits a little to the right of the middle, because of Q2, Q1 and U2).
+# Its metal can faces the board and its gold squares face out, toward the shot. Only wires run under it.
+# Rows 1-16 hold the board's own power switch and regulator, rows 16-26 the amplifier; C3, C4 and R2 are beside the radar.
 
 
 def radar_board():
@@ -363,8 +376,8 @@ def radar_board():
         P("R4", "4.7k", "res", [("1", "23B"), ("2", "20B")], "with R7, sets how much stage 1 amplifies"),
         P("R6", "4.7k", "res", [("1", "17H"), ("2", "21H")], "with R8, sets how much stage 2 amplifies"),
         P("R5", "4.7k", "res", [("1", "22H"), ("2", "25H")], "takes the 2.5 V reference to U1"),
-        P("R2", "10k", "res", [("1", "R+25"), ("2", "25J")], "makes the 2.5 V reference, top half"),
-        P("R3", "10k", "res", [("1", "25I"), ("2", "28I")], "makes the 2.5 V reference, bottom half"),
+        P("R2", "10k", "res", [("1", "R+30"), ("2", "30J")], "makes the 2.5 V reference, top half", lean=(0, -20)),
+        P("R3", "10k", "res", [("1", "25I"), ("2", "23I")], "makes the 2.5 V reference, bottom half"),
         P("R26", "10k", "res", [("1", "20I"), ("2", "16I")], "scales the signal for the Pico, top half"),
         P("R27", "15k", "res", [("1", "16G"), ("2", "18G")], "scales the signal for the Pico, bottom half", lean=(8, 0)),
         P("R16", "100k", "hair", [("1", "6C"), ("2", "7D")], "keeps the radar off while the Pico starts", lean=(-7, 0)),
@@ -382,13 +395,13 @@ def radar_board():
         P("R8", "220k", "hair", [("1", "21G"), ("2", "20G")], "sets how much stage 2 amplifies", socket=True, lean=(7, 0)),
         P("C6", "27 pF", "c315", [("1", "20C"), ("2", "19C")], "cuts noise above the signal, stage 1", socket=True),
         P("C7", "27 pF", "c315", [("1", "21J"), ("2", "20J")], "cuts noise above the signal, stage 2", socket=True),
-        P("C3", "22 nF", "mks2", [("1", "25C"), ("2", "23C")], "blocks slow things like hands, stage 1", socket=True),
+        P("C3", "22 nF", "mks2", [("1", "28I"), ("2", "26I")], "blocks slow things like hands, stage 1", socket=True),
         P("C8", "22 nF", "mks2", [("1", "19A"), ("2", "17A")], "blocks slow things like hands, stage 2", socket=True),
-        P("RADAR", "CDM324", "radar", [("VCC", "24A"), ("IF", "25A"), ("GND", "26A")], "the radar plugs into it", face="left"),
+        P("RADAR", "CDM324", "radar", [("VCC", "27G"), ("IF", "28G"), ("GND", "29G")], "the radar plugs into it", face="left"),
         P("C21", "100 nF", "k15", [("1", "21C"), ("2", "22C")], "steadies the 2.5 V reference"),
         P("C16", "1 \u00b5F", "fg24", [("1", "7F"), ("2", "7E")], "steadies the power into U3"),
         P("C17", "1 \u00b5F", "fg24", [("1", "R+8"), ("2", "R-6")], "steadies the 5 V out of U3"),
-        P("C4", "10 \u00b5F", "e5", [("+", "25F"), ("-", "26F")], "steadies the 2.5 V reference"),
+        P("C4", "10 \u00b5F", "e5", [("+", "30I"), ("-", "29I")], "steadies the 2.5 V reference", lean=(-25, 10)),
         P("C19", "10 \u00b5F", "e5", [("+", "R+21"), ("-", "R-21")], "steadies U1's power"),
         P("C15", "470 \u00b5F", "f8", [("+", "L+9"), ("-", "L-9")], "smooths the battery power into U3", face="down", lean=(20, 0)),
         P("C18", "1000 \u00b5F", "f10", [("+", "14F"), ("-", "12F")], "smooths the radar's 5 V", face="left"),
@@ -403,15 +416,15 @@ def radar_board():
         W("W6", "9E", "9F", "5VA", "quiet 5 V to the right half"),
         W("W7", "9J", "R+9", "5VA", "quiet 5 V to the right + rail"),
         W("W8", "12J", "R-12", "GND", "ground for C18"),
-        W("W9", "14J", "24J", "VRAD", "5 V for the radar, down to its row", via=[(1692, 1649), (1692, 2549)]),
-        W("W10", "24F", "24E", "VRAD", "5 V to the radar's socket"),
+        W("W9", "14J", "27J", "VRAD", "5 V for the radar, down to its socket", via=[(1692, 1649), (1692, 2849)]),
+        W("W10", "26F", "23C", "N1", "radar signal, from C3 to R4", via=[(1029, 2799), (679, 2566)]),
         W("W11", "17E", "17F", "N2", "stage 1 to stage 2"),
         W("W12", "18J", "R-18", "GND", "output ground"),
         W("W13", "19J", "R+19", "5VA", "5 V for U1"),
-        W("W14", "22D", "26D", "GND", "ground for U1 and the radar"),
-        W("W15", "26E", "28F", "GND", "both of them to the right half"),
-        W("W16", "26J", "R-26", "GND", "ground for C4"),
-        W("W17", "28J", "R-28", "GND", "ground for the reference, U1 and the radar"),
+        W("W14", "22D", "23G", "GND", "ground for U1, to the right half", via=[(779, 2552), (1279, 2552)]),
+        W("W15", "23J", "R-23", "GND", "ground for U1 and R3, to the rail"),
+        W("W16", "25F", "30F", "BIAS", "2.5 V reference, down to R2 and C4", via=[(1110, 2768), (1110, 3130)]),
+        W("W17", "29J", "R-29", "GND", "ground for the radar and C4"),
         W("W18", "21D", "22G", "VREF", "reference to U1 pin 5", side="back", tag_at=(1398, 2400)),
     ]
     leads = [
