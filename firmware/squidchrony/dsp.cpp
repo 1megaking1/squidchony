@@ -18,6 +18,7 @@ constexpr float kTiny = 1e-12f;
 inline float toDb(float p) { return 10.0f * log10f(p > kTiny ? p : kTiny); }
 
 constexpr float kBgRiseCap = 8.0f;  // background learns from at most 8x its current level
+constexpr float kLouderDb = 6.0f;   // a track too short to be a shot gives way to an echo this much louder
 
 // Gaussian (log-parabolic) interpolation of a spectral peak at bin k: offset in bins.
 inline float peakOffset(float pm, float p0, float pp) {
@@ -235,8 +236,12 @@ ShotTracker::Result ShotTracker::push(const FrameResult& fr, uint32_t center_sam
     }
     return NONE;
   }
-  if (hit && n_ < 3) {
-    // The first frame(s) were probably a noise blip; restart the track here.
+  float loudest = 0.0f;
+  for (int i = 0; i < n_; i++)
+    if (snr_[i] > loudest) loudest = snr_[i];
+  if (hit && (n_ < 3 || (n_ < cfg.min_frames && fr.snr_db > loudest + kLouderDb))) {
+    // The first frame(s) were probably a noise blip, or the smeared moment the shot left the
+    // barrel. Those must not hide the louder echo that follows, so restart the track here.
     clearTrack();
     store(fr, center_sample);
     return NONE;
@@ -300,6 +305,11 @@ constexpr float kOnsetEarly = 0.45f;
 constexpr float kOnsetSkip = 0.35f;
 constexpr float kBarrelSkip = 0.65f;
 constexpr float kMuzzleSlack = 0.0004f;  // s; the entered muzzle distance is not exact
+// On the barrel the first frames after the skipped ones are the loudest, and the speed the radar
+// sees still changes fast in them. How well its sweep can be removed depends on the geometry that is
+// being fitted, so they count for less: this fraction of the change across half a window is added
+// to their error floor.
+constexpr float kBarrelSweepErr = 0.05f;
 // Re-measuring may move a frame by at most this fraction (plus 2 bins) from its raw value.
 constexpr float kMaxShift = 0.04f;
 }  // namespace
@@ -732,6 +742,11 @@ bool TrackFitter::fit(const uint32_t* centers, const float* f_hz, const float* s
       remeasure(src, &g);
     }
     setWeights(cfg.model_err_mps);
+    for (int i = 0; i < n && !downrange_; i++) {
+      float sweep = (modelHz(g, t_[i] + 0.25f * T) - modelHz(g, t_[i] - 0.25f * T)) / hz_per_mps_;
+      float e = kBarrelSweepErr * sweep / s0_;
+      w_[i] = 1.0f / (1.0f / w_[i] + e * e);
+    }
     fixFrames(g);
     solveFixed(&g);
 #ifdef DSP_DEBUG

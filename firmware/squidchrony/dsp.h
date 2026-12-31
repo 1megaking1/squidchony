@@ -52,7 +52,7 @@ struct Config {
   float max_offset_m = 0.30f;    // largest flight-line-to-radar offset the fit considers
   // On the barrel: distance from the bore line to the middle of the radar's antenna,
   // set by the mount (0 = unknown), and how sure we are of it.
-  float offset_m = 0.04f;
+  float offset_m = 0.031f;
   float offset_sigma_m = 0.015f;
   float muzzle_ahead_m = 0.03f;  // on the barrel: muzzle this far in front of the antenna
 };

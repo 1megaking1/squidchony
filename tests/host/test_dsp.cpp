@@ -313,11 +313,12 @@ const Setup kSetups[] = {
     {"paintball 300 fps",               300.0, 0.022, 0.022, 0, 1.829, 0.05, 0.05, 0.15, 0.00, 16.0, 4.0},
     {"half dart 150 fps",               150.0, 0.098, 0.098, 0, 0.914, 0.03, 0.04, 0.10, 0.00, 16.0, 3.0},
     {"half dart 150 fps",               150.0, 0.127, 0.098, 0, 0.914, 0.03, 0.04, 0.10, 0.00, 16.0, 3.0},
-    {"paintball 285 fps",               285.0, 0.022, 0.022, 1, 0.000, 0.00, 0.03, 0.05, 0.02, 16.0, 4.0},
-    {"half dart 150 fps",               150.0, 0.098, 0.098, 1, 0.000, 0.00, 0.03, 0.05, 0.02, 16.0, 4.0},
+    {"paintball 285 fps",               285.0, 0.022, 0.022, 1, 0.000, 0.00, 0.021, 0.041, 0.02, 16.0, 4.0},
+    {"half dart 150 fps",               150.0, 0.098, 0.098, 1, 0.000, 0.00, 0.021, 0.041, 0.02, 16.0, 4.0},
     // Held upright on the barrel, an inch behind the muzzle: the beam's wide side is in the offset plane.
-    {"paintball 285 fps, upright",      285.0, 0.022, 0.022, 1, 0.000, 0.00, 0.03, 0.05, 0.029, 40.0, 4.0},
-    {"half dart 150 fps, upright",      150.0, 0.098, 0.098, 1, 0.000, 0.00, 0.03, 0.05, 0.029, 40.0, 4.0},
+    // The bore line is within 1 cm of the default 31 mm below the antenna.
+    {"paintball 285 fps, upright",      285.0, 0.022, 0.022, 1, 0.000, 0.00, 0.021, 0.041, 0.029, 40.0, 4.0},
+    {"half dart 150 fps, upright",      150.0, 0.098, 0.098, 1, 0.000, 0.00, 0.021, 0.041, 0.029, 40.0, 4.0},
 };
 
 bool g_verbose = false;
@@ -538,6 +539,32 @@ int main(int argc, char** argv) {
   if (want(6)) checkRows(kSetups[6], sweep(6, snrs, trials), 20.0, 1.0, 0.0);
   if (want(7)) checkRows(kSetups[7], sweep(7, snrs, trials), 20.0, 1.0, 0.0);
   if (only) return g_failures ? 1 : 0;
+
+  // The smeared moment a shot leaves the barrel can look like a short, weak track of its own, too far
+  // off to be continued by the real one.
+  {
+    Config cfg = configFor(kSetups[7]);
+    ShotTracker& tr = shotTracker();
+    tr.reset();
+    tr.setSampleSource(nullptr);
+    ShotResult r{};
+    uint32_t center = 0;
+    int shots = 0;
+    auto push = [&](double fps, float snr) {
+      FrameResult f{};
+      f.f_hz = (float)(fps * FPS) * cfg.hz_per_mps;
+      f.snr_db = f.score_db = snr;
+      center += HOP;
+      shots += tr.push(f, center, true, cfg, &r) == ShotTracker::SHOT;
+    };
+    for (double fps : {115.0, 121.5, 127.5}) push(fps, 22.0f);
+    const uint32_t start = center + HOP;
+    for (int i = 0; i < 20; i++) push(145.0 - 0.5 * i, 45.0f - i);
+    for (int i = 0; i < 20; i++) push(200.0, 5.0f);
+    std::printf("\nWeak false start before a shot: %d shot(s), %d frames, starts %d frames late\n", shots,
+                (int)r.n_frames, ((int)r.first_sample - (int)start) / HOP);
+    check(shots == 1 && r.first_sample == start && r.n_frames == 20, "a weak false start does not hide the shot after it");
+  }
 
   // Rate of fire: five paintballs 60 ms apart (16 balls/s), each must be its own shot.
   {

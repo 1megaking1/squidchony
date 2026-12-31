@@ -23,7 +23,7 @@ struct Settings {
   Reading reading = Reading::Muzzle;
   Mount mount = Mount::Downrange;
   float dist_ft = 3.0f;        // downrange: muzzle to radar
-  float offset_mm = 40.0f;     // on the barrel: bore line to the middle of the antenna
+  float offset_mm = 31.0f;     // on the barrel: bore line to the middle of the antenna
   float ahead_mm = 30.0f;      // on the barrel: muzzle in front of the antenna
   bool auto_read = false;      // always measuring, no need to hold READ
   bool wifi = true;

@@ -146,7 +146,7 @@ Stored as `key=value` lines in `/settings.txt`. Set any of them over the API
 | `proj` | `paintball`, `dart` | paintball | picks the drag constant; changing it starts a new string |
 | `mount` | `downrange`, `barrel` | downrange | also starts a new string |
 | `dist_ft` | 1–20 | 3.0 | downrange: muzzle to radar |
-| `offset_mm` | 5–300 | 40 | barrel: bore line to the middle of the antenna |
+| `offset_mm` | 5–300 | 31 | barrel: bore line to the middle of the antenna |
 | `ahead_mm` | −100–200 | 30 | barrel: muzzle in front of the antenna |
 | `reading` | `muzzle`, `chrono` | muzzle | what the big number shows |
 | `units` | `fps`, `ms` | fps | |
